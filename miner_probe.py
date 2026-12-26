@@ -134,7 +134,7 @@ def main():
 
     try:
         for netuid in netuids:
-            print(f"\\n===== SUBNET {netuid} =====")
+            print(f"\n===== SUBNET {netuid} =====")
             try:
                 mg = sub.subnets.metagraph(netuid=netuid)
                 neurons = list(mg)
@@ -196,7 +196,7 @@ def main():
             Path("data/miner_probe.json"),
             json.dumps(output, indent=2, ensure_ascii=False) + "\n",
         )
-        print("\\n===== PROBE SUMMARY =====")
+        print("\n===== PROBE SUMMARY =====")
         print("Test edilen:", len(results))
         print("TCP açık:", output["tcp_open"])
         print("Kaydedildi: data/miner_probe.json")
