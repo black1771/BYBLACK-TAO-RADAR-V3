@@ -5,9 +5,18 @@ import unittest
 from pathlib import Path
 
 from subnet_discovery import number, save_report, validate_options
+from network_scanner import validate_netuid
 
 
 class TestSubnetDiscoveryValidation(unittest.TestCase):
+    def test_network_scanner_netuid_validation(self):
+        self.assertIsNone(validate_netuid(None))
+        self.assertEqual(validate_netuid(0), 0)
+        self.assertEqual(validate_netuid(65535), 65535)
+        for value in (-1, 65536, 1.5, True, "5"):
+            with self.subTest(netuid=value), self.assertRaises(ValueError):
+                validate_netuid(value)
+
     def test_accepts_valid_options_and_normalizes_network(self):
         self.assertEqual(validate_options(" finney ", 142, 0.3), ("finney", 142, 0.3))
         self.assertEqual(validate_options("test", 1, 0), ("test", 1, 0.0))
