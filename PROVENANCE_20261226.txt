@@ -20,4 +20,10 @@ protocol correctness, or validator reliability. Confidence score describes
 evidence sufficiency/freshness, not miner-performance guarantee.
 
 This file does not assert legal ownership, patentability, or exclusive authorship.
-No GitHub repository has been created or pushed by generating this package.
+Repository was later created and pushed as a private GitHub repository: https://github.com/black1771/BYBLACK-TAO-RADAR-V3.
+
+Post-merge verification (2026-12-26):
+- Merge commit: 91017957d7a3f3a68e90ccc4438a3cc753f8e5bf
+- GitHub Actions unit tests: 100 passed
+- Python compileall: passed
+- Live Finney miner TCP scan: not run in this session.
