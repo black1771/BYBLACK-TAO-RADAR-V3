@@ -264,7 +264,7 @@ class TestMinerHealthAnalysis(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             hfile = Path(tmp) / "history.jsonl"
             original = make_rec("2026-12-21T10:00:00+00:00", 40.0)
-            hfile.write_text(json.dumps(original) + "\\n", encoding="utf-8")
+            hfile.write_text(json.dumps(original) + "\n", encoding="utf-8")
             grouped, stats = mh.load_history_by_miner(hfile)
             self.assertEqual(stats, {"loaded": 1, "skipped": 0})
             loaded = grouped[(5, 1)][0]
