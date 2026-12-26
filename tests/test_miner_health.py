@@ -260,6 +260,20 @@ class TestMinerHealthAnalysis(unittest.TestCase):
             self.assertTrue(item["endpoint_changed"])
             self.assertEqual(item["endpoint"], "2.2.2.2:8000")
 
+    def test_history_loader_tags_parsed_rows_without_changing_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            hfile = Path(tmp) / "history.jsonl"
+            original = make_rec("2026-12-21T10:00:00+00:00", 40.0)
+            hfile.write_text(json.dumps(original) + "\\n", encoding="utf-8")
+            grouped, stats = mh.load_history_by_miner(hfile)
+            self.assertEqual(stats, {"loaded": 1, "skipped": 0})
+            loaded = grouped[(5, 1)][0]
+            self.assertEqual(loaded["_source"], "history")
+            self.assertEqual(
+                {key: value for key, value in loaded.items() if key != "_source"},
+                original,
+            )
+
     def test_snapshot_benchmark_fallback_when_history_missing(self):
         with tempfile.TemporaryDirectory() as tmp:
             missing = Path(tmp) / "nope.jsonl"
