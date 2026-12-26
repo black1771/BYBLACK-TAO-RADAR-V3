@@ -68,3 +68,7 @@ değer tavsiyesi olarak yorumlamayın.
 
 Bu paket için henüz lisans belirlenmemiştir. Açık bir lisans eklenene kadar haklar
 ilgili hak sahiplerinde kalır.
+
+## Yarışma çalışması ve önceki çalışmaların açıklaması
+
+Bu depo BYBLACK TAO RADAR V3'ün geliştirme geçmişini ve 26 Aralık 2026 tarihli veri anlık görüntüsünü içerir. Proje için 21 Aralık 2026 tarihli bir yedek ve daha önceki geliştirme/ölçüm çalışmaları bulunmaktadır. 2026 Bittensor Global Hackathon başvurusunda bu mevcut çalışma açıkça beyan edilmeli; değerlendirmeye sunulan yeni özellikler ve geliştirmeler ilgili commit/tarihleriyle ayrıca ayrıştırılmalıdır. Bu proje yeni bir Bittensor subnet'i değildir; Developer Tools & Infrastructure kategorisinde subnet izleme, TCP performans ölçümü ve geliştirici gözlemlenebilirlik aracı olarak sunulması hedeflenir.
