@@ -27,7 +27,7 @@ minerların şu anda çevrimiçi olduğunu göstermez.
 
 ## Kurulum
 
-Python 3.10+ gerekir.
+Python 3.10+ ve Bittensor SDK `>=11,<12` gerekir.
 
 ```bash
 python -m venv .venv
@@ -55,7 +55,7 @@ benchmark geçmiş dosyalarına işaret eder.
 python -m unittest discover -s tests -v
 ```
 
-Paketlenen kaynak kodu 73/73 birim testinden geçti; `compileall` kontrolü de başarılı.
+Birim testleri ve `compileall` kontrolü GitHub Actions üzerinde doğrulanır.
 
 ## Güvenli kullanım
 
