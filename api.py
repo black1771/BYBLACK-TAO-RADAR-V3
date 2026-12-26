@@ -310,7 +310,8 @@ def miner_risk_alerts(
             "netuid": miner.get("netuid"), "uid": miner.get("uid"),
             "subnet_name": None, "confidence_score": score,
             "smart_score": None, "health_status": miner.get("health_status"),
-            "severity": "high", "reasons": reasons,
+            "severity": "high" if isinstance(score, (int, float)) and score < 40 else "warning",
+            "reasons": reasons,
             "detail_url": f"/api/miners/{miner.get('netuid')}/{miner.get('uid')}",
         })
     alerts.sort(key=lambda item: (0 if item["severity"] == "high" else 1,
