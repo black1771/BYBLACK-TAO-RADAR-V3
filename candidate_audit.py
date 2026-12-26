@@ -39,7 +39,7 @@ def main():
         parser.error("--network cannot be empty")
 
     sub = bt.Subtensor(network=args.network.strip())
-    print("\\n===== BYBLACK CANDIDATE AUDIT =====")
+    print("\n===== BYBLACK CANDIDATE AUDIT =====")
 
     grouped = {}
     for item in benchmarks:
@@ -50,7 +50,7 @@ def main():
         grouped.setdefault(netuid, {})[uid] = item
 
     for netuid in sorted(grouped):
-        print(f"\\n========== SUBNET {netuid} ==========")
+        print(f"\n========== SUBNET {netuid} ==========")
         try:
             metagraph = sub.subnets.metagraph(netuid=netuid)
         except Exception as exc:
@@ -65,7 +65,7 @@ def main():
                 continue
 
             current = neuron.axon or "NO AXON"
-            print(f"\\nUID: {uid}")
+            print(f"\nUID: {uid}")
             print("HOTKEY:", neuron.hotkey)
             print("OLD ENDPOINT:", item.get("endpoint", ""))
             print("CURRENT ENDPOINT:", current)
