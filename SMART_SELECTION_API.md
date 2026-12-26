@@ -38,6 +38,15 @@ Parametreler: `netuid`, `status` (`healthy`, `watch`, `degraded`, `insufficient_
 ### `GET /api/miners/{netuid}/{uid}/health`
 Tek bir miner'ın sağlık raporunu ve adım adım puan hesabını döndürür. Bulunamazsa `404`.
 
+### `GET /api/miners/{netuid}/{uid}/confidence-history`
+Miner'ın ölçüm geçmişinden kümülatif Confidence Score tahminlerini yeniden oluşturur.
+
+- `limit`: 1–1000, varsayılan 100; yalnızca yanıtta dönen son kayıt sayısını sınırlar.
+- `trend`: tam geçmişteki ilk ve son tahmini karşılaştırır (`improving`, `declining`, `stable`, `insufficient_history`).
+- `historical_estimate: true`: bunlar geçmişte saklanmış gerçek skorlar değil, her ölçüm anına kadar biriken TCP kanıtından yeniden oluşturulan tahminlerdir.
+- Geçmiş protokol ve AI kalite testlerinin zaman damgaları tutulmadığından bu kanıtlar geçmiş puanlara eklenmez.
+- Geçmiş dosyası okunamıyorsa `503`, miner snapshot'ta yoksa `404` döner.
+
 ---
 
 ## Mevcut V1/V2 Uç Noktaları (Değiştirilmedi)
