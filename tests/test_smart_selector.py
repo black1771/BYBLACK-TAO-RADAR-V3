@@ -367,5 +367,32 @@ class TestSmartSelector(unittest.TestCase):
         self.assertEqual(ctx404.exception.status_code, 404)
 
 
+    def test_malformed_snapshot_ids_are_skipped_safely(self):
+        snapshot = {
+            "generated_at": "2026-12-21T14:30:00+00:00",
+            "subnets": [
+                {"netuid": "not-a-number"},
+                {"netuid": float("inf")},
+                {"netuid": 5},
+            ],
+            "miners": [
+                {"netuid": "bad", "uid": 1, "incentive": 1.0},
+                {"netuid": 5, "uid": float("inf"), "incentive": 1.0},
+                {"netuid": 5, "uid": 1, "incentive": 0.01},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            hfile = Path(tmp) / "h.jsonl"
+            write_history(hfile, [
+                rec(f"2026-12-21T1{i}:00:00+00:00", netuid=5, uid=1)
+                for i in range(1, 5)
+            ])
+            report = ss.build_smart_selection(snapshot, hfile, now=FIXED_NOW)
+
+        self.assertEqual(report["summary"]["total_miners_analyzed"], 1)
+        self.assertEqual(report["summary"]["subnets_analyzed"], 1)
+        self.assertEqual([x["uid"] for x in report["top_recommendations"]], [1])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
