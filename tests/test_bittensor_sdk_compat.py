@@ -14,6 +14,7 @@ class TestBittensorV11Compatibility(unittest.TestCase):
             self.assertEqual(subtensor.network, "finney")
             self.assertTrue(callable(subtensor.subnets.all))
             self.assertTrue(callable(subtensor.subnets.metagraph))
+            self.assertTrue(callable(subtensor.subnets.info))
         finally:
             subtensor.close()
 
