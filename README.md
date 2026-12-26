@@ -31,7 +31,7 @@ from the included data files, not a claim that those miners are currently online
 - Python 3.10+
 - FastAPI
 - Uvicorn
-- Bittensor (needed by the network discovery/probe workflows)
+- Bittensor SDK `>=11,<12` (needed by the network discovery/probe workflows)
 
 ## Setup
 
