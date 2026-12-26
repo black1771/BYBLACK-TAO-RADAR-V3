@@ -4,6 +4,8 @@ from datetime import datetime, timezone
 
 import bittensor as bt
 
+from atomic_file import atomic_write_text
+
 
 NETUIDS = [5, 13, 18, 32, 79]
 
@@ -64,8 +66,10 @@ def main():
             "subnets": results,
         }
     
-        with open("data/subnet_deep_audit.json", "w", encoding="utf-8") as file:
-            json.dump(output, file, indent=2, default=str)
+        atomic_write_text(
+            "data/subnet_deep_audit.json",
+            json.dumps(output, indent=2, default=str) + "\\n",
+        )
     
         print("\nSaved: data/subnet_deep_audit.json")
         print("Audit complete.")
