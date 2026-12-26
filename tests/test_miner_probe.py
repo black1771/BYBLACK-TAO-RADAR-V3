@@ -33,6 +33,7 @@ class TestMinerProbeValidation(unittest.TestCase):
         self.assertIsNone(get_endpoint("1.2.3.4:65536"))
         self.assertIsNone(get_endpoint("1.2.3.4:notaport"))
         self.assertIsNone(get_endpoint(""))
+        self.assertIsNone(get_endpoint({"ip": "1.2.3.4", "port": "bad"}))
 
 if __name__ == "__main__":
     unittest.main()
