@@ -169,14 +169,17 @@ def _dedupe_key(record: dict[str, Any]) -> tuple[Any, ...]:
 
 
 def _sort_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    def key_fn(item: tuple[int, dict[str, Any]]) -> tuple[int, float, int]:
-        idx, rec = item
+    # Python's sort is stable, so equal/invalid timestamps retain input order.
+    # Sorting in place avoids allocating both enumerate() tuples and a second
+    # list of record references for large miner histories.
+    def key_fn(rec: dict[str, Any]) -> tuple[int, float]:
         dt = _parse_timestamp(rec.get("measured_at"))
         if dt is None:
-            return (1, 0.0, idx)
-        return (0, dt.timestamp(), idx)
+            return (1, 0.0)
+        return (0, dt.timestamp())
 
-    return [rec for _, rec in sorted(enumerate(records), key=key_fn)]
+    records.sort(key=key_fn)
+    return records
 
 
 def get_methodology() -> dict[str, Any]:
