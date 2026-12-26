@@ -1,0 +1,5456 @@
+{
+  "project": "BYBLACK TAO RADAR",
+  "version": "1.0.0",
+  "network": "finney",
+  "generated_at": "2026-12-26T09:24:40.741707+00:00",
+  "statistics": {
+    "subnets": 142,
+    "miners_tested": 150,
+    "tcp_open": 150,
+    "benchmarked": 150,
+    "protocol_tested": 0,
+    "ai_quality_tested": 0
+  },
+  "subnets": [
+    {
+      "netuid": 0,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 100,
+      "burn": "τ1.000000000",
+      "neuron_count": 64,
+      "axon_count": 1,
+      "axon_ratio": 0.0156,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 1,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 99,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 2,
+      "axon_ratio": 0.0078,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 2,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 2,
+      "axon_ratio": 0.0078,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 3,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000000000",
+      "neuron_count": 687,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 4,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 9,
+      "axon_ratio": 0.0352,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 5,
+      "name": "Hone",
+      "description": "Hone (SN5) is an RLVR subnet: reinforcement learning from verifiable rewards. Miners are paid to solve real software-engineering tasks- repository patches submitted as git diffs and terminal tasks submitted as scripts with full trajectories. Validators lease tasks from a problem server and grade every response deterministically in isolated Docker verifiers, so rewards reflect verified outcomes only. Each scored solution becomes high-quality, verifiable RL training data for post-training code and agent models. Docs: https://github.com/hone-subnet-org/hone-subnet · Dashboard: https://honedashboard.com",
+      "github": "https://github.com/hone-subnet-org/hone-subnet",
+      "website": "https://honedashboard.com",
+      "tempo": 360,
+      "burn": "τ0.431788102",
+      "neuron_count": 256,
+      "axon_count": 249,
+      "axon_ratio": 0.9727,
+      "state": "started",
+      "identity_available": true
+    },
+    {
+      "netuid": 6,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.200000000",
+      "neuron_count": 256,
+      "axon_count": 2,
+      "axon_ratio": 0.0078,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 7,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 8,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 6,
+      "axon_ratio": 0.0234,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 9,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 6,
+      "axon_ratio": 0.0234,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 10,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 2,
+      "axon_ratio": 0.0078,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 11,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.020000000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 12,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 64,
+      "axon_count": 8,
+      "axon_ratio": 0.125,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 13,
+      "name": "Data Universe",
+      "description": "Scraping the world's social media data",
+      "github": "https://github.com/macrocosm-os/data-universe",
+      "website": "https://datauniverse.macrocosmos.ai/",
+      "tempo": 360,
+      "burn": "τ0.002423379",
+      "neuron_count": 256,
+      "axon_count": 244,
+      "axon_ratio": 0.9531,
+      "state": "started",
+      "identity_available": true
+    },
+    {
+      "netuid": 14,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 1,
+      "axon_ratio": 0.0039,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 15,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 16,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.999999000",
+      "neuron_count": 84,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 17,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 1,
+      "axon_ratio": 0.0039,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 18,
+      "name": "Zeus",
+      "description": "Pushing weather forecasts beyond state-of-the-art",
+      "github": "https://github.com/Orpheus-AI/Zeus",
+      "website": "https://www.zeussubnet.com/",
+      "tempo": 1800,
+      "burn": "τ0.999999990",
+      "neuron_count": 257,
+      "axon_count": 250,
+      "axon_ratio": 0.9728,
+      "state": "started",
+      "identity_available": true
+    },
+    {
+      "netuid": 19,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 7200,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "axon_count": 10,
+      "axon_ratio": 0.0391,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 20,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.200000000",
+      "neuron_count": 256,
+      "axon_count": 152,
+      "axon_ratio": 0.5938,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 21,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 22,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.001160062",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 23,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "axon_count": 14,
+      "axon_ratio": 0.0547,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 24,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 1024,
+      "axon_count": 1,
+      "axon_ratio": 0.001,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 25,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 2,
+      "axon_ratio": 0.0078,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 26,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 228,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 27,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 7,
+      "axon_ratio": 0.0273,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 28,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.197300000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 29,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 1,
+      "axon_ratio": 0.0039,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 30,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.250000000",
+      "neuron_count": 69,
+      "axon_count": 40,
+      "axon_ratio": 0.5797,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 31,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 32,
+      "name": "ItsAI",
+      "description": "ItsAI is a bittensor subnet focused on high-quality AI detection for texts. Recognised as the most accurate AI detector by MGTD benchmark.",
+      "github": "https://github.com/It-s-AI/llm-detection",
+      "website": "https://its-ai.org/en",
+      "tempo": 360,
+      "burn": "τ0.097736335",
+      "neuron_count": 256,
+      "axon_count": 253,
+      "axon_ratio": 0.9883,
+      "state": "started",
+      "identity_available": true
+    },
+    {
+      "netuid": 33,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 47,
+      "axon_ratio": 0.1836,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 34,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 256,
+      "axon_count": 79,
+      "axon_ratio": 0.3086,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 35,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 36,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.300000000",
+      "neuron_count": 87,
+      "axon_count": 6,
+      "axon_ratio": 0.069,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 37,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 14,
+      "axon_ratio": 0.0547,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 38,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 1440,
+      "burn": "τ0.740000000",
+      "neuron_count": 256,
+      "axon_count": 2,
+      "axon_ratio": 0.0078,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 39,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 3,
+      "axon_ratio": 0.0117,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 40,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.990000000",
+      "neuron_count": 256,
+      "axon_count": 1,
+      "axon_ratio": 0.0039,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 41,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "axon_count": 4,
+      "axon_ratio": 0.0156,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 42,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 439,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 43,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "axon_count": 196,
+      "axon_ratio": 0.7656,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 44,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 256,
+      "axon_count": 112,
+      "axon_ratio": 0.4375,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 45,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.004582869",
+      "neuron_count": 256,
+      "axon_count": 9,
+      "axon_ratio": 0.0352,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 46,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "axon_count": 3,
+      "axon_ratio": 0.0117,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 47,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.250000000",
+      "neuron_count": 256,
+      "axon_count": 125,
+      "axon_ratio": 0.4883,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 48,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 26,
+      "axon_ratio": 0.1016,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 49,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 50,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.061908058",
+      "neuron_count": 256,
+      "axon_count": 94,
+      "axon_ratio": 0.3672,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 51,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 256,
+      "axon_count": 107,
+      "axon_ratio": 0.418,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 52,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "axon_count": 1,
+      "axon_ratio": 0.0039,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 53,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.250000000",
+      "neuron_count": 256,
+      "axon_count": 1,
+      "axon_ratio": 0.0039,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 54,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 187,
+      "axon_ratio": 0.7305,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 55,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 44,
+      "axon_ratio": 0.1719,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 56,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 180,
+      "axon_ratio": 0.7031,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 57,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.990000000",
+      "neuron_count": 10,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 58,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 580,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 59,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 60,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 10,
+      "axon_ratio": 0.0391,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 61,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.034543479",
+      "neuron_count": 256,
+      "axon_count": 243,
+      "axon_ratio": 0.9492,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 62,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 63,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 89,
+      "axon_ratio": 0.3477,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 64,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 6,
+      "axon_ratio": 0.0234,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 65,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.200000000",
+      "neuron_count": 256,
+      "axon_count": 6,
+      "axon_ratio": 0.0234,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 66,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 1,
+      "axon_ratio": 0.0039,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 67,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.004285582",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 68,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.030556424",
+      "neuron_count": 64,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 69,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 23,
+      "axon_ratio": 0.0898,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 70,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 128,
+      "axon_count": 65,
+      "axon_ratio": 0.5078,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 71,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 2,
+      "axon_ratio": 0.0078,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 72,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 2,
+      "axon_ratio": 0.0078,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 73,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 256,
+      "axon_count": 34,
+      "axon_ratio": 0.1328,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 74,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.150000000",
+      "neuron_count": 256,
+      "axon_count": 62,
+      "axon_ratio": 0.2422,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 75,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 76,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 77,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 2,
+      "axon_ratio": 0.0078,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 78,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.010000000",
+      "neuron_count": 256,
+      "axon_count": 12,
+      "axon_ratio": 0.0469,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 79,
+      "name": "MVTRX",
+      "description": "Building a SOTA Exchange for dTAO and Beyond",
+      "github": "https://github.com/taos-im/sn-79",
+      "website": "https://mvtrx.ai",
+      "tempo": 360,
+      "burn": "τ0.099632774",
+      "neuron_count": 256,
+      "axon_count": 256,
+      "axon_ratio": 1.0,
+      "state": "started",
+      "identity_available": true
+    },
+    {
+      "netuid": 80,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 81,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 1,
+      "axon_ratio": 0.0039,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 82,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ8.730142525",
+      "neuron_count": 82,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 83,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "axon_count": 248,
+      "axon_ratio": 0.9688,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 84,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 85,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 74,
+      "axon_ratio": 0.2891,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 86,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.099999999",
+      "neuron_count": 11,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 87,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.001000000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 88,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.010000000",
+      "neuron_count": 256,
+      "axon_count": 38,
+      "axon_ratio": 0.1484,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 89,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.025000000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 90,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 165,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 91,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 92,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 256,
+      "axon_count": 222,
+      "axon_ratio": 0.8672,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 93,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.005000000",
+      "neuron_count": 256,
+      "axon_count": 90,
+      "axon_ratio": 0.3516,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 94,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 27,
+      "axon_ratio": 0.1055,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 95,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 1,
+      "axon_ratio": 0.0039,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 96,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "axon_count": 58,
+      "axon_ratio": 0.2266,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 97,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.156539731",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 98,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 256,
+      "axon_count": 1,
+      "axon_ratio": 0.0039,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 99,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 100,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 101,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.029268411",
+      "neuron_count": 256,
+      "axon_count": 3,
+      "axon_ratio": 0.0117,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 102,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.001768374",
+      "neuron_count": 256,
+      "axon_count": 1,
+      "axon_ratio": 0.0039,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 103,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 104,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 64,
+      "axon_count": 24,
+      "axon_ratio": 0.375,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 105,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.005632245",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 106,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 68,
+      "axon_ratio": 0.2656,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 107,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.990000000",
+      "neuron_count": 100,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 108,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 252,
+      "axon_count": 11,
+      "axon_ratio": 0.0437,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 109,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "registered",
+      "identity_available": false
+    },
+    {
+      "netuid": 110,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 111,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 256,
+      "axon_count": 166,
+      "axon_ratio": 0.6484,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 112,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.990000000",
+      "neuron_count": 256,
+      "axon_count": 3,
+      "axon_ratio": 0.0117,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 113,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 114,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.010000000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 115,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 1,
+      "axon_ratio": 0.0039,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 116,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000552614",
+      "neuron_count": 512,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 117,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 209,
+      "axon_count": 44,
+      "axon_ratio": 0.2105,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 118,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 2,
+      "axon_ratio": 0.0078,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 119,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 1,
+      "axon_ratio": 0.0039,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 120,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.021602691",
+      "neuron_count": 1000,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 121,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 122,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 103,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 123,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.150000000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 124,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 256,
+      "axon_count": 4,
+      "axon_ratio": 0.0156,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 125,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 36,
+      "axon_ratio": 0.1406,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 126,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.200000000",
+      "neuron_count": 256,
+      "axon_count": 242,
+      "axon_ratio": 0.9453,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 127,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 128,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 9,
+      "axon_ratio": 0.0352,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 129,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.010000000",
+      "neuron_count": 243,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 130,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 131,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 12,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 132,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 133,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 33,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 134,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 7200,
+      "burn": "τ0.000741867",
+      "neuron_count": 256,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 135,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 6,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 136,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 42,
+      "axon_count": 1,
+      "axon_ratio": 0.0238,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 137,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.200000000",
+      "neuron_count": 107,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 138,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 213,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "registered",
+      "identity_available": false
+    },
+    {
+      "netuid": 139,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.200000000",
+      "neuron_count": 49,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    },
+    {
+      "netuid": 140,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 24,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "registered",
+      "identity_available": false
+    },
+    {
+      "netuid": 141,
+      "name": null,
+      "description": null,
+      "github": null,
+      "website": null,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 4,
+      "axon_count": 0,
+      "axon_ratio": 0.0,
+      "state": "started",
+      "identity_available": false
+    }
+  ],
+  "miners": [
+    {
+      "netuid": 18,
+      "uid": 132,
+      "hotkey": "5EL5AUCCkivNsVgW7mevCjQvxfA4ucCReH5kHfNeQmep4XRJ",
+      "endpoint": "140.150.227.212:8091",
+      "incentive": 0.0006561379415579462,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 25.51
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.75,
+        "min_ms": 27.36,
+        "max_ms": 52.22
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 132,
+      "hotkey": "5Fe5KVrvTh8YLahoe2u79f7Mp1hpT4JCqPuoNQ4FAAhsPTcy",
+      "endpoint": "52.247.110.111:8127",
+      "incentive": 0.006973373006790265,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 25.71
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.86,
+        "min_ms": 26.03,
+        "max_ms": 34.84
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 124,
+      "hotkey": "5FZ3tbYQQsjSkMfjVyTH7wu6yrr1cvmhbz9iSmbbeuVQ2i1U",
+      "endpoint": "169.58.105.153:24078",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 25.96
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.86,
+        "min_ms": 27.42,
+        "max_ms": 35.07
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 195,
+      "hotkey": "5CqWC6qTYkc1ho9Dz76VGnRuRQZJPC13z5NzDSypuFRgAR9r",
+      "endpoint": "38.49.209.44:8091",
+      "incentive": 0.05693141069657435,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 26.09
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.81,
+        "min_ms": 26.57,
+        "max_ms": 33.09
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 169,
+      "hotkey": "5FQoLZgBqMCy2RPR9g8DTwzeu5DLCjW4uf1iLPmwUtbqkgGY",
+      "endpoint": "205.209.118.186:10148",
+      "incentive": 0.0030670634012359807,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 26.52
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.86,
+        "min_ms": 24.16,
+        "max_ms": 36.4
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 67,
+      "hotkey": "5FRU3GX5g1J2dvAvgstrgAWPrXvBzmfXAvUJVa3jPxLcw6CB",
+      "endpoint": "169.58.105.156:20032",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 26.86
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.01,
+        "min_ms": 27.14,
+        "max_ms": 34.47
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 36,
+      "hotkey": "5E7c5FYjBTZ8KfDZoovVW7is4rFzxPDyQkW6drpNkP6XStM7",
+      "endpoint": "201.79.37.205:8157",
+      "incentive": 0.0069886320286869615,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 26.9
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.79,
+        "min_ms": 28.47,
+        "max_ms": 41.56
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 134,
+      "hotkey": "5HSopVZqhX9onQkWH4bEpG7tHQetYqLe5fSWk3p9T6pf9i9o",
+      "endpoint": "169.58.105.153:24098",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 26.92
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.98,
+        "min_ms": 24.13,
+        "max_ms": 34.85
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 77,
+      "hotkey": "5CWxAYyvFggfHYwA34Dq4wKTLe4mUynKiSz9krQDvX4QAs4p",
+      "endpoint": "52.247.110.111:8105",
+      "incentive": 0.007095445181963836,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 26.96
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.4,
+        "min_ms": 27.94,
+        "max_ms": 33.93
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 194,
+      "hotkey": "5EEfTzTRAaLEnG75X317Wd6Cy478zJhyLT2AYFvjon9BdXSY",
+      "endpoint": "205.209.118.186:10058",
+      "incentive": 0.002990768291752499,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 27.05
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.29,
+        "min_ms": 27.86,
+        "max_ms": 69.23
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 125,
+      "hotkey": "5E7anxP74AhUuL81GjCXJZJnH5C8w2QaeQymEn4eSb4xREzi",
+      "endpoint": "205.209.118.186:10074",
+      "incentive": 0.0030518043793392844,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 27.08
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.14,
+        "min_ms": 27.6,
+        "max_ms": 41.19
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 101,
+      "hotkey": "5DiLbmRkJ43kp2s1KzGUPAZsSm9jU13g26ZsA9gLLUhxMfDS",
+      "endpoint": "169.58.105.154:20049",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 27.19
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.63,
+        "min_ms": 27.62,
+        "max_ms": 33.41
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 230,
+      "hotkey": "5FsfgjRtk54st7k4z769nABJXirLU5Az8hmzch2i9pMPewiB",
+      "endpoint": "62.238.62.156:8244",
+      "incentive": 0.0004730296787975891,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 27.41
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.64,
+        "min_ms": 27.0,
+        "max_ms": 33.7
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 252,
+      "hotkey": "5F277M5je55qxKNUf3e27NXCYekLhSs9VBrgAGjkmGXbyUUM",
+      "endpoint": "88.216.68.210:8252",
+      "incentive": 0.008300907911802853,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 27.8
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.11,
+        "min_ms": 24.89,
+        "max_ms": 32.01
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 196,
+      "hotkey": "5EEhp6EEBEGesYcD92mNTpEPLYnZ2PSWDMiBTm1to9oXazBD",
+      "endpoint": "178.105.102.166:8091",
+      "incentive": 0.000579842832074464,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 27.81
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.09,
+        "min_ms": 24.76,
+        "max_ms": 30.77
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 112,
+      "hotkey": "5FnHGGcqMtBLYmLRfKD5vRfPnKiEttHQ1m1iRwiVqZEdKYZ6",
+      "endpoint": "169.58.106.126:20011",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 27.85
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 26.91,
+        "min_ms": 24.79,
+        "max_ms": 34.29
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 145,
+      "hotkey": "5DDYneMGk1qiavvXEVQL3N9JfdFJPnDki4GcvUCNKzNpMeCV",
+      "endpoint": "188.214.129.73:8091",
+      "incentive": 0.00039673456931410697,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 28.04
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.47,
+        "min_ms": 26.53,
+        "max_ms": 32.78
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 181,
+      "hotkey": "5CJVRuKEv5aJCCg1d3sLi4TVPUWYV3ostgW9FESb3gCBmxc2",
+      "endpoint": "13.140.207.212:8091",
+      "incentive": 0.0006103608758678569,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 28.06
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.27,
+        "min_ms": 27.17,
+        "max_ms": 33.98
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 52,
+      "hotkey": "5EDA3dwnY9qNZe4GxJwcmJ2wF7wudEuxdWWng954g8gWj6ov",
+      "endpoint": "201.79.37.205:8155",
+      "incentive": 0.007736324101625086,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 28.07
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.61,
+        "min_ms": 26.5,
+        "max_ms": 37.15
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 196,
+      "hotkey": "5EAAWpiAHv7yg83Ch83eBvpVZkPiw3vbzkzgSfociGLCSSoE",
+      "endpoint": "205.209.118.186:10167",
+      "incentive": 0.003036545357442588,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 28.09
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.8,
+        "min_ms": 32.16,
+        "max_ms": 39.55
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 96,
+      "hotkey": "5G66kk7m2zC9otqZqjoXUSKaiccWJSqsBrDTZdTs95PAqJDn",
+      "endpoint": "44.250.75.23:16116",
+      "incentive": 0.006088349736781872,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 28.34
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.67,
+        "min_ms": 26.21,
+        "max_ms": 40.38
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 240,
+      "hotkey": "5Egyv2CgtkJs9J9EzfJrSmhg2mzzPvYwDGyLKkV6NGfvQq7i",
+      "endpoint": "205.209.118.186:10031",
+      "incentive": 0.003036545357442588,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 28.42
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 34.15,
+        "min_ms": 27.08,
+        "max_ms": 36.65
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 16,
+      "hotkey": "5G6S8kES984DEjCJTzhdL2pxQUtv3zosxDB1Q2PvoQStac52",
+      "endpoint": "205.209.118.186:10152",
+      "incentive": 0.0030060273136491952,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 28.57
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.71,
+        "min_ms": 28.94,
+        "max_ms": 36.39
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 37,
+      "hotkey": "5DCpHxpP235Q9sdmfL1sv8XRSDCpLEsGf72gUutRDwTFRPG3",
+      "endpoint": "136.244.106.136:8091",
+      "incentive": 0.00045777065690089265,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 28.57
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.18,
+        "min_ms": 25.73,
+        "max_ms": 34.74
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 78,
+      "hotkey": "5HgjQ5U5Khn75KHNFuKoNpuuX6QYGxMPhf7qXRD8b33Pc71s",
+      "endpoint": "169.58.106.126:20013",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 28.62
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.5,
+        "min_ms": 30.89,
+        "max_ms": 40.79
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 81,
+      "hotkey": "5HbsMWHUxRa6mF6W2fZKush6sagnHwNRqLZ9hERgQaA3qGts",
+      "endpoint": "51.255.76.237:8091",
+      "incentive": 0.0007019150072480354,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 28.68
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.88,
+        "min_ms": 25.93,
+        "max_ms": 77.67
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 126,
+      "hotkey": "5Fh1StVpgreKc9g8d2tetFe6rAcLHSdVW3BnAyNQX7vsYVWr",
+      "endpoint": "169.58.105.155:24101",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 28.69
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.84,
+        "min_ms": 27.01,
+        "max_ms": 36.02
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 145,
+      "hotkey": "5DiGcu9q2YaR6jLD8tDNZcRrM9j5stqk9nrosMWhXvFAMdHw",
+      "endpoint": "20.98.220.207:8132",
+      "incentive": 0.006912336919203479,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 28.94
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.42,
+        "min_ms": 26.69,
+        "max_ms": 38.25
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 117,
+      "hotkey": "5Hj5vJbnsbDJrCNW7yQU6bdCokdrFVGJw1inxWJ96EPxXzr7",
+      "endpoint": "3.143.72.156:10065",
+      "incentive": 0.007049668116273747,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 29.17
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.95,
+        "min_ms": 27.06,
+        "max_ms": 43.1
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 41,
+      "hotkey": "5HT3GzG67FVtcqwooy334jm3rPUaW1QEYQxn9k4VUiYd8iM9",
+      "endpoint": "169.58.105.153:13040",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 29.17
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.59,
+        "min_ms": 26.32,
+        "max_ms": 36.33
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 32,
+      "hotkey": "5FgrgLX75WV4vfjgdERSZWwKejf7rELdr7oqwGpeinzVVgYd",
+      "endpoint": "205.209.118.186:10042",
+      "incentive": 0.0030060273136491952,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 29.23
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.45,
+        "min_ms": 26.69,
+        "max_ms": 36.12
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 119,
+      "hotkey": "5C7UvdMHBDcaMDzgD83qsRHTLuCwsgBaJ7LS2vJFG4dLsP9T",
+      "endpoint": "91.124.130.90:8092",
+      "incentive": 0.0006713969634546426,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 29.26
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.84,
+        "min_ms": 26.76,
+        "max_ms": 39.14
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 83,
+      "hotkey": "5Gv9RSjcD1PdnVq65QEsVWdmrKX9dwkTFSavNT4HJ42kXg67",
+      "endpoint": "169.58.105.153:20037",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 29.28
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.81,
+        "min_ms": 25.86,
+        "max_ms": 1062.04
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 186,
+      "hotkey": "5ELPUF8roxPCGUaxw3jUt3gd2JFyupRG9QHWRctBDr3rPy1r",
+      "endpoint": "169.58.159.104:8091",
+      "incentive": 0.0006256198977645533,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 29.31
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.27,
+        "min_ms": 24.71,
+        "max_ms": 33.78
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 52,
+      "hotkey": "5FbhSpgJkQHXU1uVrQfNTsGBqryzhg6Z967sJFZAFGiDZZkQ",
+      "endpoint": "169.58.106.208:14001",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 29.43
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.1,
+        "min_ms": 26.57,
+        "max_ms": 1051.02
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 0,
+      "hotkey": "5Fk2oULUbDdZ5s8cV3SWk5Jz1ACkghUmww1nUDfZ3AxYr7w4",
+      "endpoint": "20.98.220.207:8115",
+      "incentive": 0.006805523765926604,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 29.44
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.21,
+        "min_ms": 25.55,
+        "max_ms": 32.4
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 61,
+      "hotkey": "5FKunktHVRawniLKxc962PWz7bkjZNnH3ZkyfCUHnQEtrTzh",
+      "endpoint": "169.58.106.29:36001",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 29.51
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.07,
+        "min_ms": 26.8,
+        "max_ms": 1046.72
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 209,
+      "hotkey": "5GEWuT7G6z9HJp1rRbU3nzUJGWm6M69VzYGAJDC3vkFJGfCR",
+      "endpoint": "178.105.3.50:8018",
+      "incentive": 0.0005493247882810712,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 29.52
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.37,
+        "min_ms": 28.37,
+        "max_ms": 1050.41
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 122,
+      "hotkey": "5F1pcvKLrewfPFEPZ6iQRemLyjPt9jAx5iiLrq6msAHwwkp4",
+      "endpoint": "169.58.106.28:20048",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 29.6
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.86,
+        "min_ms": 26.98,
+        "max_ms": 39.36
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 165,
+      "hotkey": "5HpgcCBaZ84doxGrqyYxFB7VFj3shpr72UUr2z7Es7A7Ze3H",
+      "endpoint": "205.209.118.186:10142",
+      "incentive": 0.002975509269855802,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 29.62
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.5,
+        "min_ms": 27.09,
+        "max_ms": 47.2
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 38,
+      "hotkey": "5E4vofnFKvAWahoy6iCVmKSZcy22bWzZeuyRkmKFvpHB8qaB",
+      "endpoint": "169.58.106.207:20016",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 29.72
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.0,
+        "min_ms": 26.22,
+        "max_ms": 37.41
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 210,
+      "hotkey": "5FHBxturJDJoJDP9z5CRPMx1uRgdPsWqWubXLszHVDTGEJXg",
+      "endpoint": "3.143.72.156:10096",
+      "incentive": 0.006378271152819104,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 30.18
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.22,
+        "min_ms": 25.69,
+        "max_ms": 1051.12
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 99,
+      "hotkey": "5F9hfmy6AjJdTYG2fKp9aViz1DCpfhKSJcCLwjD2pDwbDUe4",
+      "endpoint": "205.209.118.186:10089",
+      "incentive": 0.002975509269855802,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 30.2
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.85,
+        "min_ms": 27.74,
+        "max_ms": 33.97
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 97,
+      "hotkey": "5CfCFirQaBpwp3yTXxDBwGCQBnJxsbVnCg4Xx31hdD316dL4",
+      "endpoint": "84.32.220.92:8215",
+      "incentive": 0.011581597619592585,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 30.45
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.73,
+        "min_ms": 25.84,
+        "max_ms": 1057.3
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 75,
+      "hotkey": "5G7A7Y9y5kyK6ydNuRATirqWxERgCwhXxc1F2VgBrmponqPe",
+      "endpoint": "107.155.81.194:8103",
+      "incentive": 0.02230869001297017,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 30.55
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.82,
+        "min_ms": 26.69,
+        "max_ms": 1033.74
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 104,
+      "hotkey": "5FNQSi5J9bjRFGQEMxkqdeB4tPFPgDf4ZbiThKe1CdDgPGfP",
+      "endpoint": "52.247.110.111:8134",
+      "incentive": 0.00686655985351339,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 30.81
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.82,
+        "min_ms": 27.06,
+        "max_ms": 34.2
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 3,
+      "hotkey": "5Dz6EiArwjvuQCbPPnF1MPcW53Vx7WsRZ6h7z5KUgN3rUH8p",
+      "endpoint": "91.99.217.193:8019",
+      "incentive": 0.0007171740291447319,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 31.14
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.64,
+        "min_ms": 26.64,
+        "max_ms": 38.9
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 141,
+      "hotkey": "5FkF684znSsYy1bjsaTDYpZDYN983Z5kavsvv6bNYyuNZQHy",
+      "endpoint": "142.132.207.114:12326",
+      "incentive": 0.01475547417410544,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 31.15
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.1,
+        "min_ms": 27.54,
+        "max_ms": 35.28
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 156,
+      "hotkey": "5CqajVGyAqXBhVGpekkjXLmgjJZ8mg1kN1bA4B1H9CRqaBi3",
+      "endpoint": "169.58.106.29:14021",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 31.16
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 33.09,
+        "min_ms": 28.79,
+        "max_ms": 39.12
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 159,
+      "hotkey": "5FsQ7KGaLH6QvTQEQUUMuqJufZvryFQEvZLMCu9yhC7iGrFU",
+      "endpoint": "165.245.195.191:8130",
+      "incentive": 0.007354848554207675,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 31.18
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.92,
+        "min_ms": 28.94,
+        "max_ms": 33.32
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 236,
+      "hotkey": "5GGwrUxqLkMH4Qf7Pmx39z5noa3SeU4Fk5ojebR2FaVCKKaT",
+      "endpoint": "205.209.118.186:10062",
+      "incentive": 0.0030518043793392844,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 31.27
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.62,
+        "min_ms": 27.73,
+        "max_ms": 38.04
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 146,
+      "hotkey": "5H9gzbBrqbqLVqSZ5Xb6ACBEKDgR1A7ZAMwX3VA6CZ3ARTM9",
+      "endpoint": "178.105.70.242:8091",
+      "incentive": 0.0006256198977645533,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 31.33
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.99,
+        "min_ms": 29.13,
+        "max_ms": 38.87
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 228,
+      "hotkey": "5F7bpEVQwz2LFGQddJSUDFNy2ErXMU9ixUBqp4rbXaYxjqtd",
+      "endpoint": "20.98.220.207:8137",
+      "incentive": 0.006668192568856336,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 31.43
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.29,
+        "min_ms": 29.69,
+        "max_ms": 1030.59
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 245,
+      "hotkey": "5EbpCNGKUFZHTrZ7pHctAZZQF9gMPYUYZEK2rCiP2j3mHkTp",
+      "endpoint": "142.132.250.190:12326",
+      "incentive": 0.014679179064621958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 31.56
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.44,
+        "min_ms": 26.19,
+        "max_ms": 35.35
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 123,
+      "hotkey": "5FTiJd3RN21iqZaQWVmSHCUFfu8ShncJeZYAXPNNXAUoKHB5",
+      "endpoint": "52.247.110.111:8104",
+      "incentive": 0.006836041809719997,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 31.64
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 33.35,
+        "min_ms": 27.6,
+        "max_ms": 37.48
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 100,
+      "hotkey": "5F6dyk8k2L4nAjQkjhezB3GttLhsG5WskNqLjdQSu9v5j5NG",
+      "endpoint": "3.143.72.156:10049",
+      "incentive": 0.006576638437476158,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 31.64
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.13,
+        "min_ms": 27.23,
+        "max_ms": 39.4
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 181,
+      "hotkey": "5GspLVUdUgYduPmJaexzwmGMvKkQAbPz2P3CaJ52wWgJqF2o",
+      "endpoint": "205.209.118.186:10080",
+      "incentive": 0.0030060273136491952,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.16
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.76,
+        "min_ms": 25.57,
+        "max_ms": 38.53
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 82,
+      "hotkey": "5F48UyaK1Brmsq6hkvpdfbeFwTr4a3uJ3WX5NY5nPSXo3vfi",
+      "endpoint": "84.32.220.92:8206",
+      "incentive": 0.009628442816815443,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.17
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.79,
+        "min_ms": 26.99,
+        "max_ms": 1051.02
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 29,
+      "hotkey": "5FLHtVy1hfcwkVVuMchgb2VwuZLLt5aqQzN9cjuBoPfHJNrR",
+      "endpoint": "88.216.183.168:8187",
+      "incentive": 0.008361943999389639,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.24
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.54,
+        "min_ms": 26.05,
+        "max_ms": 1045.89
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 118,
+      "hotkey": "5CQGQBaXyL4epDJZBM1p5jhj8mgxjNQ9fwc5q7RdSTxSxDY2",
+      "endpoint": "169.58.105.156:11037",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.28
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 33.4,
+        "min_ms": 27.46,
+        "max_ms": 35.97
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 21,
+      "hotkey": "5CFv53GFJHUK7aExtc1dugSZbyKiBRLRnW5LzWy5JCTDKU6K",
+      "endpoint": "167.86.90.132:8091",
+      "incentive": 0.08516060120546273,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.31
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 34.83,
+        "min_ms": 26.64,
+        "max_ms": 1054.56
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 240,
+      "hotkey": "5DPoCCjTUjdmY9xe8hPFjo1fbozGseWgWa9VVdC6ZaEAKnR1",
+      "endpoint": "107.155.81.194:8104",
+      "incentive": 0.010467689021133745,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.38
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.66,
+        "min_ms": 26.98,
+        "max_ms": 33.64
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 49,
+      "hotkey": "5CPDHf11JMqkkXc6Qo7RYECV82RVN8vDc6rgEhSM3v6TEssn",
+      "endpoint": "169.58.105.156:20037",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.53
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 33.48,
+        "min_ms": 25.3,
+        "max_ms": 1035.98
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 74,
+      "hotkey": "5FvFVGvHX3b2gmcGVCGuuYsTD7gs7N9zA1xaitH4BHLExw3Z",
+      "endpoint": "169.58.106.126:20014",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.68
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.92,
+        "min_ms": 26.01,
+        "max_ms": 34.63
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 103,
+      "hotkey": "5CQ9GExdnaQbRH2NfCoMRypoeS9gTSzePJAYGPFaWkDEXpqz",
+      "endpoint": "169.58.106.209:24084",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.72
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.57,
+        "min_ms": 26.52,
+        "max_ms": 35.39
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 190,
+      "hotkey": "5D7J7cf4wzHbTcUYBqWrRzv3KrJg5FmaiUXRjnDYpMYnNvj4",
+      "endpoint": "77.42.117.163:8091",
+      "incentive": 0.0005951018539711605,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.77
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.26,
+        "min_ms": 26.16,
+        "max_ms": 30.84
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 223,
+      "hotkey": "5F1PQUAwnJNreQxPHJjFMi8pLvuA7RcUxVGoCKendm1xxg3S",
+      "endpoint": "65.109.90.172:8091",
+      "incentive": 0.0005188067444876783,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.78
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.18,
+        "min_ms": 26.24,
+        "max_ms": 31.74
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 229,
+      "hotkey": "5GxhkyZZyiSLbCvZeoh83G1R4dTLYGaoVGEGHcy61FbLNEe2",
+      "endpoint": "91.98.154.234:8618",
+      "incentive": 0.0005188067444876783,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.8
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.13,
+        "min_ms": 27.59,
+        "max_ms": 1058.13
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 238,
+      "hotkey": "5CiN1MSdSch6s9RyWGuzR7g8hNqk3iu14oV3G2RePXPBurxB",
+      "endpoint": "52.247.110.111:8112",
+      "incentive": 0.006195162890058747,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.9
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.41,
+        "min_ms": 28.34,
+        "max_ms": 1035.94
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 188,
+      "hotkey": "5E2GGiR3w2Hr9VDuHNs33FZpnBU1qCquVja6q9SWtanomy2c",
+      "endpoint": "205.209.118.186:10119",
+      "incentive": 0.002990768291752499,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.93
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.32,
+        "min_ms": 26.87,
+        "max_ms": 1050.2
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 166,
+      "hotkey": "5G4Unmh1rGZscdniXzUa96mTbRzPeFJqnUQNcURwqKBUih3x",
+      "endpoint": "205.209.118.186:10099",
+      "incentive": 0.0030212863355458916,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.97
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.52,
+        "min_ms": 25.64,
+        "max_ms": 1036.77
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 201,
+      "hotkey": "5DtpBB3FDCG4YMgPm1X9zjkCfXQcarjWTeSsG4JXgJbbtCTH",
+      "endpoint": "158.220.97.7:8096",
+      "incentive": 0.00784313725490196,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.98
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 38.45,
+        "min_ms": 28.18,
+        "max_ms": 45.48
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 242,
+      "hotkey": "5H3kNWEL4HKdVdCnF1VVxNNYwS2cPhetric1eFugXvzD7YFf",
+      "endpoint": "52.247.110.111:8135",
+      "incentive": 0.006424048218509193,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.99
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 34.95,
+        "min_ms": 30.64,
+        "max_ms": 1052.95
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 53,
+      "hotkey": "5HStHRFNpknbASYB1XRV48DN7HDgXgyNbUeJ6MDN9JQVpQHs",
+      "endpoint": "169.58.105.153:24100",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 32.99
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.87,
+        "min_ms": 27.09,
+        "max_ms": 1039.61
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 85,
+      "hotkey": "5C8LDSojwZjoZQPDXEkNgpJMtGz17PjiiQgVXB432f3BfJzQ",
+      "endpoint": "133.242.211.128:8091",
+      "incentive": 0.000686655985351339,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 33.09
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.71,
+        "min_ms": 25.71,
+        "max_ms": 1049.21
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 45,
+      "hotkey": "5GTUdNdMqAzVC5AACLCkRjj2jrZ7NpJD6BAYA5Qok49UCGm9",
+      "endpoint": "205.209.118.186:10143",
+      "incentive": 0.002975509269855802,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 33.1
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.67,
+        "min_ms": 23.94,
+        "max_ms": 32.76
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 155,
+      "hotkey": "5DUFNMrG5zpkwof4qSGjsD8m7YhDopZ5x7uV3KbVGSjF6F7X",
+      "endpoint": "169.58.106.206:20006",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 33.1
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.93,
+        "min_ms": 28.24,
+        "max_ms": 34.82
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 106,
+      "hotkey": "5CaMzGn6QFsc28fWsqwsm5Wvm442YGYjFiRhtTeCiSV7YMyK",
+      "endpoint": "169.58.106.208:14002",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 33.17
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.67,
+        "min_ms": 26.41,
+        "max_ms": 29.01
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 90,
+      "hotkey": "5DXSX9pLjwuHkZS3TviWRtDW4TF7HG4hPEiYpQPMVbzKKhAj",
+      "endpoint": "205.209.118.186:10130",
+      "incentive": 0.0031128404669260703,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 33.28
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.95,
+        "min_ms": 27.31,
+        "max_ms": 40.44
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 59,
+      "hotkey": "5GMtoVqGD9xoNYhXHhrnyjdymmf6N15ggaQpVHJcBKhnqJ1J",
+      "endpoint": "20.98.220.207:8131",
+      "incentive": 0.006591897459372854,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 33.33
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.42,
+        "min_ms": 26.67,
+        "max_ms": 34.8
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 95,
+      "hotkey": "5ES9XZ3ji8BdBUu3FaeeznKCCQEw9sMmdgDUmET7TXcinQpf",
+      "endpoint": "20.98.220.207:8112",
+      "incentive": 0.006103608758678569,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 33.33
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 26.96,
+        "min_ms": 24.97,
+        "max_ms": 34.34
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 113,
+      "hotkey": "5GstHKNovc81BHFNRZog1jhHnPhciSa3Brn4LeuwPFufM58t",
+      "endpoint": "169.58.106.126:20012",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 33.35
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.5,
+        "min_ms": 26.33,
+        "max_ms": 34.79
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 142,
+      "hotkey": "5EjsS3Wt9VrnAqD5om2rQ2Bi2ZDPUDici46aT5J6bNLKBJv2",
+      "endpoint": "20.98.220.207:8138",
+      "incentive": 0.006469825284199283,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 33.41
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.7,
+        "min_ms": 27.21,
+        "max_ms": 1055.18
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 96,
+      "hotkey": "5Gsryyti6WRKFSLSHRiopLEYcXUH7Aj19BVjBsYw4FUmFLGZ",
+      "endpoint": "205.209.118.186:10095",
+      "incentive": 0.0030518043793392844,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 33.44
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.32,
+        "min_ms": 27.33,
+        "max_ms": 33.6
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 235,
+      "hotkey": "5Ctxbyfhfw12nQGzAJQ8M1hcpPqR2U9MBGEHcZ4yHc6yLYo2",
+      "endpoint": "201.79.46.163:8128",
+      "incentive": 0.007965209430075532,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 33.78
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.64,
+        "min_ms": 25.23,
+        "max_ms": 1027.42
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 39,
+      "hotkey": "5DPnPzuBov7BFLY8D39qXkbaNpB5pcX5LBxHkZGcro52kHTU",
+      "endpoint": "169.58.105.155:14065",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 33.96
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.68,
+        "min_ms": 24.67,
+        "max_ms": 1039.71
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 90,
+      "hotkey": "5ETuMxiaqxSg75Vjey6Jdhup97BK5EKcp4hy6XS9GK3f1svK",
+      "endpoint": "172.236.106.123:8102",
+      "incentive": 0.00874341954680705,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 33.99
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.46,
+        "min_ms": 25.44,
+        "max_ms": 37.73
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 207,
+      "hotkey": "5HSpHe4apsXG8YjQZSuTxSXUAhwA9aFpaS2sz2fFfSSww7V6",
+      "endpoint": "66.23.239.158:8144",
+      "incentive": 0.006881818875410086,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 34.02
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.69,
+        "min_ms": 24.66,
+        "max_ms": 1047.82
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 210,
+      "hotkey": "5EsgnUyL3DBsFVw7k7znRRyuEyit2vmXNo7q4X8FrM8YY1sv",
+      "endpoint": "205.209.118.186:10014",
+      "incentive": 0.0030212863355458916,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 34.09
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.45,
+        "min_ms": 27.56,
+        "max_ms": 1049.61
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 0,
+      "hotkey": "5HGtAHxfVnpMM7kFeLJjTqZjD3UFvGTBZ3MUu5M3g1E2351h",
+      "endpoint": "205.209.118.186:10149",
+      "incentive": 0.002975509269855802,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 34.16
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.24,
+        "min_ms": 27.42,
+        "max_ms": 35.01
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 227,
+      "hotkey": "5G66uwCXLCHzP83wvj3gopedG1h45iN2tJDJ2aAodfco4dNz",
+      "endpoint": "205.209.118.186:10005",
+      "incentive": 0.003082322423132677,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 34.17
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.4,
+        "min_ms": 24.47,
+        "max_ms": 30.34
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 118,
+      "hotkey": "5H1EkGLcuCVL1qQ4hKFv5NJRdMz853LrUwCUC5LZn5w7aoJz",
+      "endpoint": "205.209.118.186:10100",
+      "incentive": 0.0030060273136491952,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 34.44
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.71,
+        "min_ms": 25.73,
+        "max_ms": 1038.11
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 233,
+      "hotkey": "5EqG6XcGupQ5aYYgYGeiWaLPDKjKD81BRcGvojgEoMU5SHe1",
+      "endpoint": "205.209.118.186:10015",
+      "incentive": 0.002990768291752499,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 34.61
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.66,
+        "min_ms": 25.54,
+        "max_ms": 34.93
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 89,
+      "hotkey": "5GvTQDBMmioKsj8S4dMm664HLDVg5yaPedD6jZWDQ5gt3YF1",
+      "endpoint": "205.209.118.186:10016",
+      "incentive": 0.003036545357442588,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 34.79
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 33.25,
+        "min_ms": 26.08,
+        "max_ms": 35.01
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 161,
+      "hotkey": "5DF9GQyCVr4ewk9Ke1eGhyc32AK3RqYNF5LnScbJ7CELqsCe",
+      "endpoint": "169.58.106.126:20015",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 35.04
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.61,
+        "min_ms": 25.75,
+        "max_ms": 41.6
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 9,
+      "hotkey": "5EjW5NR7TK1HhJ6otgxK9hrVYMJDeqiMr15rnPfRiP4qk7Vz",
+      "endpoint": "52.247.110.111:8117",
+      "incentive": 0.007003891050583658,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 35.18
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.03,
+        "min_ms": 26.2,
+        "max_ms": 1032.0
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 248,
+      "hotkey": "5ChVayCxVhEzS4eE9yAbAvzjTn9qMNFAxz7zESoNtSnAsKPB",
+      "endpoint": "52.15.217.107:8091",
+      "incentive": 0.00039673456931410697,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 35.3
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.85,
+        "min_ms": 26.85,
+        "max_ms": 1049.1
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 224,
+      "hotkey": "5CnqnXiLxkTWiXfYkub4CheZFZgbodFmvUjWKnNJyBxPuinx",
+      "endpoint": "116.202.232.181:55555",
+      "incentive": 0.1624475471122301,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 35.71
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 35.37,
+        "min_ms": 29.24,
+        "max_ms": 1042.8
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 119,
+      "hotkey": "5Eyfyk96NNAfCzrZw7qU7yPiwxSWbXTL1gBnmQVdiN4NcLxV",
+      "endpoint": "107.155.81.194:8093",
+      "incentive": 0.007019150072480354,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 35.95
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.82,
+        "min_ms": 31.45,
+        "max_ms": 1044.39
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 95,
+      "hotkey": "5E2FsJ1hnq3khQ2BD5j9HvDRdE98kAUbyJgoSVLCjWk1Jtvu",
+      "endpoint": "201.79.37.205:8156",
+      "incentive": 0.007141222247653925,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 35.99
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.62,
+        "min_ms": 25.21,
+        "max_ms": 1047.53
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 96,
+      "hotkey": "5D5WNhD2mvTuTTVpaZ38tJRQe8pjaKtBSnwxfpktwd2UbSYA",
+      "endpoint": "169.58.106.206:20004",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 36.05
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.71,
+        "min_ms": 26.37,
+        "max_ms": 45.24
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 73,
+      "hotkey": "5GC4T6zQiwqpkd4AJ9iTj3k6q1o95EmRUyErWoJ6vzdv5eGb",
+      "endpoint": "158.101.28.86:8091",
+      "incentive": 0.0007019150072480354,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 36.46
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 38.56,
+        "min_ms": 32.17,
+        "max_ms": 1026.69
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 98,
+      "hotkey": "5HYe845vcgLVcJbnne7DiswQFDmwa1bARCMWhFAxrY2u1MY5",
+      "endpoint": "82.65.160.60:50048",
+      "incentive": 0.0006713969634546426,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 36.49
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.02,
+        "min_ms": 26.82,
+        "max_ms": 1043.84
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 106,
+      "hotkey": "5CD2sGGx6Ur5Krd4Qz3ovvbT2iRT3NtkomwwxBRTMuShvaSQ",
+      "endpoint": "205.209.118.186:10032",
+      "incentive": 0.0030212863355458916,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 36.58
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.25,
+        "min_ms": 29.47,
+        "max_ms": 38.63
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 216,
+      "hotkey": "5FxbjB7qtzgU77yBgmGdpFKgXQPrRqhpYsZ7wavDxCojpfKh",
+      "endpoint": "205.209.118.186:10166",
+      "incentive": 0.0030212863355458916,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 36.6
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.63,
+        "min_ms": 26.69,
+        "max_ms": 1048.75
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 28,
+      "hotkey": "5FHXp76UB7J1j2k88GnAQR1g7F128E71xyPiAA6h8xu83Abr",
+      "endpoint": "201.79.37.205:8154",
+      "incentive": 0.011230640115968566,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 36.7
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 33.28,
+        "min_ms": 26.4,
+        "max_ms": 1031.85
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 124,
+      "hotkey": "5CPTcgwEENzmn2evYQBM2zsVMVEZbz6wmMikMjoLSgR8CwU6",
+      "endpoint": "158.220.97.7:8095",
+      "incentive": 0.01390096894789044,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 36.88
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.53,
+        "min_ms": 26.51,
+        "max_ms": 1040.46
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 14,
+      "hotkey": "5GKnqbJjup1qEZ7dxTENTkoCJQNkKekootpCdrAUBfoTHb5j",
+      "endpoint": "3.104.224.115:3389",
+      "incentive": 0.0007019150072480354,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 36.9
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.08,
+        "min_ms": 27.37,
+        "max_ms": 1061.41
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 23,
+      "hotkey": "5Eneom9yEJBBCcCdqpN5VCKBViztjAEfwJrDBizkXeQXgGms",
+      "endpoint": "205.209.118.186:10078",
+      "incentive": 0.0030670634012359807,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 37.16
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.72,
+        "min_ms": 27.31,
+        "max_ms": 35.52
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 10,
+      "hotkey": "5CXmh8pUg7VLzQvgG4RNFT4FZmuy4zm67TaQQimwxhkAu4qe",
+      "endpoint": "94.72.112.121:8091",
+      "incentive": 0.008285648889906157,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 37.25
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 33.0,
+        "min_ms": 26.09,
+        "max_ms": 35.39
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 215,
+      "hotkey": "5EfDYwj3ynpZXagG1HfVJF5yed8sDw8s4FSTFwT9iZpDfnLk",
+      "endpoint": "3.143.72.156:10093",
+      "incentive": 0.006256198977645533,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 37.33
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.22,
+        "min_ms": 27.18,
+        "max_ms": 1042.72
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 181,
+      "hotkey": "5HBmNgVZ5C26pd6AWung93fJqn6JGWFyW3Uhj14ftXKoW4cJ",
+      "endpoint": "20.98.220.207:8105",
+      "incentive": 0.006286717021438926,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 37.34
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.09,
+        "min_ms": 27.55,
+        "max_ms": 1037.55
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 13,
+      "hotkey": "5Fy31pF3kSR9VFo3i8JjBXEPHVqByo4WECwy3jEoySmrfvxm",
+      "endpoint": "52.247.110.111:8111",
+      "incentive": 0.006637674525062943,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 37.4
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.01,
+        "min_ms": 25.54,
+        "max_ms": 31.79
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 243,
+      "hotkey": "5GrtYd3ypTwKrqi2Med3XgCy8tJwx7q1ipBnVD4fGnA3FzFv",
+      "endpoint": "20.98.220.207:8143",
+      "incentive": 0.006729228656443122,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 37.62
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.52,
+        "min_ms": 24.44,
+        "max_ms": 35.37
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 126,
+      "hotkey": "5FJ7T13ifvi9YTJByAxwpawgqnGX6einUBeXyew3uddUzdkB",
+      "endpoint": "84.32.220.92:8202",
+      "incentive": 0.012558175020981156,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 37.68
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.99,
+        "min_ms": 25.5,
+        "max_ms": 34.69
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 116,
+      "hotkey": "5DvfkYGWEsJbCiGWzPuNRgZo4HQfxdauqQqpRTYuK1ykNCv3",
+      "endpoint": "44.250.121.118:16048",
+      "incentive": 0.006530861371786069,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 37.94
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 33.1,
+        "min_ms": 27.9,
+        "max_ms": 35.01
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 186,
+      "hotkey": "5CAKfLkw8cKSy2kUgRvw5R13gGCTA3qyph6LokJFbox7cvXP",
+      "endpoint": "201.79.37.205:8153",
+      "incentive": 0.012466620889600977,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 38.07
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.89,
+        "min_ms": 28.33,
+        "max_ms": 39.33
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 205,
+      "hotkey": "5Hn127QAwXJqStWM2mamwNvemnVrgpUiJdFLAcp1gqjapxjT",
+      "endpoint": "107.155.81.194:8100",
+      "incentive": 0.008987563897154192,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 38.08
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 26.85,
+        "min_ms": 24.73,
+        "max_ms": 34.51
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 40,
+      "hotkey": "5CUZNs6hxe2qESp7fBSYrogsTDrsG2bKAnYhb4mZCpoy7Vau",
+      "endpoint": "169.58.106.29:14024",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 38.18
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.14,
+        "min_ms": 27.97,
+        "max_ms": 34.94
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 15,
+      "hotkey": "5FTzHnxNSJgC3PeazVpjF2UJnYSELraem92fesADNDoH6SGD",
+      "endpoint": "201.79.46.163:8149",
+      "incentive": 0.007980468451972228,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 38.26
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.29,
+        "min_ms": 24.3,
+        "max_ms": 34.97
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 204,
+      "hotkey": "5GE2VFr9BsQfyjDExZafnLnwhv6CixzyKo91FEbbbhCFPmr6",
+      "endpoint": "205.209.118.186:10101",
+      "incentive": 0.003036545357442588,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 38.28
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.5,
+        "min_ms": 24.91,
+        "max_ms": 36.44
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 227,
+      "hotkey": "5FdssmdZrJditjPWs9FoRfKAu42LRN2kHUvomCqEVTRy1QTe",
+      "endpoint": "44.250.75.23:16059",
+      "incentive": 0.006683451590753032,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 38.52
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.67,
+        "min_ms": 26.77,
+        "max_ms": 38.91
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 173,
+      "hotkey": "5HGgxE4zT8QEivJ3EFQoCoYwBVDhywxpgSuf5dyXUj5Xp6pz",
+      "endpoint": "84.32.220.92:8203",
+      "incentive": 0.013534752422369727,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 38.58
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.55,
+        "min_ms": 27.16,
+        "max_ms": 45.34
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 159,
+      "hotkey": "5CPsz6d71M2SksMbPWbSh3Az4exNqDF4j7HjvQdRa8yWye1Z",
+      "endpoint": "169.58.106.206:20005",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 38.84
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 26.99,
+        "min_ms": 26.6,
+        "max_ms": 41.29
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 242,
+      "hotkey": "5CMRFJHekacwdBDbKJwk34KckXe6ruuP1djBvfyMpRyJepn6",
+      "endpoint": "178.104.225.160:33335",
+      "incentive": 0.0005188067444876783,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 38.9
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.46,
+        "min_ms": 24.9,
+        "max_ms": 36.75
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 65,
+      "hotkey": "5FRS8Ua5bEzwVGcojBmoiZ8i9aEXyim1mqCypbrigJqxBKbb",
+      "endpoint": "169.58.106.29:14016",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 39.15
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.2,
+        "min_ms": 27.7,
+        "max_ms": 39.82
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 130,
+      "hotkey": "5CrB5mzHhG9V4uMXASUjNXqtPU33AEtxExSCYVdr9e46bEc9",
+      "endpoint": "178.105.78.204:8021",
+      "incentive": 0.0006561379415579462,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 39.3
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.12,
+        "min_ms": 26.67,
+        "max_ms": 31.78
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 166,
+      "hotkey": "5ERDXte6Cb78bJ8mbQUy7vc5hdLUmhbC8RdV9zrSrNqjLDCV",
+      "endpoint": "20.98.220.207:8110",
+      "incentive": 0.006256198977645533,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 39.57
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.6,
+        "min_ms": 26.46,
+        "max_ms": 34.08
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 79,
+      "hotkey": "5ETmSFJjWVTdxquPt3AVTHEnjEfhFxTZigLTodgxz5TK78RU",
+      "endpoint": "66.23.239.158:8148",
+      "incentive": 0.00976577401388571,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 39.67
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.15,
+        "min_ms": 25.87,
+        "max_ms": 34.46
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 115,
+      "hotkey": "5Dk49uPyhfeoWTfYJ1bRbjvnAQvbwpk4uCDDgNEaTFQya9UW",
+      "endpoint": "169.58.106.203:20023",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 39.97
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 31.44,
+        "min_ms": 29.26,
+        "max_ms": 35.62
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 110,
+      "hotkey": "5Hpq2Ak5CYoEnbz2M6ZNhvoAkoQMnyTxZKrnrQuh7XJcuqKh",
+      "endpoint": "158.220.97.7:8094",
+      "incentive": 0.011703669794766156,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 40.47
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.71,
+        "min_ms": 27.12,
+        "max_ms": 34.58
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 147,
+      "hotkey": "5Dy1YXi7bJ64JYtpH3FW88SJqgxAtWoNA24JQ3HsN4owGcfo",
+      "endpoint": "148.251.51.182:8092",
+      "incentive": 0.0003509575036240177,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 40.71
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 33.3,
+        "min_ms": 29.03,
+        "max_ms": 35.68
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 160,
+      "hotkey": "5HSx4Kgy1CJUFTRxJaECT75nnivaAQZ458Kd97eXsModZFxG",
+      "endpoint": "172.236.106.123:8100",
+      "incentive": 0.010986495765621425,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 41.45
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.58,
+        "min_ms": 29.5,
+        "max_ms": 33.97
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 102,
+      "hotkey": "5H3T9qHr2DYChozDMuKoDKLiLDgHXzpGU9Fu7xFSZEkC1wT8",
+      "endpoint": "3.143.72.156:10026",
+      "incentive": 0.006195162890058747,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 42.12
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.66,
+        "min_ms": 26.12,
+        "max_ms": 36.37
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 156,
+      "hotkey": "5DXUDKdt196ar6usD1iFgUsdMLH55uEo4sDbscXBjLL2Kipm",
+      "endpoint": "93.127.141.19:8091",
+      "incentive": 0.009948882276646066,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 42.38
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.59,
+        "min_ms": 25.35,
+        "max_ms": 35.42
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 204,
+      "hotkey": "5HeLEyCgBpLMLDrUcCeNsu74azvRZsyucUJL1A511fbNfZNi",
+      "endpoint": "172.236.106.123:8101",
+      "incentive": 0.00912489509422446,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 43.09
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.64,
+        "min_ms": 25.7,
+        "max_ms": 39.03
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 11,
+      "hotkey": "5FKZSMCcCaG3rp765uUVTDzoquNi9n6bZx3nkH8xTQcUK4nU",
+      "endpoint": "84.32.220.92:8204",
+      "incentive": 0.011459525444419012,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 43.14
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 29.21,
+        "min_ms": 27.8,
+        "max_ms": 30.48
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 26,
+      "hotkey": "5CAAwgxCyf63W1HRMczZNwpqHmRS7qV4GpVJPkqKbn2A96oM",
+      "endpoint": "44.250.121.118:16024",
+      "incentive": 0.006500343327992676,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 43.76
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 32.63,
+        "min_ms": 29.98,
+        "max_ms": 34.57
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 65,
+      "hotkey": "5GgTUqeS17VQ9vwAocYFwPL5NSAbtJAT7A7o1GH64Bg2ZTFY",
+      "endpoint": "205.209.118.186:10144",
+      "incentive": 0.0030060273136491952,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 43.91
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.47,
+        "min_ms": 24.02,
+        "max_ms": 34.89
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 156,
+      "hotkey": "5CtrbRUexMUe6xxpjb2piPkLjKc8JTiDo1w1hFfK75qWWvSa",
+      "endpoint": "52.247.110.111:8132",
+      "incentive": 0.0063477531090257115,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 44.25
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.31,
+        "min_ms": 25.53,
+        "max_ms": 33.23
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 118,
+      "hotkey": "5DU131y5KwNhLgJQDvKGMB19S1iUw83YyBRive4aYveXL17y",
+      "endpoint": "44.250.75.23:16086",
+      "incentive": 0.0067750057221332115,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 44.48
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.68,
+        "min_ms": 25.05,
+        "max_ms": 32.76
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 198,
+      "hotkey": "5EfFzEEh4ZuDYihUPyKPPToo5De7AR74892KK5cuitFwRLAH",
+      "endpoint": "148.251.51.182:8091",
+      "incentive": 0.02169832913710231,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 46.45
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.14,
+        "min_ms": 25.95,
+        "max_ms": 38.83
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 23,
+      "hotkey": "5GGoNCEMb6idvUBt3swAsbb8bhrgyEkqQRq472vHh7J7Nwr9",
+      "endpoint": "52.247.110.111:8110",
+      "incentive": 0.0063935301747158006,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 46.61
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 27.4,
+        "min_ms": 26.35,
+        "max_ms": 29.84
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 44,
+      "hotkey": "5F21Mf6eBbmrFPaDURoaSrfj6ERR8TwyQfEmMWnZkdQwkYTY",
+      "endpoint": "205.209.118.186:10067",
+      "incentive": 0.003082322423132677,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 46.93
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 33.84,
+        "min_ms": 25.01,
+        "max_ms": 34.37
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 18,
+      "uid": 213,
+      "hotkey": "5E7X8D3U4FadSaAxDRbAb9yAnkAgzo89o9LdrYwwzcHTaKiV",
+      "endpoint": "46.225.45.183:8619",
+      "incentive": 0.0005340657663843748,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 47.84
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 33.73,
+        "min_ms": 28.81,
+        "max_ms": 34.42
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 13,
+      "uid": 128,
+      "hotkey": "5FZoXLMR16RaFBLmkasfEjBaDb794ZEHPZDmkPxRzSeZxeYJ",
+      "endpoint": "169.58.105.153:24099",
+      "incentive": 0.0012970168612191958,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 49.25
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 33.18,
+        "min_ms": 28.71,
+        "max_ms": 39.65
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 217,
+      "hotkey": "5CicCriqvxPmiyxiCnXWKsAeCqxNXNLiJxuq3Thgg5uhjZkp",
+      "endpoint": "205.209.118.186:10106",
+      "incentive": 0.0030518043793392844,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 49.75
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 33.26,
+        "min_ms": 27.0,
+        "max_ms": 35.51
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 32,
+      "uid": 205,
+      "hotkey": "5CodrrMbY3fprShLzYRFRuriha7BwZ14gft1bkq226MbdhbK",
+      "endpoint": "205.209.118.186:10141",
+      "incentive": 0.0030060273136491952,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 50.93
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.04,
+        "min_ms": 26.3,
+        "max_ms": 42.4
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 5,
+      "uid": 241,
+      "hotkey": "5CXKGpsx8jr4UcMBnhCVvyx6QH4TbL3VSRkGHX75AMtpKmcy",
+      "endpoint": "20.98.220.207:8117",
+      "incentive": 0.0069428549629968715,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 51.98
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 30.37,
+        "min_ms": 27.45,
+        "max_ms": 32.97
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    },
+    {
+      "netuid": 79,
+      "uid": 163,
+      "hotkey": "5HR1wSPBnufAKcjAnU6XCV85PWtm2mUrWRkynxX4TTcwLLq8",
+      "endpoint": "209.159.152.46:8150",
+      "incentive": 0.009185931181811246,
+      "dividends": 0.0,
+      "tcp": {
+        "status": "open",
+        "latency_ms": 1060.66
+      },
+      "benchmark": {
+        "success": 5,
+        "attempts": 5,
+        "median_ms": 28.96,
+        "min_ms": 25.08,
+        "max_ms": 32.81
+      },
+      "endpoint_verified": false,
+      "endpoint_status": "tcp_reachable",
+      "protocol_tested": false,
+      "ai_quality_tested": false
+    }
+  ]
+}

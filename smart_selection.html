@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d16">
+<title>Akıllı Miner Seçimi · BYBLACK TAO RADAR</title>
+<style>
+:root{color-scheme:dark;--bg:#080d16;--panel:#101a29;--line:#203149;--muted:#91a3b9;--text:#e8f1ff;--cyan:#36d9ff;--green:#36e6a0;--orange:#ffbd59;--red:#ff7b89}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#10243a 0,transparent 40%),var(--bg);color:var(--text);font:14px system-ui,Arial,sans-serif}
+header{padding:20px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:900;letter-spacing:1.8px}.brand span{color:var(--cyan)}
+.sub{color:var(--muted);font-size:11px;letter-spacing:1.8px;margin-top:4px}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.navlink{color:var(--text);text-decoration:none;border:1px solid #29415d;background:#0a1320;border-radius:20px;padding:7px 14px;font-size:12px}
+.navlink:hover{border-color:var(--cyan);color:var(--cyan)}
+.status{color:var(--green);border:1px solid #1d624d;border-radius:20px;padding:7px 12px;font-size:11px}
+main{max-width:1520px;margin:auto;padding:22px clamp(14px,3vw,36px)}
+h2{font-size:15px;letter-spacing:.9px;margin:0 0 12px}
+.muted{color:var(--muted)}
+.panel{background:linear-gradient(145deg,#132034,#0d1624);border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:15px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-bottom:15px}
+.card{background:linear-gradient(145deg,#132034,#0d1624);border:1px solid var(--line);border-radius:12px;padding:15px}
+.card small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
+.value{font-size:25px;font-weight:800;margin-top:6px}
+.cyan{color:var(--cyan)}.green{color:var(--green)}.orange{color:var(--orange)}.red{color:var(--red)}
+.warning{border-left:3px solid var(--orange);padding:10px 12px;background:#241d13;color:#f4d6a5;font-size:12px;border-radius:6px;margin:10px 0;line-height:1.5}
+.warning.critical{border-left-color:var(--red);background:#2a1419;color:#ffb8bf}
+.info-ok{border-left:3px solid var(--green);padding:10px 12px;background:#0f2620;color:#8df2cb;font-size:12px;border-radius:6px;margin:10px 0;line-height:1.5}
+.formula-box{background:#0a1320;border:1px solid #203149;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.55}
+.formula-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.formula-item{background:#101a29;border:1px solid #1f334d;border-radius:8px;padding:8px 10px}
+.formula-item small{display:block;color:var(--muted);font-size:10px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input,select,button{background:#0a1320;color:var(--text);border:1px solid #29415d;border-radius:8px;padding:9px 11px;font:inherit;font-size:13px}
+button{cursor:pointer}button:hover{border-color:var(--cyan)}
+.btn-sm{padding:5px 9px;font-size:11px;border-radius:6px}
+.checklabel{display:inline-flex;align-items:center;gap:6px;background:#0a1320;border:1px solid #29415d;border-radius:8px;padding:8px 11px;font-size:12px;cursor:pointer;user-select:none}
+.checklabel input{margin:0;accent-color:var(--cyan)}
+.tablewrap{overflow:auto;max-height:500px}
+table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
+th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #1c2b40;vertical-align:middle}
+th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#101a29;z-index:1}
+tr:hover td{background:#17263a}
+.wrapcell{white-space:normal;min-width:220px;max-width:340px;line-height:1.4}
+.tag{border:1px solid #28516a;color:var(--cyan);border-radius:5px;padding:3px 6px;font-size:10px;display:inline-block}
+.badge{display:inline-block;border-radius:6px;padding:3px 7px;font-size:10px;font-weight:700;border:1px solid transparent;margin-right:4px}
+.b-strong{background:#102b23;color:#55f0b3;border-color:#1f6f54}
+.b-candidate{background:#11263b;color:#7edfff;border-color:#235e86}
+.b-caution{background:#2d1519;color:#ff9494;border-color:#742b37}
+.b-warn{background:#2a2210;color:#ffd07a;border-color:#6d511c}
+.b-muted{background:#182334;color:#a8b8cd;border-color:#334966}
+.confidence-high{background:#102b23;color:#55f0b3;border-color:#1f6f54}
+.confidence-medium{background:#2a2210;color:#ffd07a;border-color:#6d511c}
+.confidence-low{background:#2d1519;color:#ff9494;border-color:#742b37}
+.confidence-cell{min-width:105px}
+.confidence-bar{height:5px;background:#1b2a3d;border-radius:6px;overflow:hidden;margin-top:4px}
+.confidence-fill{height:100%;background:var(--cyan);border-radius:6px}
+.confidence-fill.high{background:var(--green)}.confidence-fill.medium{background:var(--orange)}.confidence-fill.low{background:var(--red)}
+.score-cell{min-width:110px}
+.score-bar{height:6px;background:#1b2a3d;border-radius:6px;overflow:hidden;margin-top:4px}
+.score-fill{height:100%;border-radius:6px;background:var(--cyan)}
+.score-fill.strong{background:var(--green)}
+.score-fill.candidate{background:var(--cyan)}
+.score-fill.caution{background:var(--red)}
+.empty-state{padding:20px;background:#0a1320;border:1px dashed #334966;border-radius:10px;color:var(--muted);line-height:1.6}
+.clickable{cursor:pointer}
+#error{display:none;color:#ff9c9c;margin-bottom:12px;font-size:12px;padding:10px;background:#2a1419;border:1px solid #742b37;border-radius:8px}
+.modal{display:none;position:fixed;inset:0;z-index:99;background:#030812df;padding:18px;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modalbox{width:min(760px,100%);max-height:90vh;overflow:auto;background:#101a29;border:1px solid #31516f;border-radius:15px;padding:20px;box-shadow:0 20px 80px #000}
+.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.closebtn{font-size:18px;padding:5px 12px}
+.detailgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.detail{background:#0a1320;border:1px solid #203149;border-radius:9px;padding:11px;min-width:0}
+.detail small{display:block;color:var(--muted);font-size:10px;letter-spacing:.8px;margin-bottom:5px}
+.detail strong{font-size:13px;overflow-wrap:anywhere}
+.detail.wide{grid-column:1/-1}
+.reason-list{margin:6px 0 0;padding-left:18px;font-size:12px;line-height:1.55}
+.detailstatus{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #203149;font-size:12px}
+.breakdown-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;white-space:normal}
+.breakdown-table th,.breakdown-table td{padding:8px;border-bottom:1px solid #1c2b40;text-align:left;vertical-align:top}
+.breakdown-table th{position:static;background:#0d1726;color:var(--muted)}
+.footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0 10px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.formula-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cards{grid-template-columns:repeat(2,1fr)}.formula-grid{grid-template-columns:1fr}.detailgrid{grid-template-columns:1fr}.detail.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="brand">BYBLACK <span>TAO RADAR</span> · AKILLI MINER SEÇİMİ</div>
+  <div class="sub">GÜVENİLİR, İSTİKRARLI VE EKONOMİK ADAY ANALİZİ · READ-ONLY</div>
+ </div>
+ <div class="header-actions">
+  <a class="navlink" href="/dashboard">← Ana Dashboard</a>
+  <div class="status">● API <span id="connection">KONTROL EDİLİYOR</span></div>
+ </div>
+</header>
+
+<main>
+ <div id="error"></div>
+
+ <div class="warning" id="tcpWarning">Akıllı seçim puanı yalnızca geçmiş TCP bağlantı ölçümlerine ve snapshot içindeki ekonomik/ağ sinyallerine dayanır. AI yanıt süresi, model kalitesi veya gerçek Bittensor protokol başarısı ölçümü değildir.</div>
+ <div id="freshnessBanner" class="info-ok">Veri güncelliği kontrol ediliyor...</div>
+ <section class="panel" id="riskAlertPanel" style="display:none">
+  <h2>⚠️ OTOMATİK MINER RİSK UYARILARI</h2>
+  <div id="riskAlertSummary" class="muted">Risk sinyalleri kontrol ediliyor...</div>
+  <div id="riskAlertList" style="margin-top:8px"></div>
+ </section>
+
+ <section class="cards">
+  <div class="card"><small>ANALİZ EDİLEN SUBNET</small><div class="value cyan" id="kSubnets">—</div></div>
+  <div class="card"><small>UYGUN ADAY</small><div class="value" id="kEligible">—</div></div>
+  <div class="card"><small>GÜÇLÜ ADAY</small><div class="value green" id="kStrong">—</div></div>
+  <div class="card"><small>YETERSİZ VERİ (HARİÇ)</small><div class="value orange" id="kExcluded">—</div></div>
+  <div class="card"><small>ANOMALİ / ENDPOINT DEĞ.</small><div class="value red" id="kRisks">—</div></div>
+  <div class="card"><small>PROTOKOL TESTİ</small><div class="value" id="kProtocol">—</div></div>
+ </section>
+
+ <section class="panel">
+  <h2>🎯 EN İYİ 10 MINER ÖNERİSİ</h2>
+  <div class="formula-box" style="margin-bottom:12px">
+   <div><b>Puanlama Algoritması (0–100):</b> <span class="muted" id="algoFormula">Sağlık (0–45) + TCP Başarı (0–20) + İstikrar (0–15) + Ekonomik Sinyal (0–10) + Güncellik/Kararlılık (0–10)</span></div>
+   <div class="formula-grid">
+    <div class="formula-item"><small>SAĞLIK (%45)</small><code>45 × (sağlık / 100)</code></div>
+    <div class="formula-item"><small>TCP BAŞARI (%20)</small><code>20 × başarı_oranı</code></div>
+    <div class="formula-item"><small>İSTİKRAR (%15)</small><code>15 × (1 − min(CV,0.75)/0.75)</code></div>
+    <div class="formula-item"><small>EKONOMİK (%10)</small><code>10 × (inc / sn_max)</code></div>
+    <div class="formula-item"><small>GÜNCELLİK (%10)</small><code>10 − eskilik − risk cezası</code></div>
+   </div>
+   <div class="muted" id="algoPolicy" style="margin-top:7px;font-size:11px">Yetersiz verili miner'lar öneri listesinden çıkarılır. Gerçek protokol/AI testi yapılmadıysa başarılı gösterilmez.</div>
+  </div>
+
+  <div class="toolbar">
+   <select id="subnetFilter"><option value="">Tüm subnetler</option></select>
+   <select id="sortBy">
+    <option value="smart_score">Akıllı seçim puanı</option>
+    <option value="subnet">Subnet bazında</option>
+    <option value="health_score">Sağlık puanı</option>
+    <option value="success_rate">TCP başarı oranı</option>
+    <option value="median_ms">En düşük medyan gecikme</option>
+    <option value="incentive">Incentive yüksekten düşüğe</option>
+     <option value="confidence_score">Confidence Score yüksekten düşüğe</option>
+   </select>
+   <select id="limitSelect">
+    <option value="10" selected>İlk 10</option>
+    <option value="20">İlk 20</option>
+    <option value="50">İlk 50</option>
+   </select>
+   <select id="maxAgeHours">
+    <option value="6">Eskilik eşiği: 6 saat</option>
+    <option value="24" selected>Eskilik eşiği: 24 saat</option>
+    <option value="72">Eskilik eşiği: 72 saat</option>
+   </select>
+   <label class="checklabel"><input type="checkbox" id="excludeAnomalies"> Anomalileri hariç tut</label>
+   <button id="refreshBtn">↻ Yenile</button>
+  </div>
+
+  <div id="topContainer">
+   <div class="empty-state">Veriler yükleniyor...</div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>🛰 SUBNET BAZLI ÖZET VE SIRALAMA</h2>
+  <div class="muted" style="font-size:11px;margin-bottom:10px">Bir subnet satırına tıklayarak yukarıdaki öneri listesini o subnet için filtreleyebilirsiniz.</div>
+  <div class="tablewrap">
+   <table>
+    <thead>
+     <tr>
+      <th>SUBNET</th>
+      <th>DURUM</th>
+      <th>TOPLAM</th>
+      <th>UYGUN ADAY</th>
+      <th>YETERSİZ VERİ</th>
+      <th>ESKİ VERİ</th>
+      <th>KOPMA</th>
+      <th>GECİKME ARTIŞI</th>
+      <th>ENDPOINT DEĞ.</th>
+      <th>EN İYİ PUAN</th>
+     </tr>
+    </thead>
+    <tbody id="subnetRows"><tr><td colspan="10">Yükleniyor...</td></tr></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+   <h2 style="margin:0">⛔ ÖNERİ DIŞI BIRAKILAN MINER'LAR</h2>
+   <label class="checklabel"><input type="checkbox" id="showExcluded"> Listeyi göster</label>
+  </div>
+  <div class="muted" id="excludedInfo" style="font-size:12px;margin-bottom:10px">Özet yükleniyor...</div>
+  <div id="excludedWrap" style="display:none">
+   <div class="tablewrap">
+    <table>
+     <thead>
+      <tr>
+       <th>SUBNET</th>
+       <th>UID</th>
+       <th>DURUM</th>
+       <th>ÖLÇÜM</th>
+       <th>TCP BAŞARI</th>
+       <th>MEDYAN</th>
+       <th>TAZELİK</th>
+       <th>GÜVEN PUANI</th>
+       <th>HARİÇ BIRAKMA NEDENİ</th>
+       <th>GEÇMİŞ</th>
+      </tr>
+     </thead>
+     <tbody id="excludedRows"></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <div class="footer">BYBLACK TAO RADAR · AKILLI MINER SEÇİM MOTORU · <span id="updated">Güncelleme bekleniyor</span></div>
+</main>
+
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-label="Miner seçim ve ölçüm geçmişi">
+ <div class="modalbox">
+  <div class="modalhead">
+   <div>
+    <h2 id="modalTitle" style="margin:0">MINER DETAYI</h2>
+    <div class="muted" id="modalSubtitle" style="font-size:12px">Seçim gerekçesi ve ölçüm geçmişi</div>
+   </div>
+   <button class="closebtn" id="closeModal" aria-label="Kapat">✕</button>
+  </div>
+  <div id="modalBody" class="muted">Yükleniyor...</div>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let latestReport=null;
+let lastLoadedNetuidList=[];
+
+function esc(v){
+ return String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+const num=(v,d=2)=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v))?Number(v).toFixed(d):"—";
+const fmtMs=v=>v==null?"—":`${num(v,2)} ms`;
+function showError(msg){$("error").style.display="block";$("error").textContent=msg;}
+function clearError(){$("error").style.display="none";}
+async function get(path){
+ const r=await fetch(path,{cache:"no-store"});
+ if(!r.ok)throw Error(`${path} HTTP ${r.status}`);
+ return r.json();
+}
+function tierBadge(tier,label){
+ const cls=tier==="strong"?"b-strong":tier==="candidate"?"b-candidate":"b-caution";
+ return `<span class="badge ${cls}">${esc(label)}</span>`;
+}
+function confidenceBadge(m){
+ const score=Number(m?.confidence_score);
+ const level=String(m?.confidence_level||m?.confidence?.level||"LOW").toUpperCase();
+ const safeScore=Number.isFinite(score)?Math.max(0,Math.min(100,score)):0;
+ const cls=level==="HIGH"?"high":level==="MEDIUM"?"medium":"low";
+ return `<div class="confidence-cell"><span class="badge confidence-${cls}">${esc(level)} · ${esc(num(safeScore,1))}</span><div class="confidence-bar"><div class="confidence-fill ${cls}" style="width:${safeScore}%"></div></div></div>`;
+}
+function freshnessBadge(f){
+ if(!f)return '<span class="badge b-muted">—</span>';
+ if(f.status==="fresh")return `<span class="badge b-strong">Güncel (${esc(num(f.age_hours,1))} sa)</span>`;
+ if(f.status==="aging")return `<span class="badge b-warn">Kısmen Eski (${esc(num(f.age_hours,1))} sa)</span>`;
+ if(f.status==="stale"||f.status==="critical_stale")return `<span class="badge b-caution">${esc(f.label)} (${esc(num(f.age_hours,1))} sa)</span>`;
+ return `<span class="badge b-caution">${esc(f.label||"Tarih yok")}</span>`;
+}
+
+async function loadRiskAlerts(netuid){
+ const box=$("riskAlertPanel"), summary=$("riskAlertSummary"), list=$("riskAlertList");
+ try{
+  const q=new URLSearchParams({confidence_below:"60",limit:"30"});
+  if(netuid)q.set("netuid",netuid);
+  const data=await get(`/api/miners/risk-alerts?${q.toString()}`);
+  box.style.display="block";
+  if(!data.total_alerts){
+   summary.innerHTML='<span class="green">Aktif risk uyarısı yok.</span>';
+   list.innerHTML='<div class="info-ok">Mevcut verilerde tanımlı eşiklere göre uyarı üreten miner bulunmadı.</div>';
+   return;
+  }
+  summary.textContent=`${data.total_alerts} miner için risk sinyali bulundu. İlk ${data.count} kayıt gösteriliyor.`;
+  list.innerHTML=data.results.map(x=>`<div class="warning ${x.severity==="high"?"critical":""}" style="margin:7px 0">
+   <b>SN ${esc(x.netuid)} · UID ${esc(x.uid)}</b> · Confidence ${esc(num(x.confidence_score,2))}/100
+   <div>${x.reasons.map(esc).join(" · ")}</div>
+   <button class="btn-sm" data-action="detail" data-netuid="${esc(x.netuid)}" data-uid="${esc(x.uid)}" style="margin-top:6px">Detayı aç</button>
+  </div>`).join("");
+ }catch(e){
+  box.style.display="block";
+  summary.textContent="Risk uyarıları alınamadı: "+e.message;
+  list.innerHTML="";
+ }
+}
+
+function renderFreshnessBanner(df){
+ const el=$("freshnessBanner");
+ if(!df){el.className="warning";el.textContent="Veri güncelliği bilgisi alınamadı.";return;}
+ const snapTxt=df.snapshot?.age_hours!=null?`Snapshot yaşı: ${num(df.snapshot.age_hours,1)} saat (${df.snapshot.label})`:"Snapshot tarihi bilinmiyor";
+ const histTxt=df.history?.age_hours!=null?`Son ölçüm geçmişi: ${num(df.history.age_hours,1)} saat (${df.history.label})`:"Ölçüm geçmişi tarihi bilinmiyor";
+ if(df.any_stale){
+  el.className="warning critical";
+  el.textContent=`⚠ VERİLER ESKİ — ${snapTxt} · ${histTxt}. ${(df.warnings||[]).join(" ")}`;
+ }else if(df.history?.status==="aging"||df.snapshot?.status==="aging"){
+  el.className="warning";
+  el.textContent=`Veri güncelliği uyarısı: ${snapTxt} · ${histTxt}. Yeni ölçüm alınması önerilir.`;
+ }else{
+  el.className="info-ok";
+  el.textContent=`✓ Veriler güncel — ${snapTxt} · ${histTxt}.`;
+ }
+}
+
+function populateSubnets(report){
+ const sel=$("subnetFilter");
+ const prev=sel.value;
+ const nums=(report.subnet_rankings||[]).map(s=>Number(s.netuid)).filter(Number.isSafeInteger);
+ if(nums.length>1 || !lastLoadedNetuidList.length){
+  lastLoadedNetuidList=[...new Set([...lastLoadedNetuidList,...nums])].sort((a,b)=>a-b);
+ }
+ sel.replaceChildren();
+ const all=document.createElement("option");
+ all.value="";all.textContent="Tüm subnetler";sel.appendChild(all);
+ lastLoadedNetuidList.forEach(n=>{
+  const opt=document.createElement("option");
+  opt.value=String(n);opt.textContent=`Subnet ${n}`;sel.appendChild(opt);
+ });
+ sel.value=prev;
+}
+
+function renderTop(report){
+ const items=report.top_recommendations||[];
+ const container=$("topContainer");
+ if(!items.length){
+  const ex=report.excluded_summary||{};
+  container.innerHTML=`<div class="empty-state">
+   <strong style="color:var(--orange)">Şu an öneri listesine girebilen miner bulunmuyor.</strong><br>
+   Yetersiz verili miner'lar (${esc(ex.insufficient_data??0)} miner) öneri politikası gereği listeden çıkarıldı.
+   Öneri oluşması için her miner'da en az <b>${esc(report.algorithm?.eligibility?.min_records??3)} geçmiş ölçüm</b> ve
+   <b>${esc(report.algorithm?.eligibility?.min_attempts??10)} TCP denemesi</b> gereklidir.<br>
+   Mevcut kayıtların ham istatistik ve geçmişlerini görmek için aşağıdaki <b>Öneri Dışı Bırakılan Miner'lar</b> listesini açabilirsiniz.
+  </div>`;
+  return;
+ }
+ const rows=items.map(m=>{
+  const c=m.connection||{},l=m.latency||{};
+  const riskTags=[];
+  if(m.flags?.full_outage_detected)riskTags.push('<span class="badge b-caution">Tam Kopma</span>');
+  else if(m.flags?.connection_drop_detected)riskTags.push('<span class="badge b-warn">Kopma</span>');
+  if(m.flags?.latency_spike_detected)riskTags.push('<span class="badge b-warn">Gecikme Artışı</span>');
+  if(m.endpoint_changed)riskTags.push('<span class="badge b-warn">Endpoint Değ.</span>');
+  const pct=Math.max(0,Math.min(100,Number(m.smart_score)||0));
+  return `<tr>
+   <td><b>${esc(m.rank)}</b></td>
+   <td><span class="tag">SN${esc(m.netuid)}</span></td>
+   <td>${esc(m.uid)}</td>
+   <td>${tierBadge(m.tier,m.tier_label)}</td>
+   <td class="score-cell"><b>${esc(num(m.smart_score,2))} / 100</b><div class="score-bar"><div class="score-fill ${esc(m.tier)}" style="width:${pct}%"></div></div></td>
+   <td>${confidenceBadge(m)}</td>
+   <td>${esc(num(m.reliability_score,2))}</td>
+   <td>${esc(num(c.success_rate_pct,1))}% <span class="muted">(${esc(c.total_success)}/${esc(c.total_attempts)})</span></td>
+   <td>${esc(fmtMs(l.median_ms))} <span class="muted">CV ${l.cv==null?"—":esc(num(l.cv,3))}</span></td>
+   <td>${m.incentive==null?"—":esc(num(m.incentive,6))}</td>
+   <td>${freshnessBadge(m.freshness)}</td>
+   <td><span class="badge ${m.protocol_tested?"b-strong":"b-muted"}">${esc(m.protocol_status)}</span></td>
+   <td class="wrapcell">${esc(m.selection_reasons?.summary||"—")}<div style="margin-top:4px">${riskTags.join("")}</div></td>
+   <td><button class="btn-sm" data-action="detail" data-netuid="${esc(m.netuid)}" data-uid="${esc(m.uid)}">Geçmiş &amp; Gerekçe</button></td>
+  </tr>`;
+ }).join("");
+ container.innerHTML=`<div class="tablewrap"><table>
+  <thead><tr>
+   <th>SIRA</th><th>SUBNET</th><th>UID</th><th>KADEME</th><th>SEÇİM PUANI</th><th>GÜVEN PUANI</th><th>SAĞLIK</th><th>TCP BAŞARI</th><th>MEDYAN / CV</th><th>INCENTIVE</th><th>TAZELİK</th><th>PROTOKOL</th><th>SEÇİM GEREKÇESİ</th><th>DETAY</th>
+  </tr></thead>
+  <tbody id="topRows">${rows}</tbody>
+ </table></div>`;
+}
+
+function renderSubnets(report){
+ const list=report.subnet_rankings||[];
+ // Önce miner içeren subnetleri göster
+ const ordered=list.slice().sort((a,b)=>(b.total_miners>0)-(a.total_miners>0)||b.eligible_count-a.eligible_count||a.netuid-b.netuid);
+ $("subnetRows").innerHTML=ordered.map(s=>{
+  const best=s.top_miners&&s.top_miners.length?`${esc(num(s.top_miners[0].smart_score,2))} / 100 (#${esc(s.top_miners[0].uid)})`:"—";
+  return `<tr class="clickable" data-filter-netuid="${esc(s.netuid)}" title="Bu subnet için filtrele">
+   <td><span class="tag">SN${esc(s.netuid)}</span> ${s.name?`<span class="muted">${esc(s.name)}</span>`:""}</td>
+   <td>${esc(s.state||"—")}</td>
+   <td>${esc(s.total_miners)}</td>
+   <td class="${s.eligible_count>0?"green":"muted"}">${esc(s.eligible_count)}</td>
+   <td class="${s.excluded_insufficient_count>0?"orange":"muted"}">${esc(s.excluded_insufficient_count)}</td>
+   <td class="${s.stale_count>0?"red":"muted"}">${esc(s.stale_count)}</td>
+   <td class="${s.connection_drop_count>0?"red":"muted"}">${esc(s.connection_drop_count)}</td>
+   <td class="${s.latency_spike_count>0?"orange":"muted"}">${esc(s.latency_spike_count)}</td>
+   <td class="${s.endpoint_changed_count>0?"orange":"muted"}">${esc(s.endpoint_changed_count)}</td>
+   <td>${best}</td>
+  </tr>`;
+ }).join("")||'<tr><td colspan="10">Subnet bulunamadı</td></tr>';
+}
+
+function renderExcluded(report){
+ const ex=report.excluded_summary||{};
+ $("excludedInfo").textContent=`Toplam ${ex.total_excluded??0} miner öneri dışı bırakıldı (${ex.insufficient_data??0} yetersiz veri, ${ex.active_anomaly??0} aktif anomali filtresi). ${ex.policy||""}`;
+ const show=$("showExcluded").checked;
+ $("excludedWrap").style.display=show?"block":"none";
+ if(!show)return;
+ const rows=(report.excluded_miners||[]).map(m=>`<tr>
+  <td><span class="tag">SN${esc(m.netuid)}</span></td>
+  <td>${esc(m.uid)}</td>
+  <td><span class="badge b-muted">${esc(m.health_label)}</span></td>
+  <td>${esc(m.record_count)} kayıt / ${esc(m.total_attempts)} deneme</td>
+  <td>${m.total_attempts>0?`${esc(num(m.success_rate_pct,1))}%`:"—"}</td>
+  <td>${esc(fmtMs(m.median_ms))}</td>
+  <td>${freshnessBadge(m.freshness)}</td>
+  <td>${confidenceBadge(m)}</td>
+  <td class="wrapcell">${esc(m.exclusion_reason)}</td>
+  <td><button class="btn-sm" data-action="detail" data-netuid="${esc(m.netuid)}" data-uid="${esc(m.uid)}">Geçmiş</button></td>
+ </tr>`).join("");
+ $("excludedRows").innerHTML=rows||'<tr><td colspan="10">Öneri dışı miner yok</td></tr>';
+}
+
+function findCandidate(netuid,uid){
+ if(!latestReport)return null;
+ const inTop=(latestReport.top_recommendations||[]).find(x=>String(x.netuid)===String(netuid)&&String(x.uid)===String(uid));
+ if(inTop)return inTop;
+ const excluded=(latestReport.excluded_miners||[]).find(x=>String(x.netuid)===String(netuid)&&String(x.uid)===String(uid));
+ if(excluded)return excluded;
+ for(const s of latestReport.subnet_rankings||[]){
+  const found=(s.top_miners||[]).find(x=>String(x.netuid)===String(netuid)&&String(x.uid)===String(uid));
+  if(found)return found;
+ }
+ return null;
+}
+
+async function openMinerDetail(netuid,uid){
+ const modal=$("detailModal"),body=$("modalBody");
+ $("modalTitle").textContent=`SN${netuid} · UID ${uid}`;
+ $("modalSubtitle").textContent="Seçim gerekçesi, sağlık puanı ve ölçüm geçmişi";
+ body.textContent="Veriler yükleniyor...";
+ modal.classList.add("show");
+ try{
+  const candidate=findCandidate(netuid,uid);
+  const [health,history]=await Promise.all([
+   get(`/api/miners/${encodeURIComponent(netuid)}/${encodeURIComponent(uid)}/health`),
+   get(`/api/miners/${encodeURIComponent(netuid)}/${encodeURIComponent(uid)}/history?limit=100`)
+  ]);
+  const c=health.connection||{},l=health.latency||{};
+  let selectionHtml="";
+  const confidence=candidate?.confidence || (candidate ? {score:candidate.confidence_score,level:candidate.confidence_level,reasons:candidate.confidence_reasons,components:{}} : null);
+  const confidenceHtml=confidence?`<div class="detail wide" style="margin-bottom:12px;border-color:#31516f">
+   <small>VERİ GÜVENİ · CONFIDENCE SCORE</small>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 8px">
+    ${confidenceBadge({confidence_score:confidence.score,confidence_level:confidence.level})}
+    <span class="muted" style="font-size:11px">Performans puanı değildir; kanıt/veri yeterliliğini gösterir.</span>
+   </div>
+   ${(confidence.reasons||[]).length?`<ul class="reason-list">${confidence.reasons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<div class="info-ok">Güven puanını düşüren ek gerekçe yok.</div>'}
+   <div class="muted" style="font-size:10px;margin-top:8px">Bileşenler: ${Object.entries(confidence.components||{}).map(([k,v])=>`${esc(k)} ${esc(num(v,1))}`).join(" · ")||"—"}</div>
+  </div>`:"";
+  if(candidate){
+   const pos=(candidate.selection_reasons?.positive||[]).map(x=>`<li class="green">${esc(x)}</li>`).join("");
+   const warn=(candidate.selection_reasons?.warnings||[]).map(x=>`<li class="orange">${esc(x)}</li>`).join("");
+   const compRows=(candidate.score_breakdown?.components||[]).map(comp=>`<tr>
+    <td><b>${esc(comp.label)}</b></td>
+    <td><code>${esc(comp.calculation)}</code></td>
+    <td><b>${esc(num(comp.points,2))} / ${esc(num(comp.max_points,0))}</b></td>
+   </tr>`).join("");
+   selectionHtml=confidenceHtml+`
+    <div class="detail wide" style="margin-bottom:12px">
+     <small>AKILLI SEÇİM DEĞERLENDİRMESİ</small>
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 8px">
+      ${tierBadge(candidate.tier,candidate.tier_label)}
+      <strong>Seçim Puanı: ${esc(num(candidate.smart_score,2))} / 100</strong>
+     </div>
+     ${pos?`<div style="font-size:11px;color:var(--muted);margin-top:6px">Olumlu Gerekçeler</div><ul class="reason-list">${pos}</ul>`:""}
+     ${warn?`<div style="font-size:11px;color:var(--muted);margin-top:8px">Uyarılar ve Riskler</div><ul class="reason-list">${warn}</ul>`:""}
+     <div style="overflow-x:auto">
+      <table class="breakdown-table">
+       <thead><tr><th>Bileşen</th><th>Hesaplama</th><th>Puan</th></tr></thead>
+       <tbody>${compRows}</tbody>
+       <tfoot><tr><th colspan="2">Toplam Seçim Puanı</th><th>${esc(num(candidate.smart_score,2))} / 100</th></tr></tfoot>
+      </table>
+     </div>
+    </div>`;
+  }else{
+   selectionHtml=confidenceHtml+`<div class="warning"><b>Öneri Dışı (Yetersiz Veri):</b> ${esc(health.insufficient_reason||"Yeterli geçmiş ölçüm bulunmuyor.")}</div>`;
+  }
+
+  const rows=history.results||[];
+  let chartHtml='<div class="muted" style="font-size:12px">Henüz geçmiş ölçüm kaydı bulunmuyor.</div>';
+  if(rows.length){
+   const vals=rows.map(x=>Number(x.median_ms)).filter(Number.isFinite);
+   const w=620,h=180,pad=34;
+   const mn=vals.length?Math.min(...vals):0,mx=vals.length?Math.max(...vals):1;
+   const rng=Math.max(1,mx-mn);
+   const pts=rows.map((r,i)=>({
+    x:pad+(rows.length===1?0:i*(w-2*pad)/(rows.length-1)),
+    y:h-pad-(((Number.isFinite(Number(r.median_ms))?Number(r.median_ms):mn)-mn)/rng)*(h-2*pad),
+    r
+   }));
+   const poly=pts.map(p=>`${p.x},${p.y}`).join(" ");
+   const circles=pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${Number(p.r.success)===0?"#ff7b89":"#36d9ff"}"><title>${esc(num(p.r.median_ms))} ms (${esc(p.r.success)}/${esc(p.r.attempts)})</title></circle>`).join("");
+   const histRows=rows.slice().reverse().map(r=>`<div class="detailstatus">
+    <span>${esc(r.measured_at?new Date(r.measured_at).toLocaleString("tr-TR"):"Tarih yok")}</span>
+    <span><b>${esc(r.success??0)}/${esc(r.attempts??0)}</b> · <b class="cyan">${esc(fmtMs(r.median_ms))}</b></span>
+   </div>`).join("");
+   chartHtml=`
+    <div style="overflow-x:auto">
+     <svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Ölçüm geçmişi grafiği">
+      <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#52657d"/>
+      <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h-pad}" stroke="#52657d"/>
+      <polyline points="${poly}" fill="none" stroke="#36d9ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      ${circles}
+      <text x="${pad}" y="16" fill="#91a3b9" font-size="11">${esc(num(mx))} ms</text>
+      <text x="${pad}" y="${h-6}" fill="#91a3b9" font-size="11">${esc(num(mn))} ms</text>
+     </svg>
+    </div>
+    <div style="margin-top:8px">${histRows}</div>`;
+  }
+
+  const confidenceRows=confidenceHistory.results||[];
+  let confidenceChartHtml='<div class="muted" style="font-size:12px">Güven puanı geçmişi için yeterli kayıt bulunmuyor.</div>';
+  if(confidenceRows.length){
+   const vals=confidenceRows.map(x=>Number(x.confidence_score)).filter(Number.isFinite);
+   const w=620,h=160,pad=34,mn=0,mx=100,rng=100;
+   const pts=confidenceRows.map((r,i)=>({
+    x:pad+(confidenceRows.length===1?0:i*(w-2*pad)/(confidenceRows.length-1)),
+    y:h-pad-(Math.max(0,Math.min(100,Number(r.confidence_score)||0))/rng)*(h-2*pad),r
+   }));
+   const poly=pts.map(x=>`${x.x},${x.y}`).join(" ");
+   const circles=pts.map(x=>`<circle cx="${x.x}" cy="${x.y}" r="4" fill="#55f0b3"><title>${esc(num(x.r.confidence_score,1))}/100 · ${esc(x.r.confidence_level)}</title></circle>`).join("");
+   confidenceChartHtml=`
+    <div class="muted" style="font-size:11px;margin:4px 0 8px">Kümülatif güven puanı · 0–100</div>
+    <div style="overflow-x:auto">
+     <svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Miner güven puanı geçmiş grafiği">
+      <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#52657d"/>
+      <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h-pad}" stroke="#52657d"/>
+      <line x1="${pad}" y1="${pad+(h-2*pad)*.2}" x2="${w-pad}" y2="${pad+(h-2*pad)*.2}" stroke="#26394f" stroke-dasharray="4 4"/>
+      <line x1="${pad}" y1="${pad+(h-2*pad)*.4}" x2="${w-pad}" y2="${pad+(h-2*pad)*.4}" stroke="#26394f" stroke-dasharray="4 4"/>
+      <polyline points="${poly}" fill="none" stroke="#55f0b3" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      ${circles}
+      <text x="4" y="${pad+4}" fill="#91a3b9" font-size="10">100</text>
+      <text x="12" y="${h-pad+4}" fill="#91a3b9" font-size="10">0</text>
+     </svg>
+    </div>
+    <div class="muted" style="font-size:10px">Not: Geçmiş skorlar ölçüm kayıtlarından yeniden oluşturulmuş tahminlerdir; saklanmış tarihsel skorlar değildir.</div>`;
+  }
+
+  body.className="";
+  body.innerHTML=`
+   ${selectionHtml}
+   <div class="detail wide">
+    <small>CONFIDENCE SCORE GEÇMİŞİ (${esc(confidenceHistory.count||0)} NOKTA)</small>
+    <div style="margin:8px 0;padding:8px;border-radius:8px;background:#0a1320;font-size:12px">
+     <b>Trend:</b> ${esc(confidenceHistory.trend==="declining"?"GÜVEN KAYBI TESPİT EDİLDİ":confidenceHistory.trend==="improving"?"GÜVEN ARTIYOR":confidenceHistory.trend==="stable"?"STABİL":"YETERSİZ GEÇMİŞ")}
+     ${confidenceHistory.confidence_change!=null?` · Değişim: <b>${esc(num(confidenceHistory.confidence_change,2))}</b> puan`:""}
+    </div>
+    <div style="margin-top:8px">${confidenceChartHtml}</div>
+   </div>
+   <div class="detailgrid">
+    <div class="detail"><small>SAĞLIK DURUMU / PUAN</small><strong>${esc(health.health_label)}${health.reliability_score!=null?" · "+esc(num(health.reliability_score,2))+"/100":""}</strong></div>
+    <div class="detail"><small>TCP BAŞARI ORANI</small><strong>${c.total_attempts>0?esc(num(c.success_rate_pct,2))+"% ("+esc(c.total_success)+"/"+esc(c.total_attempts)+")":"Ölçülmedi"}</strong></div>
+    <div class="detail"><small>ORT / MEDYAN</small><strong>${esc(fmtMs(l.avg_ms))} / ${esc(fmtMs(l.median_ms))}</strong></div>
+    <div class="detail"><small>MİN / MAKS</small><strong>${esc(fmtMs(l.min_ms))} / ${esc(fmtMs(l.max_ms))}</strong></div>
+    <div class="detail"><small>ENDPOINT</small><strong>${esc(health.endpoint||"—")}${health.endpoint_changed?" (DEĞİŞTİ)":""}</strong></div>
+    <div class="detail"><small>PROTOKOL / AI TESTİ</small><strong>${candidate?esc(candidate.protocol_status)+" / "+esc(candidate.ai_quality_status):"TEST EDİLMEDİ"}</strong></div>
+   </div>
+   <div class="detail wide">
+    <small>ÖLÇÜM GEÇMİŞİ (${esc(history.count)} KAYIT)</small>
+    <div style="margin-top:8px">${chartHtml}</div>
+   </div>
+   <div class="warning" style="margin-top:12px">${esc(health.warning)}</div>`;
+ }catch(e){
+  body.textContent="Miner detayı alınamadı: "+e.message;
+ }
+}
+
+async function load(){
+ clearError();
+ $("connection").textContent="BAĞLANIYOR";
+ const params=new URLSearchParams();
+ const netuid=$("subnetFilter").value;
+ if(netuid)params.set("netuid",netuid);
+ params.set("sort_by",$("sortBy").value);
+ params.set("limit",$("limitSelect").value);
+ params.set("max_age_hours",$("maxAgeHours").value);
+ params.set("exclude_anomalies",$("excludeAnomalies").checked?"true":"false");
+ params.set("include_excluded",$("showExcluded").checked?"true":"false");
+
+ try{
+  const report=await get(`/api/miners/smart-selection?${params.toString()}`);
+  latestReport=report;
+  $("connection").textContent="ONLINE";
+  if(report.warning)$("tcpWarning").textContent=report.warning;
+  if(report.algorithm?.formula_text)$("algoFormula").textContent=report.algorithm.formula_text;
+  if(report.protocol_warning)$("algoPolicy").textContent=`${report.excluded_summary?.policy||""} ${report.protocol_warning}`;
+  renderFreshnessBanner(report.data_freshness);
+  await loadRiskAlerts(netuid);
+
+  const s=report.summary||{};
+  $("kSubnets").textContent=s.subnets_analyzed??"—";
+  $("kEligible").textContent=s.eligible_candidates??0;
+  $("kStrong").textContent=s.strong_candidates??0;
+  $("kExcluded").textContent=s.excluded_insufficient_data??0;
+  $("kRisks").textContent=`${(s.connection_drop_miners??0)+(s.latency_spike_miners??0)} / ${s.endpoint_changed_miners??0}`;
+  $("kProtocol").textContent=s.protocol_tested_miners??0;
+
+  populateSubnets(report);
+  renderTop(report);
+  renderSubnets(report);
+  renderExcluded(report);
+  $("updated").textContent="Son güncelleme: "+new Date().toLocaleString("tr-TR");
+ }catch(e){
+  $("connection").textContent="HATA";
+  showError("Akıllı seçim verisi alınamadı: "+e.message);
+ }
+}
+
+$("subnetFilter").addEventListener("change",load);
+$("sortBy").addEventListener("change",load);
+$("limitSelect").addEventListener("change",load);
+$("maxAgeHours").addEventListener("change",load);
+$("excludeAnomalies").addEventListener("change",load);
+$("showExcluded").addEventListener("change",load);
+$("refreshBtn").addEventListener("click",load);
+
+document.addEventListener("click",e=>{
+ const btn=e.target.closest('button[data-action="detail"]');
+ if(btn){openMinerDetail(btn.dataset.netuid,btn.dataset.uid);return;}
+ const row=e.target.closest("tr[data-filter-netuid]");
+ if(row){
+  $("subnetFilter").value=row.dataset.filterNetuid;
+  load();
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+});
+
+$("closeModal").addEventListener("click",()=>$("detailModal").classList.remove("show"));
+$("detailModal").addEventListener("click",e=>{if(e.target===$("detailModal"))$("detailModal").classList.remove("show");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("detailModal").classList.remove("show");});
+
+load();
+setInterval(load,30000);
+</script>
+</body>
+</html>

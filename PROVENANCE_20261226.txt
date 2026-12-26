@@ -1,0 +1,23 @@
+BYBLACK TAO RADAR V3 — SNAPSHOT PROVENANCE
+Snapshot date: 2026-12-26
+Purpose: private repository preparation and version-integrity record.
+
+Included source snapshot:
+- BYBLACK TAO RADAR V3 GitHub-ready project
+- 150-miner probe/benchmark snapshot across five subnets
+- 450 TCP benchmark history records
+- FastAPI/API, dashboard, smart selector, health/confidence modules
+- Unit tests and project documentation
+
+Recorded verification from the supplied test report:
+- unittest: 51 tests, OK
+- Python compile check: successful (previously recorded)
+- Dashboard JavaScript syntax check: successful (previously recorded)
+
+Measurement caveat:
+TCP connection-establishment latency is not inference latency, model quality,
+protocol correctness, or validator reliability. Confidence score describes
+evidence sufficiency/freshness, not miner-performance guarantee.
+
+This file does not assert legal ownership, patentability, or exclusive authorship.
+No GitHub repository has been created or pushed by generating this package.

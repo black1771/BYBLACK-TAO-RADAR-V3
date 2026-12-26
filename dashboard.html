@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d16">
+<title>BYBLACK TAO RADAR</title>
+<style>
+:root{color-scheme:dark;--bg:#080d16;--panel:#101a29;--line:#203149;--muted:#91a3b9;--text:#e8f1ff;--cyan:#36d9ff;--green:#36e6a0;--orange:#ffbd59}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#10243a 0,transparent 40%),var(--bg);color:var(--text);font:14px system-ui,Arial,sans-serif}
+header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:900;letter-spacing:2px}.brand span{color:var(--cyan)}.sub{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:4px}
+.status{color:var(--green);border:1px solid #1d624d;border-radius:20px;padding:7px 12px;font-size:11px}
+main{max-width:1500px;margin:auto;padding:24px clamp(14px,3vw,36px)}
+h2{font-size:15px;letter-spacing:1px;margin:0 0 15px}.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.card,.panel{background:linear-gradient(145deg,#132034,#0d1624);border:1px solid var(--line);border-radius:13px;padding:17px}
+.card small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px}.value{font-size:27px;font-weight:800;margin-top:7px}.cyan{color:var(--cyan)}.green{color:var(--green)}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-bottom:15px}
+.panel{min-width:0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+input,select,button{background:#0a1320;color:var(--text);border:1px solid #29415d;border-radius:8px;padding:10px;font:inherit}
+input{flex:1;min-width:150px}button{cursor:pointer}button:hover{border-color:var(--cyan)}
+.tablewrap{overflow:auto;max-height:460px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:12px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #1c2b40}th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#101a29}
+tr:hover td{background:#17263a}.tag{border:1px solid #28516a;color:var(--cyan);border-radius:5px;padding:3px 6px;font-size:10px}
+.barlist{display:grid;gap:11px}.barrow{display:grid;grid-template-columns:100px 1fr 65px;gap:8px;align-items:center;font-size:12px}
+.track{height:8px;background:#1b2a3d;border-radius:8px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#168eb9,var(--cyan));border-radius:8px}
+.warning{border-left:3px solid var(--orange);padding:10px 12px;background:#241d13;color:#f4d6a5;font-size:12px;border-radius:5px;margin:12px 0}
+.footer{color:var(--muted);font-size:11px;text-align:center;padding:24px}
+#error{display:none;color:#ff9c9c;margin:10px 0;font-size:12px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}}
+@media(max-width:520px){.cards{grid-template-columns:repeat(2,1fr)}.value{font-size:22px}.brand{font-size:18px}.card{padding:13px}}
+
+.modal{display:none;position:fixed;inset:0;z-index:99;background:#030812df;padding:18px;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modalbox{width:min(680px,100%);max-height:88vh;overflow:auto;background:#101a29;border:1px solid #31516f;border-radius:15px;padding:20px;box-shadow:0 20px 80px #000}
+.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.modalhead h2{margin:0}.closebtn{font-size:20px;padding:5px 12px}
+.detailgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.detail{background:#0a1320;border:1px solid #203149;border-radius:9px;padding:12px;min-width:0}
+.detail small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-bottom:6px}
+.detail strong{font-size:13px;overflow-wrap:anywhere}
+.detail.wide{grid-column:1/-1}
+.detailstatus{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #203149}
+.minerrow{cursor:pointer}
+.minerrow:hover td{background:#1b3048}
+.health-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+.hstat{background:#0a1320;border:1px solid #203149;border-radius:10px;padding:12px}
+.hstat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
+.hstat strong{display:block;font-size:20px;margin-top:5px}
+.formula-box{background:#0a1320;border:1px solid #203149;border-radius:10px;padding:12px 14px;margin:10px 0 14px;font-size:12px;line-height:1.6}
+.formula-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.formula-item{background:#101a29;border:1px solid #1f334d;border-radius:8px;padding:8px 10px}
+.formula-item small{display:block;color:var(--muted);font-size:10px}
+.badge{display:inline-block;border-radius:6px;padding:3px 7px;font-size:10px;font-weight:700;letter-spacing:.3px;border:1px solid transparent}
+.badge-healthy{background:#102b23;color:#55f0b3;border-color:#1f6f54}
+.badge-watch{background:#2a2210;color:#ffd07a;border-color:#6d511c}
+.badge-degraded{background:#2d1519;color:#ff9494;border-color:#742b37}
+.badge-insufficient{background:#182334;color:#a8b8cd;border-color:#334966}
+.badge-alert{background:#2d1519;color:#ffb0b0;border-color:#742b37;margin-right:4px}
+.badge-warn{background:#2a2210;color:#ffd07a;border-color:#6d511c;margin-right:4px}
+.score-cell{min-width:118px}
+.score-bar{height:6px;background:#1b2a3d;border-radius:6px;overflow:hidden;margin-top:4px}
+.score-fill{height:100%;border-radius:6px;background:var(--cyan)}
+.score-fill.healthy{background:var(--green)}
+.score-fill.watch{background:var(--orange)}
+.score-fill.degraded{background:#ff6f7d}
+.checklabel{display:inline-flex;align-items:center;gap:6px;background:#0a1320;border:1px solid #29415d;border-radius:8px;padding:9px 11px;font-size:12px;cursor:pointer;user-select:none}
+.checklabel input{flex:none;min-width:auto;margin:0;accent-color:var(--cyan)}
+.breakdown-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px;white-space:normal}
+.breakdown-table th,.breakdown-table td{padding:8px;border-bottom:1px solid #1c2b40;text-align:left;vertical-align:top}
+.breakdown-table th{position:static;background:#0d1726;color:var(--muted)}
+.anomaly-item{padding:8px 10px;border-radius:7px;margin-top:6px;font-size:12px;border-left:3px solid var(--orange);background:#241d13;color:#f4d6a5}
+.anomaly-item.critical{border-left-color:#ff6f7d;background:#2a1419;color:#ffb8bf}
+.health-clean{padding:8px 10px;border-radius:7px;margin-top:6px;font-size:12px;background:#0f2620;border-left:3px solid var(--green);color:#8df2cb}
+.red{color:#ff8f9b}.orange{color:var(--orange)}
+@media(max-width:1000px){.health-stats{grid-template-columns:repeat(3,1fr)}.formula-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.detailgrid{grid-template-columns:1fr}.detail.wide{grid-column:auto}.modal{padding:9px}.modalbox{padding:14px}.health-stats{grid-template-columns:repeat(2,1fr)}.formula-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">BYBLACK <span>TAO RADAR</span></div><div class="sub">BITTENSOR NETWORK INTELLIGENCE · V1.0</div></div>
+ <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+  <a href="/smart-selection" style="color:#e8f1ff;text-decoration:none;border:1px solid #29415d;background:#0a1320;border-radius:20px;padding:7px 14px;font-size:12px">🎯 Akıllı Miner Seçimi →</a>
+  <div class="status">● API BAĞLANTISI <span id="connection">KONTROL EDİLİYOR</span></div>
+ </div>
+</header>
+<main>
+ <div id="error"></div>
+ <section class="cards">
+  <div class="card"><small>TOPLAM SUBNET</small><div class="value cyan" id="subnets">—</div></div>
+  <div class="card"><small>TEST EDİLEN MINER</small><div class="value" id="tested">—</div></div>
+  <div class="card"><small>TCP AÇIK</small><div class="value green" id="open">—</div></div>
+  <div class="card"><small>BENCHMARK</small><div class="value" id="bench">—</div></div>
+  <div class="card"><small>PROTOKOL TESTİ</small><div class="value" id="protocol">—</div></div>
+  <div class="card"><small>AI KALİTE TESTİ</small><div class="value" id="quality">—</div></div>
+ </section>
+
+ <section class="layout">
+  <div class="panel">
+   <h2>⚡ EN HIZLI MINER ADAYLARI</h2>
+   <div class="warning">Sıralama TCP medyan gecikmesine göredir. AI yanıt süresi veya model kalitesi değildir.</div>
+   <div class="tablewrap"><table><thead><tr><th>SIRA</th><th>SUBNET</th><th>UID</th><th>TCP MEDYAN</th><th>TEST</th></tr></thead><tbody id="topRows"><tr><td colspan="5">Veri yükleniyor...</td></tr></tbody></table></div>
+  </div>
+  <div class="panel">
+   <h2>📡 TCP GECİKME GRAFİĞİ</h2>
+   <div class="muted" style="font-size:11px;margin-bottom:16px">İlk 10 aday · milisaniye</div>
+   <div class="barlist" id="bars">Veri bekleniyor...</div>
+  </div>
+ </section>
+
+ <section class="panel" id="healthSection" style="margin-bottom:15px">
+  <h2>🩺 MINER SAĞLIK ANALİZİ</h2>
+  <div class="warning" id="healthWarning">Güvenilirlik puanı yalnızca geçmiş TCP bağlantı ölçümlerine (başarı oranı, istikrar, gecikme ve güncel trend) dayanır. AI yanıt süresi, protokol uyumluluğu veya model kalitesi ölçümü değildir.</div>
+  <div class="health-stats">
+   <div class="hstat"><small>ANALİZ EDİLEN</small><strong id="hTotal">—</strong></div>
+   <div class="hstat"><small>PUANLANAN MINER</small><strong class="cyan" id="hScored">—</strong></div>
+   <div class="hstat"><small>SAĞLIKLI</small><strong class="green" id="hHealthy">—</strong></div>
+   <div class="hstat"><small>İZLENMELİ</small><strong class="orange" id="hWatch">—</strong></div>
+   <div class="hstat"><small>RİSKLİ</small><strong class="red" id="hDegraded">—</strong></div>
+   <div class="hstat"><small>YETERSİZ VERİ</small><strong id="hInsufficient">—</strong></div>
+  </div>
+  <div class="formula-box">
+   <div><b>Güvenilirlik Puanı Formülü (0–100):</b> <span id="healthFormulaText" class="muted">Başarı (0–45) + İstikrar (0–25) + Gecikme (0–15) + Güncel Trend (0–15)</span></div>
+   <div class="formula-grid">
+    <div class="formula-item"><small>BAŞARI (%45)</small><code>45 × (başarılı / deneme)</code></div>
+    <div class="formula-item"><small>İSTİKRAR (%25)</small><code>25 × (1 − min(CV, 0.75) / 0.75)</code></div>
+    <div class="formula-item"><small>GECİKME (%15)</small><code>15 × (1 − min(medyan, 500) / 500)</code></div>
+    <div class="formula-item"><small>GÜNCEL TREND (%15)</small><code>max(0, 15 − kopma − artış cezası)</code></div>
+   </div>
+   <div class="muted" id="healthThresholdNote" style="margin-top:8px;font-size:11px">Puanlama eşiği: En az 3 geçmiş ölçüm ve 10 toplam TCP denemesi. Altındaki miner'lar "Yetersiz Veri" olarak işaretlenir.</div>
+  </div>
+  <div class="toolbar">
+   <select id="healthNetuid"><option value="">Tüm subnetler</option></select>
+   <select id="healthStatus">
+    <option value="">Tüm durumlar</option>
+    <option value="healthy">Sağlıklı</option>
+    <option value="watch">İzlenmeli</option>
+    <option value="degraded">Riskli</option>
+    <option value="insufficient_data">Yetersiz Veri</option>
+   </select>
+   <select id="healthSort">
+    <option value="reliability">Güvenilirlik puanı</option>
+    <option value="success">TCP başarı oranı</option>
+    <option value="median">En düşük medyan gecikme</option>
+    <option value="records">En çok ölçüm geçmişi</option>
+   </select>
+   <label class="checklabel"><input type="checkbox" id="healthAnomalies"> Sadece anomaliler</label>
+  </div>
+  <div class="muted" id="healthFilterInfo" style="font-size:11px;margin-bottom:8px">Sağlık verisi yükleniyor...</div>
+  <div class="tablewrap">
+   <table>
+    <thead>
+     <tr>
+      <th>SIRA</th>
+      <th>SUBNET</th>
+      <th>UID</th>
+      <th>DURUM</th>
+      <th>GÜVENİLİRLİK</th>
+      <th>TCP BAŞARI</th>
+      <th>ORT</th>
+      <th>MİN</th>
+      <th>MAKS</th>
+      <th>MEDYAN</th>
+      <th>ÖLÇÜM</th>
+      <th>ANOMALİ</th>
+     </tr>
+    </thead>
+    <tbody id="healthRows"><tr><td colspan="12">Veri yükleniyor...</td></tr></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="panel" style="margin-bottom:15px">
+  <h2>🛰 SUBNET EXPLORER</h2>
+  <div class="toolbar">
+   <input id="search" placeholder="Subnet adı veya NETUID ara...">
+   <select id="state"><option value="">Tüm durumlar</option><option value="started">Started</option></select>
+   <button id="refresh">↻ Yenile</button>
+  </div>
+  <div class="tablewrap"><table><thead><tr><th>NETUID</th><th>DURUM</th><th>NEURON</th><th>AXON</th><th>AXON ORANI</th></tr></thead><tbody id="subnetRows"><tr><td colspan="5">Veri yükleniyor...</td></tr></tbody></table></div>
+ </section>
+
+ <section class="panel">
+  <h2>🔎 MINER DIRECTORY</h2>
+  <div class="toolbar">
+   <select id="netuid"><option value="">Tüm subnetler</option></select>
+   <select id="sort"><option value="fast">En düşük TCP medyanı</option><option value="incentive">Incentive yüksekten düşüğe</option></select>
+  </div>
+  <div class="tablewrap"><table><thead><tr><th>NETUID</th><th>UID</th><th>ENDPOINT</th><th>TCP</th><th>INCENTIVE</th><th>DOĞRULAMA</th></tr></thead><tbody id="minerRows"><tr><td colspan="6">Veri yükleniyor...</td></tr></tbody></table></div>
+ </section>
+ 
+<div class="modal" id="minerModal" role="dialog" aria-modal="true" aria-label="Miner detayları">
+ <div class="modalbox">
+  <div class="modalhead">
+   <div><h2 id="modalTitle">MINER DETAIL</h2><div class="muted" id="modalSubtitle">Miner bilgileri</div></div>
+   <button class="closebtn" id="closeModal" aria-label="Kapat">✕</button>
+  </div>
+  <div id="modalBody" class="muted">Miner verisi yükleniyor...</div>
+ </div>
+</div>
+
+<div class="footer">BYBLACK TAO RADAR · READ-ONLY MONITORING · <span id="updated">Güncelleme bekleniyor</span></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let subnetData=[],minerData=[],topData=[],healthData=[],healthMeta=null;
+const num=(v,d=2)=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v))?Number(v).toFixed(d):"—";
+function showError(msg){$("error").style.display="block";$("error").textContent=msg}
+function clearError(){$("error").style.display="none"}
+async function get(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw Error(path+" HTTP "+r.status);return r.json()}
+function renderTop(){
+ $("topRows").innerHTML=topData.map((m,i)=>`<tr><td>${i+1}</td><td><span class="tag">SN${esc(m.netuid)}</span></td><td>${esc(m.uid)}</td><td class="cyan">${num(m.benchmark?.median_ms)} ms</td><td>${m.benchmark?.success??0}/${m.benchmark?.attempts??0}</td></tr>`).join("")||'<tr><td colspan="5">Benchmark verisi yok</td></tr>';
+ const max=Math.max(1,...topData.slice(0,10).map(m=>Number(m.benchmark?.median_ms)||0));
+ $("bars").innerHTML=topData.slice(0,10).map(m=>{const v=Number(m.benchmark?.median_ms)||0;return `<div class="barrow"><span>SN${m.netuid} · #${m.uid}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><b>${num(v)} ms</b></div>`}).join("")||"Veri yok";
+}
+function renderSubnets(){
+ const q=$("search").value.toLowerCase(),state=$("state").value;
+ const rows=subnetData.filter(s=>(String(s.netuid).includes(q)||String(s.name||"").toLowerCase().includes(q))&&(!state||String(s.state||"").toLowerCase()===state));
+ $("subnetRows").innerHTML=rows.map(s=>`<tr><td><b>SN${esc(s.netuid)}</b></td><td>${esc(s.state||"—")}</td><td>${esc(s.neuron_count??"—")}</td><td>${esc(s.axon_count??"—")}</td><td>${s.axon_ratio==null?"—":num(s.axon_ratio*100,1)+"%"}</td></tr>`).join("")||'<tr><td colspan="5">Eşleşme yok</td></tr>';
+}
+function renderMiners(){
+ const n=$("netuid").value,sort=$("sort").value;
+ let rows=minerData.filter(m=>!n||String(m.netuid)===n);
+ rows.sort((a,b)=>sort==="fast"?(Number(a.benchmark?.median_ms??Infinity)-Number(b.benchmark?.median_ms??Infinity)):(Number(b.incentive||0)-Number(a.incentive||0)));
+ $("minerRows").innerHTML=rows.map(m=>`<tr class="minerrow" data-netuid="${m.netuid}" data-uid="${m.uid}" title="Miner detayını aç"><td>SN${esc(m.netuid)}</td><td>${esc(m.uid)}</td><td>${esc(m.endpoint||"—")}</td><td>${m.benchmark?.median_ms==null?"—":num(m.benchmark.median_ms)+" ms"}</td><td>${num(m.incentive,6)}</td><td>${m.endpoint_status==="tcp_reachable"?"TCP ERİŞİLEBİLİR":m.endpoint_status==="tcp_unreachable"?"TCP ULAŞILAMIYOR":"TEST EDİLMEDİ"}</td></tr>`).join("")||'<tr><td colspan="6">Miner bulunamadı</td></tr>';
+}
+function healthBadgeClass(status){
+ if(status==="healthy")return "badge badge-healthy";
+ if(status==="watch")return "badge badge-watch";
+ if(status==="degraded")return "badge badge-degraded";
+ return "badge badge-insufficient";
+}
+function formatAnomalyTags(item){
+ const f=item.flags||{};
+ const tags=[];
+ if(f.full_outage_detected)tags.push('<span class="badge badge-alert">TAM KOPMA</span>');
+ else if(f.connection_drop_detected)tags.push('<span class="badge badge-warn">BAĞLANTI KOPMASI</span>');
+ if(f.latency_spike_detected)tags.push('<span class="badge badge-warn">GECİKME ARTIŞI</span>');
+ if(!tags.length){
+  return item.has_sufficient_data?'<span class="muted">Temiz</span>':'<span class="muted">—</span>';
+ }
+ return tags.join("");
+}
+function renderHealth(){
+ const sum=(healthMeta&&healthMeta.summary)||{};
+ $("hTotal").textContent=sum.total_miners??healthData.length;
+ $("hScored").textContent=sum.scored_miners??0;
+ $("hHealthy").textContent=sum.healthy??0;
+ $("hWatch").textContent=sum.watch??0;
+ $("hDegraded").textContent=sum.degraded??0;
+ $("hInsufficient").textContent=sum.insufficient_data??0;
+ if(healthMeta?.warning)$("healthWarning").textContent=healthMeta.warning;
+ if(healthMeta?.methodology?.formula_text)$("healthFormulaText").textContent=healthMeta.methodology.formula_text;
+ if(healthMeta?.methodology?.thresholds){
+  const t=healthMeta.methodology.thresholds;
+  $("healthThresholdNote").textContent=`Puanlama eşiği: En az ${t.min_records} geçmiş ölçüm ve ${t.min_attempts} toplam TCP denemesi. Altındaki miner'lar "Yetersiz Veri" olarak işaretlenir. (Şu an ${sum.with_any_benchmark_data??0} miner'da en az 1 benchmark kaydı bulunuyor.)`;
+ }
+ const n=$("healthNetuid").value,st=$("healthStatus").value,sort=$("healthSort").value,onlyAnom=$("healthAnomalies").checked;
+ let rows=healthData.filter(m=>{
+  if(n&&String(m.netuid)!==n)return false;
+  if(st&&m.health_status!==st)return false;
+  if(onlyAnom&&!m.flags?.anomaly_detected)return false;
+  return true;
+ });
+ if(sort==="success"){
+  rows=rows.slice().sort((a,b)=>((b.connection?.success_rate??-1)-(a.connection?.success_rate??-1))||((a.latency?.median_ms??Infinity)-(b.latency?.median_ms??Infinity)));
+ }else if(sort==="median"){
+  rows=rows.slice().sort((a,b)=>((a.latency?.median_ms??Infinity)-(b.latency?.median_ms??Infinity))||((b.reliability_score??-1)-(a.reliability_score??-1)));
+ }else if(sort==="records"){
+  rows=rows.slice().sort((a,b)=>((b.record_count??0)-(a.record_count??0))||((b.connection?.total_attempts??0)-(a.connection?.total_attempts??0)));
+ }
+ $("healthFilterInfo").textContent=`Gösterilen: ${rows.length} / ${healthData.length} miner · Detaylı puan hesabı için satıra tıklayın.`;
+ $("healthRows").innerHTML=rows.map(m=>{
+  const c=m.connection||{},l=m.latency||{};
+  const scoreVal=m.reliability_score;
+  const pct=scoreVal==null?0:Math.max(0,Math.min(100,Number(scoreVal)));
+  const scoreHtml=m.has_sufficient_data&&scoreVal!=null
+   ?`<div class="score-cell"><b>${esc(num(scoreVal,2))} / 100</b><div class="score-bar"><div class="score-fill ${esc(m.health_status)}" style="width:${pct}%"></div></div></div>`
+   :'<span class="badge badge-insufficient">Yetersiz Veri</span>';
+  const rateHtml=c.total_attempts>0?`${esc(num(c.success_rate_pct,1))}% <span class="muted">(${esc(c.total_success)}/${esc(c.total_attempts)})</span>`:"—";
+  const fmtMs=v=>v==null?"—":`${esc(num(v,2))} ms`;
+  return `<tr class="minerrow" data-netuid="${esc(m.netuid)}" data-uid="${esc(m.uid)}" title="Sağlık ve puan hesabını aç">
+   <td>${m.rank==null?"—":esc(m.rank)}</td>
+   <td><span class="tag">SN${esc(m.netuid)}</span></td>
+   <td>${esc(m.uid)}</td>
+   <td><span class="${healthBadgeClass(m.health_status)}">${esc(m.health_label)}</span></td>
+   <td>${scoreHtml}</td>
+   <td>${rateHtml}</td>
+   <td>${fmtMs(l.avg_ms)}</td>
+   <td>${fmtMs(l.min_ms)}</td>
+   <td>${fmtMs(l.max_ms)}</td>
+   <td class="cyan">${fmtMs(l.median_ms)}</td>
+   <td>${esc(m.record_count)} kayıt / ${esc(c.total_attempts??0)} deneme</td>
+   <td>${formatAnomalyTags(m)}</td>
+  </tr>`;
+ }).join("")||'<tr><td colspan="12">Filtreye uygun miner bulunamadı</td></tr>';
+}
+function esc(v){
+ return String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function detailCard(label,value,wide=false){
+ return `<div class="detail ${wide?"wide":""}"><small>${esc(label)}</small><strong>${esc(value)}</strong></div>`;
+}
+async function openMiner(netuid,uid){
+ const modal=$("minerModal"),body=$("modalBody");
+ $("modalTitle").textContent=`SN${netuid} · UID ${uid}`;
+ $("modalSubtitle").textContent="Miner detayları API üzerinden alınıyor";
+ body.textContent="Veri yükleniyor...";
+ modal.classList.add("show");
+ try{
+  const m=await get(`/api/miners/${encodeURIComponent(netuid)}/${encodeURIComponent(uid)}`);
+  const b=m.benchmark||{},tcp=m.tcp||{};
+  body.innerHTML=`
+   <div class="detailgrid">
+    ${detailCard("NETUID","SN"+m.netuid)}
+    ${detailCard("MINER UID",m.uid)}
+    ${detailCard("HOTKEY",m.hotkey,true)}
+    ${detailCard("ENDPOINT",m.endpoint,true)}
+    ${detailCard("TCP DURUMU",tcp.status||"Bilinmiyor")}
+    ${detailCard("SON TCP ÖLÇÜMÜ",tcp.latency_ms==null?"—":num(tcp.latency_ms)+" ms")}
+    ${detailCard("BENCHMARK MEDYAN",b.median_ms==null?"Ölçülmedi":num(b.median_ms)+" ms")}
+    ${detailCard("BENCHMARK MİN / MAKS",b.min_ms==null?"—":num(b.min_ms)+" / "+num(b.max_ms)+" ms")}
+    ${detailCard("BAŞARILI DENEME",`${b.success??0} / ${b.attempts??0}`)}
+    ${detailCard("INCENTIVE",num(m.incentive,8))}
+    ${detailCard("DIVIDENDS",num(m.dividends,8))}
+   </div>
+   <div style="margin-top:16px">
+    <div class="detailstatus"><span>TCP bağlantı durumu</span><b class="${m.endpoint_status==="tcp_reachable"?"green":""}">${m.endpoint_status==="tcp_reachable"?"ERİŞİLEBİLİR":m.endpoint_status==="tcp_unreachable"?"ULAŞILAMIYOR":"TEST EDİLMEDİ"}</b></div>
+    <div class="detailstatus"><span>Protokol testi</span><b>${m.protocol_tested?"TEST EDİLDİ":"TEST EDİLMEDİ"}</b></div>
+    <div class="detailstatus"><span>AI kalite testi</span><b>${m.ai_quality_tested?"TEST EDİLDİ":"TEST EDİLMEDİ"}</b></div>
+   </div>
+   <div class="warning">TCP ölçümü ağ bağlantısını gösterir; miner'ın AI yanıt süresini veya model kalitesini kanıtlamaz.</div>`;
+  await loadMinerHealth(netuid,uid);
+  await loadMinerHistory(netuid,uid);
+ }catch(e){body.textContent="Miner detayı alınamadı: "+e.message;}
+}
+
+async function loadMinerHealth(netuid,uid){
+ const body=$("modalBody");
+ const section=document.createElement("div");
+ section.className="detail wide";
+ section.style.marginTop="16px";
+ section.innerHTML=`<small>MINER SAĞLIK VE GÜVENİLİRLİK HESABI</small><div id="modalHealthContent" class="muted" style="margin-top:8px">Sağlık analizi yükleniyor...</div>`;
+ body.appendChild(section);
+ const content=section.querySelector("#modalHealthContent");
+ try{
+  const h=await get(`/api/miners/${encodeURIComponent(netuid)}/${encodeURIComponent(uid)}/health`);
+  const c=h.connection||{},l=h.latency||{},sb=h.score_breakdown||{},pen=sb.penalties||{};
+  const fmtMs=v=>v==null?"—":`${num(v,2)} ms`;
+  const anomHtml=(h.anomalies&&h.anomalies.length)
+   ?h.anomalies.map(a=>`<div class="anomaly-item ${a.severity==="critical"?"critical":""}">${esc(a.message)}</div>`).join("")
+   :(h.has_sufficient_data?'<div class="health-clean">Son ölçümlerde bağlantı kopması veya belirgin gecikme artışı tespit edilmedi.</div>':'<div class="muted" style="font-size:12px;margin-top:6px">Anomali tespiti için yeterli geçmiş ölçüm yok.</div>');
+  let breakdownHtml="";
+  if(sb.scorable&&Array.isArray(sb.components)){
+   const rows=sb.components.map(comp=>`<tr>
+    <td><b>${esc(comp.label)}</b></td>
+    <td>${comp.raw_value==null?"—":esc(num(comp.raw_value,comp.unit==="CV"?4:2))+" "+esc(comp.unit||"")}</td>
+    <td><code>${esc(comp.calculation)}</code></td>
+    <td><b>${esc(num(comp.points,2))} / ${esc(num(comp.max_points,0))}</b></td>
+   </tr>`).join("");
+   breakdownHtml=`
+    <div style="margin-top:12px;font-size:12px"><b>Puanın Nasıl Hesaplandığı:</b> ${esc(sb.formula_summary)}</div>
+    <div style="overflow-x:auto">
+     <table class="breakdown-table">
+      <thead><tr><th>Bileşen</th><th>Ham Değer</th><th>Hesaplama</th><th>Puan</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr><th colspan="3">Toplam Güvenilirlik Puanı (Kopma cezası: ${esc(num(pen.drop_penalty,2))} · Artış cezası: ${esc(num(pen.spike_penalty,2))})</th><th>${esc(num(sb.total_score,2))} / 100</th></tr></tfoot>
+     </table>
+    </div>`;
+  }else{
+   breakdownHtml=`
+    <div class="warning" style="margin-top:12px"><b>Yetersiz Veri:</b> ${esc(h.insufficient_reason||sb.reason||"Puan hesaplamak için yeterli geçmiş ölçüm yok.")}</div>
+    <div class="muted" style="font-size:11px;margin-top:6px"><b>Kullanılan Formül:</b> ${esc(sb.formula_summary||"Başarı (0–45) + İstikrar (0–25) + Gecikme (0–15) + Güncel Trend (0–15)")}</div>`;
+  }
+  content.className="";
+  content.innerHTML=`
+   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+    <span class="${healthBadgeClass(h.health_status)}">${esc(h.health_label)}</span>
+    <strong>${h.has_sufficient_data&&h.reliability_score!=null?esc(num(h.reliability_score,2))+" / 100":"Yetersiz Veri"}</strong>
+   </div>
+   <div class="detailgrid">
+    ${detailCard("TCP BAŞARI ORANI",c.total_attempts>0?`${num(c.success_rate_pct,2)}% (${c.total_success}/${c.total_attempts})`:"Ölçülmedi")}
+    ${detailCard("ÖLÇÜM GEÇMİŞİ",`${h.record_count} kayıt / ${c.total_attempts??0} deneme`)}
+    ${detailCard("ORTALAMA / MEDYAN",`${fmtMs(l.avg_ms)} / ${fmtMs(l.median_ms)}`)}
+    ${detailCard("MİN / MAKS",`${fmtMs(l.min_ms)} / ${fmtMs(l.max_ms)}`)}
+    ${detailCard("STD SAPMA / CV",`${fmtMs(l.std_ms)} / ${l.cv==null?"—":num(l.cv,4)}`)}
+    ${detailCard("ENDPOINT DEĞİŞİMİ",h.endpoint_changed?"Evet (birden fazla endpoint)":"Hayır")}
+   </div>
+   <div style="margin-top:10px">${anomHtml}</div>
+   ${breakdownHtml}
+   <div class="warning" style="margin-top:12px">${esc(h.warning)}</div>`;
+ }catch(e){
+  content.textContent="Sağlık analizi yüklenemedi: "+e.message;
+ }
+}
+
+async function loadMinerHistory(netuid, uid){
+ const body=$("modalBody");
+ const section=document.createElement("div");
+ section.className="detail wide";
+ section.style.marginTop="16px";
+ section.innerHTML=`
+  <small>MINER PERFORMANCE HISTORY</small>
+  <div id="historyStatus" style="margin:12px 0;color:var(--muted)">Geçmiş ölçümler yükleniyor...</div>
+  <div id="historyChart"></div>
+  <div id="historyRecords" style="margin-top:12px"></div>`;
+ body.appendChild(section);
+
+ try{
+  const data=await get(`/api/miners/${netuid}/${uid}/history?limit=100`);
+  const rows=data.results||[];
+  const status=section.querySelector("#historyStatus");
+  const chart=section.querySelector("#historyChart");
+  const records=section.querySelector("#historyRecords");
+
+  status.textContent=`Toplam ${data.count} geçmiş ölçüm`;
+
+  if(!rows.length){
+   chart.textContent="Henüz geçmiş ölçüm bulunmuyor.";
+   return;
+  }
+
+  const values=rows.map(x=>Number(x.median_ms)).filter(Number.isFinite);
+  const width=600,height=190,pad=35;
+  const min=Math.min(...values),max=Math.max(...values);
+  const range=Math.max(1,max-min);
+  const points=rows.map((r,i)=>{
+   const x=pad+(rows.length===1?0:i*(width-2*pad)/(rows.length-1));
+   const y=height-pad-((Number(r.median_ms)-min)/range)*(height-2*pad);
+   return {x,y,r};
+  });
+
+  const polyline=points.map(p=>`${p.x},${p.y}`).join(" ");
+  const circles=points.map(p=>
+   `<circle cx="${p.x}" cy="${p.y}" r="5" fill="#36d9ff"><title>${esc(num(p.r.median_ms))} ms</title></circle>`
+  ).join("");
+
+  chart.innerHTML=`
+   <div style="overflow-x:auto">
+    <svg viewBox="0 0 ${width} ${height}" width="100%" role="img" aria-label="TCP medyan geçmiş grafiği">
+     <line x1="${pad}" y1="${height-pad}" x2="${width-pad}" y2="${height-pad}" stroke="#52657d"/>
+     <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${height-pad}" stroke="#52657d"/>
+     <polyline points="${polyline}" fill="none" stroke="#36d9ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+     ${circles}
+     <text x="${pad}" y="18" fill="#91a3b9" font-size="12">${esc(num(max))} ms</text>
+     <text x="${pad}" y="${height-5}" fill="#91a3b9" font-size="12">${esc(num(min))} ms</text>
+    </svg>
+   </div>
+   <div style="font-size:11px;color:var(--muted)">Yalnızca TCP bağlantı medyanı · düşük değer daha kısa bağlantı süresi demektir.</div>`;
+
+  records.innerHTML=rows.slice().reverse().map(r=>`
+   <div class="detailstatus">
+    <span>${esc(r.measured_at?new Date(r.measured_at).toLocaleString("tr-TR"):"Tarih yok")}</span>
+    <b class="cyan">${esc(num(r.median_ms))} ms</b>
+   </div>`).join("");
+ }catch(e){
+  section.querySelector("#historyStatus").textContent="Geçmiş yüklenemedi: "+e.message;
+ }
+}
+
+function closeMiner(){ $("minerModal").classList.remove("show"); }
+async function load(){
+ clearError();$("connection").textContent="BAĞLANIYOR";
+ try{
+  const [health,summary,subs,miners,top,minerHealth]=await Promise.all([
+   get("/health"),get("/api/summary"),get("/api/subnets?limit=200"),get("/api/miners?limit=200"),get("/api/miners/top?limit=50"),get("/api/miners/health?limit=500")
+  ]);
+  subnetData=subs.results||[];minerData=miners.results||[];topData=top.results||[];
+  healthMeta=minerHealth||null;healthData=(minerHealth&&minerHealth.results)||[];
+  const s=summary.statistics||{};
+  $("subnets").textContent=s.subnets??"—";$("tested").textContent=s.miners_tested??"—";$("open").textContent=s.tcp_open??"—";$("bench").textContent=s.benchmarked??"—";$("protocol").textContent=s.protocol_tested??"—";$("quality").textContent=s.ai_quality_tested??"—";
+  $("connection").textContent=health.status==="healthy"?"ONLINE":"UYARI";
+  renderTop();renderSubnets();
+  const populateNetuidSelect=(selectEl,items)=>{
+   const prev=selectEl.value;
+   selectEl.replaceChildren();
+   const allOption=document.createElement("option");
+   allOption.value="";
+   allOption.textContent="Tüm subnetler";
+   selectEl.appendChild(allOption);
+   [...new Set(items.map(m=>Number(m.netuid)).filter(Number.isSafeInteger))]
+     .sort((a,b)=>a-b)
+     .forEach(n=>{
+       const option=document.createElement("option");
+       option.value=String(n);
+       option.textContent=`Subnet ${n}`;
+       selectEl.appendChild(option);
+     });
+   selectEl.value=prev;
+  };
+  populateNetuidSelect($("netuid"),minerData);
+  populateNetuidSelect($("healthNetuid"),healthData);
+  renderHealth();
+  renderMiners();
+  $("updated").textContent="Son veri: "+new Date().toLocaleString("tr-TR");
+ }catch(e){$("connection").textContent="BAĞLANTI HATASI";showError("API verisi alınamadı: "+e.message+" · API sunucusunun çalıştığını kontrol et.") }
+}
+$("search").addEventListener("input",renderSubnets);
+$("state").addEventListener("change",renderSubnets);
+$("netuid").addEventListener("change",renderMiners);
+$("sort").addEventListener("change",renderMiners);
+$("healthNetuid").addEventListener("change",renderHealth);
+$("healthStatus").addEventListener("change",renderHealth);
+$("healthSort").addEventListener("change",renderHealth);
+$("healthAnomalies").addEventListener("change",renderHealth);
+$("refresh").addEventListener("click",load);
+
+$("minerRows").addEventListener("click",e=>{
+ const row=e.target.closest("tr[data-netuid][data-uid]");
+ if(row) openMiner(row.dataset.netuid,row.dataset.uid);
+});
+$("healthRows").addEventListener("click",e=>{
+ const row=e.target.closest("tr[data-netuid][data-uid]");
+ if(row) openMiner(row.dataset.netuid,row.dataset.uid);
+});
+$("closeModal").addEventListener("click",closeMiner);
+$("minerModal").addEventListener("click",e=>{if(e.target===$("minerModal"))closeMiner();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMiner();});
+
+load();setInterval(load,30000);
+</script>
+</body>
+</html>

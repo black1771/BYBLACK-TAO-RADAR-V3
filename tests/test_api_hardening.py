@@ -1,0 +1,124 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+
+import api
+
+
+class TestApiHardening(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+        self.snapshot = self.base / "snapshot.json"
+        self.history = self.base / "history.jsonl"
+        self.client = TestClient(api.app)
+        self.data_patch = patch.object(api, "DATA_FILE", self.snapshot)
+        self.history_patch = patch.object(api, "HISTORY_FILE", self.history)
+        self.data_patch.start()
+        self.history_patch.start()
+
+    def tearDown(self):
+        self.data_patch.stop()
+        self.history_patch.stop()
+        self.tmp.cleanup()
+
+    def test_invalid_snapshot_returns_controlled_503(self):
+        self.snapshot.write_text("{broken", encoding="utf-8")
+        response = self.client.get("/api/miners/health")
+        self.assertEqual(response.status_code, 503)
+        self.assertIn("invalid", response.json()["detail"].lower())
+
+    def test_snapshot_wrong_shape_returns_503(self):
+        self.snapshot.write_text(json.dumps({"miners": {}}), encoding="utf-8")
+        response = self.client.get("/api/miners/health")
+        self.assertEqual(response.status_code, 503)
+
+    def test_history_ignores_corrupt_and_non_object_lines(self):
+        self.history.write_text(
+            "{bad json}\n[]\n"
+            + json.dumps({"netuid": 1, "uid": 2, "measured_at": "2026-01-01T00:00:00Z"})
+            + "\n",
+            encoding="utf-8",
+        )
+        response = self.client.get("/api/miners/1/2/history")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["count"], 1)
+        self.assertEqual(len(response.json()["results"]), 1)
+
+    def test_history_limit_bounds_returned_records_and_keeps_newest(self):
+        rows = [
+            {"netuid": 1, "uid": 2, "measured_at": f"2026-01-01T00:00:{i:02d}Z", "success": i}
+            for i in range(10)
+        ]
+        self.history.write_text("\n".join(json.dumps(x) for x in rows) + "\n", encoding="utf-8")
+        response = self.client.get("/api/miners/1/2/history?limit=3")
+        body = response.json()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(body["count"], 10)
+        self.assertEqual([x["success"] for x in body["results"]], [7, 8, 9])
+
+
+    def test_confidence_history_reconstructs_cumulative_estimates(self):
+        self.snapshot.write_text(json.dumps({
+            "miners": [{
+                "netuid": 1, "uid": 2,
+                "protocol_tested": False, "ai_quality_tested": False,
+            }],
+            "subnets": [],
+        }), encoding="utf-8")
+        rows = [
+            {"netuid": 1, "uid": 2, "measured_at": f"2026-01-01T00:0{i}:00Z",
+             "attempts": 5, "success": 5, "median_ms": 40.0}
+            for i in range(3)
+        ]
+        self.history.write_text("\n".join(json.dumps(x) for x in rows) + "\n", encoding="utf-8")
+        response = self.client.get("/api/miners/1/2/confidence-history")
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["count"], 3)
+        self.assertTrue(body["historical_estimate"])
+        self.assertEqual([x["record_count"] for x in body["results"]], [1, 2, 3])
+        self.assertEqual([x["total_attempts"] for x in body["results"]], [5, 10, 15])
+        self.assertLessEqual(body["results"][0]["confidence_score"], body["results"][-1]["confidence_score"])
+        self.assertIn(body["trend"], ("improving", "stable", "declining"))
+        self.assertFalse(body["confidence_loss_detected"])
+
+    def test_confidence_history_rejects_invalid_limit(self):
+        response = self.client.get("/api/miners/1/2/confidence-history?limit=0")
+        self.assertEqual(response.status_code, 422)
+
+
+    def test_risk_alerts_report_low_confidence_and_telemetry_flags(self):
+        candidate = {
+            "netuid": 5, "uid": 9, "subnet_name": "Test",
+            "confidence_score": 42.0, "smart_score": 71.0,
+            "health_status": "degraded", "health_label": "Zayıf",
+            "flags": {"anomaly_detected": True, "connection_drop_detected": True,
+                      "latency_spike_detected": False},
+            "endpoint_changed": False,
+            "freshness": {"is_stale": False},
+        }
+        with patch.object(api, "get_data", return_value={"miners": [], "subnets": []}), \
+             patch.object(api, "build_smart_selection", return_value={"top_recommendations": [candidate]}):
+            response = self.client.get("/api/miners/risk-alerts")
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["total_alerts"], 1)
+        self.assertEqual(body["results"][0]["severity"], "high")
+        self.assertGreaterEqual(len(body["results"][0]["reasons"]), 3)
+
+    def test_risk_alerts_validate_threshold(self):
+        response = self.client.get("/api/miners/risk-alerts?confidence_below=101")
+        self.assertEqual(response.status_code, 422)
+
+    def test_history_rejects_invalid_limit(self):
+        response = self.client.get("/api/miners/1/2/history?limit=0")
+        self.assertEqual(response.status_code, 422)
+
+
+if __name__ == "__main__":
+    unittest.main()

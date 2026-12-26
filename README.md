@@ -1,0 +1,90 @@
+# BYBLACK TAO RADAR V3
+
+**A Bittensor subnet and miner observability prototype.**
+
+BYBLACK TAO RADAR V3 collects subnet/miner metadata, probes miner TCP endpoints,
+benchmarks connection-establishment latency, evaluates historical health signals,
+and exposes the resulting snapshot through a FastAPI service and browser dashboard.
+
+## What it currently measures
+
+- Subnet discovery and subnet metadata.
+- Miner endpoint reachability and TCP connection-establishment latency.
+- Historical TCP success, connection drops, latency changes, and endpoint changes.
+- Evidence-confidence scoring and transparent smart-selection explanations.
+- API risk alerts and miner/subnet views.
+
+> **Measurement boundary:** TCP latency is only the time needed to establish a TCP
+> connection. It is not model inference latency, model quality, protocol correctness,
+> validator reliability, or a guarantee of future miner performance. The Confidence
+> Score describes the sufficiency/freshness of available evidence, not miner quality.
+
+## Current snapshot
+
+The included December 26, 2026 snapshot contains 150 tested miners across five
+subnets and a 450-record TCP benchmark history. These are historical observations
+from the included data files, not a claim that those miners are currently online.
+
+## Requirements
+
+- Python 3.10+
+- FastAPI
+- Uvicorn
+- Bittensor (needed by the network discovery/probe workflows)
+
+## Setup
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## Run the API and dashboard
+
+```bash
+uvicorn api:app --host 127.0.0.1 --port 8000
+```
+
+Open:
+
+- `http://127.0.0.1:8000/dashboard`
+- `http://127.0.0.1:8000/smart-selection`
+- `http://127.0.0.1:8000/docs`
+
+The API reads the snapshot and history paths configured at the top of `api.py`.
+The included configuration points to the December 26, 2026 data files.
+
+## Run tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The packaged source snapshot was verified with **51 passing unit tests** and
+`python -m compileall -q .`.
+
+## Main components
+
+- `miner_probe.py` — miner endpoint probing.
+- `latency_benchmark.py` — bounded TCP latency benchmarking and history writing.
+- `miner_health.py` — historical health analysis.
+- `confidence_score.py` — evidence-confidence calculation.
+- `smart_selector.py` — explainable miner selection and exclusion logic.
+- `build_radar_snapshot.py` — snapshot generation.
+- `api.py` — FastAPI endpoints and dashboard serving.
+- `data/` — included subnet, probe, benchmark, history, and snapshot data.
+- `tests/` — unit and API tests.
+
+## Safe operation
+
+Start with dry-run/test modes where available. Network scans generate traffic to
+third-party miner endpoints; use conservative concurrency/timeouts and comply with
+the network's rules and applicable policies. Do not interpret a TCP-only ranking as
+a recommendation of model quality or economic value.
+
+## License
+
+No license has been assigned in this snapshot yet. All rights remain with the
+respective rights holders until a license is explicitly added.

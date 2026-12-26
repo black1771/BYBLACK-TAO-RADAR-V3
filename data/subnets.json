@@ -1,0 +1,1144 @@
+{
+  "project": "BYBLACK TAO RADAR",
+  "network": "finney",
+  "timestamp": "2026-12-21T12:44:46.023693+00:00",
+  "subnet_count": 142,
+  "subnets": [
+    {
+      "netuid": 0,
+      "tempo": 100,
+      "burn": "τ1.000000000",
+      "neuron_count": 64,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 1,
+      "tempo": 99,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 2,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 3,
+      "tempo": 360,
+      "burn": "τ0.000000000",
+      "neuron_count": 687,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 4,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 5,
+      "tempo": 360,
+      "burn": "τ0.431788102",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 6,
+      "tempo": 360,
+      "burn": "τ0.200000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 7,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 8,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 9,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 10,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 11,
+      "tempo": 360,
+      "burn": "τ0.020000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 12,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 64,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 13,
+      "tempo": 360,
+      "burn": "τ0.002423379",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 14,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 15,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 16,
+      "tempo": 360,
+      "burn": "τ0.999999000",
+      "neuron_count": 84,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 17,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 18,
+      "tempo": 1800,
+      "burn": "τ0.999999990",
+      "neuron_count": 257,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 19,
+      "tempo": 7200,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 20,
+      "tempo": 360,
+      "burn": "τ0.200000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 21,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 22,
+      "tempo": 360,
+      "burn": "τ0.001160062",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 23,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 24,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 1024,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 25,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 26,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 228,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 27,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 28,
+      "tempo": 360,
+      "burn": "τ0.197300000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 29,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 30,
+      "tempo": 360,
+      "burn": "τ0.250000000",
+      "neuron_count": 69,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 31,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 32,
+      "tempo": 360,
+      "burn": "τ0.097736335",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 33,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 34,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 35,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": false
+    },
+    {
+      "netuid": 36,
+      "tempo": 360,
+      "burn": "τ0.300000000",
+      "neuron_count": 87,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 37,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 38,
+      "tempo": 1440,
+      "burn": "τ0.740000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 39,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 40,
+      "tempo": 360,
+      "burn": "τ0.990000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 41,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 42,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 439,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 43,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 44,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 45,
+      "tempo": 360,
+      "burn": "τ0.004582869",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 46,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 47,
+      "tempo": 360,
+      "burn": "τ0.250000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 48,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 49,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 50,
+      "tempo": 360,
+      "burn": "τ0.061908058",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 51,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 52,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 53,
+      "tempo": 360,
+      "burn": "τ0.250000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 54,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 55,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 56,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 57,
+      "tempo": 360,
+      "burn": "τ0.990000000",
+      "neuron_count": 10,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 58,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 580,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 59,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 60,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 61,
+      "tempo": 360,
+      "burn": "τ0.034543479",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 62,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 63,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 64,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 65,
+      "tempo": 360,
+      "burn": "τ0.200000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 66,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 67,
+      "tempo": 360,
+      "burn": "τ0.004285582",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 68,
+      "tempo": 360,
+      "burn": "τ0.030556424",
+      "neuron_count": 64,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 69,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 70,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 128,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 71,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 72,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 73,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 74,
+      "tempo": 360,
+      "burn": "τ0.150000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 75,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 76,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 77,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 78,
+      "tempo": 360,
+      "burn": "τ0.010000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 79,
+      "tempo": 360,
+      "burn": "τ0.099632774",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 80,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 81,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 82,
+      "tempo": 360,
+      "burn": "τ8.730142525",
+      "neuron_count": 82,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 83,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 84,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 85,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 86,
+      "tempo": 360,
+      "burn": "τ0.099999999",
+      "neuron_count": 11,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 87,
+      "tempo": 360,
+      "burn": "τ0.001000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 88,
+      "tempo": 360,
+      "burn": "τ0.010000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 89,
+      "tempo": 360,
+      "burn": "τ0.025000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 90,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 165,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 91,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 92,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 93,
+      "tempo": 360,
+      "burn": "τ0.005000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 94,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 95,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": false
+    },
+    {
+      "netuid": 96,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 97,
+      "tempo": 360,
+      "burn": "τ0.156539731",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 98,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 99,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 100,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 101,
+      "tempo": 360,
+      "burn": "τ0.029268411",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 102,
+      "tempo": 360,
+      "burn": "τ0.001768374",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 103,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 104,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 64,
+      "state": "started",
+      "pool_emission_enabled": false
+    },
+    {
+      "netuid": 105,
+      "tempo": 360,
+      "burn": "τ0.005632245",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 106,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 107,
+      "tempo": 360,
+      "burn": "τ0.990000000",
+      "neuron_count": 100,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 108,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 252,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 109,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "registered",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 110,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 111,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 112,
+      "tempo": 360,
+      "burn": "τ0.990000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 113,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 114,
+      "tempo": 360,
+      "burn": "τ0.010000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 115,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 116,
+      "tempo": 360,
+      "burn": "τ0.000552614",
+      "neuron_count": 512,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 117,
+      "tempo": 360,
+      "burn": "τ0.050000000",
+      "neuron_count": 209,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 118,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 119,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 120,
+      "tempo": 360,
+      "burn": "τ0.021602691",
+      "neuron_count": 1000,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 121,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 122,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 103,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 123,
+      "tempo": 360,
+      "burn": "τ0.150000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 124,
+      "tempo": 360,
+      "burn": "τ0.500000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 125,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 126,
+      "tempo": 360,
+      "burn": "τ0.200000000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 127,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 128,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 129,
+      "tempo": 360,
+      "burn": "τ0.010000000",
+      "neuron_count": 243,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 130,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 131,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 12,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 132,
+      "tempo": 360,
+      "burn": "τ0.000500000",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 133,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 33,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 134,
+      "tempo": 7200,
+      "burn": "τ0.000741867",
+      "neuron_count": 256,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 135,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 6,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 136,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 42,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 137,
+      "tempo": 360,
+      "burn": "τ0.200000000",
+      "neuron_count": 107,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 138,
+      "tempo": 360,
+      "burn": "τ0.100000000",
+      "neuron_count": 213,
+      "state": "registered",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 139,
+      "tempo": 360,
+      "burn": "τ0.200000000",
+      "neuron_count": 49,
+      "state": "started",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 140,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 24,
+      "state": "registered",
+      "pool_emission_enabled": true
+    },
+    {
+      "netuid": 141,
+      "tempo": 360,
+      "burn": "τ0.999999999",
+      "neuron_count": 4,
+      "state": "started",
+      "pool_emission_enabled": true
+    }
+  ]
+}

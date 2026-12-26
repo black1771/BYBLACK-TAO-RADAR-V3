@@ -1,0 +1,70 @@
+# BYBLACK TAO RADAR V3
+
+**Bittensor subnet ve miner izleme prototipi.**
+
+Proje; subnet/miner metaverisini toplar, miner TCP uç noktalarını kontrol eder,
+TCP bağlantı kurulum süresini ölçer, geçmiş sağlık sinyallerini analiz eder ve
+sonuçları FastAPI servisi ile web panelinde sunar.
+
+## Mevcut ölçümler
+
+- Subnet keşfi ve subnet metaverisi.
+- Miner uç noktalarının erişilebilirliği ve TCP bağlantı kurulum süresi.
+- Geçmiş TCP başarı oranı, bağlantı kopmaları, gecikme değişimleri ve endpoint değişiklikleri.
+- Kanıt yeterliliği/güncelliği için Confidence Score.
+- Açıklanabilir miner seçimi, eleme gerekçeleri ve API risk uyarıları.
+
+**Önemli sınır:** TCP latency yalnızca TCP bağlantısının kurulma süresidir.
+Model inference süresi, model kalitesi, protokol başarısı veya validator güvenilirliği
+anlamına gelmez. Confidence Score da miner performans puanı değil, mevcut kanıtın
+yeterliliğini ve güncelliğini açıklar.
+
+## Dahil edilen veri
+
+26 Aralık 2026 tarihli paket; beş subnet üzerinde test edilmiş 150 miner ve
+450 TCP benchmark geçmiş kaydı içerir. Bunlar paketteki tarihsel ölçümlerdir;
+minerların şu anda çevrimiçi olduğunu göstermez.
+
+## Kurulum
+
+Python 3.10+ gerekir.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## API ve paneli çalıştırma
+
+```bash
+uvicorn api:app --host 127.0.0.1 --port 8000
+```
+
+- Panel: `http://127.0.0.1:8000/dashboard`
+- Akıllı seçim: `http://127.0.0.1:8000/smart-selection`
+- API belgeleri: `http://127.0.0.1:8000/docs`
+
+`api.py` içindeki veri yolu ayarları, pakette bulunan 26 Aralık snapshot ve
+benchmark geçmiş dosyalarına işaret eder.
+
+## Testler
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Paketlenen kaynak kodu 51/51 birim testinden geçti; `compileall` kontrolü de başarılı.
+
+## Güvenli kullanım
+
+Canlı taramadan önce test/dry-run seçeneklerini kullanın. Ağ taraması üçüncü taraf
+miner uç noktalarına trafik gönderir; eşzamanlılık ve timeout değerlerini makul
+tutun ve ağ kurallarına uyun. TCP tabanlı sıralamayı model kalitesi veya ekonomik
+değer tavsiyesi olarak yorumlamayın.
+
+## Lisans
+
+Bu paket için henüz lisans belirlenmemiştir. Açık bir lisans eklenene kadar haklar
+ilgili hak sahiplerinde kalır.
