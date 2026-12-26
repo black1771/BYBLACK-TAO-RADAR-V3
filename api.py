@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from confidence_score import calculate_confidence
 
-from miner_health import build_health_report, build_single_miner_health
+from miner_health import _to_nonneg_int, build_health_report, build_single_miner_health
 from smart_selector import (
     DEFAULT_STALE_HOURS,
     VALID_SORT_FIELDS,
@@ -448,9 +448,9 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
     latest_score = None
     for item in records:
         cumulative_records += 1
-        attempts = item.get("attempts", 0)
-        if isinstance(attempts, (int, float)) and not isinstance(attempts, bool) and attempts > 0:
-            cumulative_attempts += int(attempts)
+        attempts = _to_nonneg_int(item.get("attempts"))
+        if attempts is not None and attempts > 0:
+            cumulative_attempts += attempts
         if any(
             isinstance(item.get(key), (int, float))
             and not isinstance(item.get(key), bool)
