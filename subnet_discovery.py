@@ -40,6 +40,21 @@ def validate_options(network, limit, delay):
     return network, limit, float(delay)
 
 
+def save_report(out, network, scanned, results, errors):
+    report = {
+        "network": network,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "scanned": scanned,
+        "success_count": len(results),
+        "error_count": len(errors),
+        "subnets": results,
+        "errors": errors,
+    }
+    (Path(out) / "subnet_discovery.json").write_text(
+        json.dumps(report, indent=2), encoding="utf-8"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description="Bittensor subnet discovery")
     parser.add_argument("--network", default="finney")
@@ -71,6 +86,7 @@ def main():
             netuid = int(subnet.netuid)
         except (AttributeError, TypeError, ValueError, OverflowError) as exc:
             errors.append({"netuid": None, "error": f"Invalid subnet record: {exc}"})
+            save_report(out, network, index, results, errors)
             continue
 
         print(
@@ -108,18 +124,7 @@ def main():
             errors.append({"netuid": netuid, "error": str(exc)})
             print("  ERROR:", str(exc)[:200])
 
-        report = {
-            "network": network,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-            "scanned": index,
-            "success_count": len(results),
-            "error_count": len(errors),
-            "subnets": results,
-            "errors": errors,
-        }
-        (out / "subnet_discovery.json").write_text(
-            json.dumps(report, indent=2), encoding="utf-8"
-        )
+        save_report(out, network, index, results, errors)
         time.sleep(delay)
 
     print("\n========== SCAN SUMMARY ==========")
