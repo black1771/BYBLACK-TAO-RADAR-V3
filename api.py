@@ -40,6 +40,20 @@ def _history_timestamp_key(value):
         return float("-inf")
 
 
+def _build_health_report(data):
+    try:
+        return build_health_report(data, HISTORY_FILE)
+    except (OSError, UnicodeDecodeError) as exc:
+        raise HTTPException(503, "Miner history is unreadable") from exc
+
+
+def _build_smart_selection(*args, **kwargs):
+    try:
+        return build_smart_selection(*args, **kwargs)
+    except (OSError, UnicodeDecodeError) as exc:
+        raise HTTPException(503, "Miner history is unreadable") from exc
+
+
 def get_data():
     if not DATA_FILE.exists():
         raise HTTPException(503, "Radar snapshot not found")
@@ -162,7 +176,7 @@ def miners_health(
         )
 
     data = get_data()
-    report = build_health_report(data, HISTORY_FILE)
+    report = _build_health_report(data)
     items = report["results"]
 
     if netuid is not None:
@@ -196,7 +210,7 @@ def miners_smart_selection(
         )
 
     data = get_data()
-    return build_smart_selection(
+    return _build_smart_selection(
         data,
         HISTORY_FILE,
         netuid=netuid,
@@ -250,7 +264,7 @@ def miner_risk_alerts(
     data = get_data()
     # Risk alerts must cover every miner, not only an arbitrary first 200.
     # The snapshot itself bounds the candidate population for this request.
-    report = build_smart_selection(
+    report = _build_smart_selection(
         data, HISTORY_FILE, netuid=netuid, sort_by="confidence_score",
         limit=max(1, len(data.get("miners", []))), include_excluded=True,
         exclude_anomalies=False, max_age_hours=max_age_hours,
@@ -500,7 +514,10 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
 @app.get("/api/miners/{netuid}/{uid}/health")
 def miner_health_detail(netuid: int, uid: int):
     data = get_data()
-    detail = build_single_miner_health(data, HISTORY_FILE, netuid, uid)
+    try:
+        detail = build_single_miner_health(data, HISTORY_FILE, netuid, uid)
+    except (OSError, UnicodeDecodeError) as exc:
+        raise HTTPException(503, "Miner history is unreadable") from exc
     if detail is None:
         raise HTTPException(404, "Miner not found")
     return detail
