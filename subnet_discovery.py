@@ -28,7 +28,7 @@ def validate_options(network, limit, delay):
     network = network.strip()
     if len(network) > MAX_NETWORK_LENGTH:
         raise ValueError(f"--network en fazla {MAX_NETWORK_LENGTH} karakter olabilir")
-    if not isinstance(limit, int) or not 1 <= limit <= MAX_LIMIT:
+    if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= MAX_LIMIT:
         raise ValueError(f"--limit 1 ile {MAX_LIMIT} arasında olmalı")
     if (
         isinstance(delay, bool)
