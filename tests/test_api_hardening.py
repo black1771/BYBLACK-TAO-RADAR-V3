@@ -128,7 +128,7 @@ class TestApiHardening(unittest.TestCase):
              "attempts": 5, "success": 5, "median_ms": 40.0}
             for i in range(4)
         ]
-        self.history.write_text("\\n".join(json.dumps(x) for x in rows) + "\\n", encoding="utf-8")
+        self.history.write_text("\n".join(json.dumps(x) for x in rows) + "\n", encoding="utf-8")
 
         full = self.client.get("/api/miners/1/2/confidence-history").json()
         limited_response = self.client.get("/api/miners/1/2/confidence-history?limit=2")
