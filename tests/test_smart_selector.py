@@ -305,6 +305,9 @@ class TestSmartSelector(unittest.TestCase):
         # Current snapshot test flags are not historical evidence and must not
         # be retroactively credited to earlier measurement points.
         self.assertEqual(result["results"][-1]["confidence_score"], 85.0)
+        self.assertEqual(result["trend"], "improving")
+        self.assertGreater(result["confidence_change"], 5.0)
+
         self.assertTrue(any("Protokol testi yapılmadı" in reason for reason in result["results"][-1]["confidence_reasons"]))
         self.assertTrue(any("AI kalite testi yapılmadı" in reason for reason in result["results"][-1]["confidence_reasons"]))
 
