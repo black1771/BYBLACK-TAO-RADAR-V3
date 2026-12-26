@@ -21,7 +21,8 @@ MIN_ATTEMPTS = 10
 
 
 def calculate_confidence(
-    *, record_count: Any, total_attempts: Any, valid_latency_records: Any,
+    *,
+    record_count: Any, total_attempts: Any, valid_latency_records: Any,
     freshness: dict[str, Any] | None, protocol_tested: bool = False,
     ai_quality_tested: bool = False,
 ) -> dict[str, Any]:
@@ -41,8 +42,10 @@ def calculate_confidence(
 
     points: dict[str, float] = {}
     reasons: list[str] = []
-    points["history_records"] = WEIGHTS["history_records"] * min(1.0, records / MIN_RECORDS)
-    points["tcp_attempts"] = WEIGHTS["tcp_attempts"] * min(1.0, attempts / MIN_ATTEMPTS)
+    # Clamp integer numerators before float conversion: untrusted JSONL values
+    # can contain arbitrarily large Python integers.
+    points["history_records"] = WEIGHTS["history_records"] * min(records, MIN_RECORDS) / MIN_RECORDS
+    points["tcp_attempts"] = WEIGHTS["tcp_attempts"] * min(attempts, MIN_ATTEMPTS) / MIN_ATTEMPTS
 
     status = (freshness or {}).get("status", "unknown")
     freshness_points = {"fresh": 20.0, "aging": 15.0, "stale": 7.0,
