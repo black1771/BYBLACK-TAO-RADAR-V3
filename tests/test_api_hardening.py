@@ -147,14 +147,14 @@ class TestApiHardening(unittest.TestCase):
         self.assertEqual(response.status_code, 422)
 
     def test_health_endpoint_returns_503_for_invalid_utf8_history(self):
-        self.history.write_bytes(b"\\xff\\xfe")
+        self.history.write_bytes(b"\xff\xfe")
         self.snapshot.write_text(json.dumps({"miners": [], "subnets": []}), encoding="utf-8")
         response = self.client.get("/api/miners/health")
         self.assertEqual(response.status_code, 503)
         self.assertIn("history", response.json()["detail"].lower())
 
     def test_smart_selection_returns_503_for_unreadable_history(self):
-        self.history.write_bytes(b"\\xff\\xfe")
+        self.history.write_bytes(b"\xff\xfe")
         self.snapshot.write_text(json.dumps({"miners": [], "subnets": []}), encoding="utf-8")
         response = self.client.get("/api/miners/smart-selection")
         self.assertEqual(response.status_code, 503)
