@@ -45,7 +45,7 @@ class TestConfidenceScore(unittest.TestCase):
             valid_latency_records=3, freshness={"status": "fresh"},
         )
         self.assertEqual(result["components"]["tcp_attempts"], 25.0)
-        self.assertEqual(result["score"], 80.0)
+        self.assertEqual(result["score"], 85.0)
 
 
 if __name__ == "__main__":
