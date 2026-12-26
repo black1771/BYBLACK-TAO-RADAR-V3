@@ -63,4 +63,11 @@ Her taramaya zaman damgası tabanlı bir `scan_id` verilir. Aynı `--scan-id` te
 
 Bu paket üzerinde birim testleri, loopback TCP testi ve dry-run gerçekleştirilmiştir. Gerçek Finney miner'larına tam 150 miner canlı taraması bu denetim sırasında çalıştırılmamıştır.
 
-\n## V3 Confidence ve risk uyarıları\n\nConfidence Score'a göre sıralama: `/api/miners/smart-selection?sort_by=confidence_score`\n\nRisk uyarılarını görüntüleme: `/api/miners/risk-alerts?confidence_below=60&limit=100`\n\nAkıllı seçim ekranında risk uyarı paneli otomatik yenilenir. Uyarılar veri/TCP/sağlık sinyalleridir; AI kalite veya arıza tahmini değildir.\n
+
+## V3 Confidence ve risk uyarıları
+
+Confidence Score'a göre sıralama: `/api/miners/smart-selection?sort_by=confidence_score`
+
+Risk uyarılarını görüntüleme: `/api/miners/risk-alerts?confidence_below=60&limit=100`
+
+Akıllı seçim ekranında risk uyarı paneli otomatik yenilenir. Uyarılar veri/TCP/sağlık sinyalleridir; AI kalite veya arıza tahmini değildir.
