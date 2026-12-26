@@ -67,7 +67,7 @@ class TestApiHardening(unittest.TestCase):
             {"netuid": 1, "uid": 2, "measured_at": "2026-01-01T00:30:00+02:00", "success": 1},
             {"netuid": 1, "uid": 2, "measured_at": "2026-01-01T00:00:00Z", "success": 2},
         ]
-        self.history.write_text("\\n".join(json.dumps(x) for x in rows) + "\\n", encoding="utf-8")
+        self.history.write_text("\n".join(json.dumps(x) for x in rows) + "\n", encoding="utf-8")
         response = self.client.get("/api/miners/1/2/history?limit=1")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["results"][0]["success"], 2)
