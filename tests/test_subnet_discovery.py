@@ -59,8 +59,8 @@ class TestSubnetDiscoveryValidation(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "report.json"
             path.write_text("old report", encoding="utf-8")
-            atomic_write_text(path, '{"status":"complete"}\\n')
-            self.assertEqual(path.read_text(encoding="utf-8"), '{"status":"complete"}\\n')
+            atomic_write_text(path, '{"status":"complete"}\n')
+            self.assertEqual(path.read_text(encoding="utf-8"), '{"status":"complete"}\n')
             self.assertEqual(list(Path(directory).glob("*.tmp")), [])
 
     def test_atomic_write_preserves_existing_file_when_replace_fails(self):
