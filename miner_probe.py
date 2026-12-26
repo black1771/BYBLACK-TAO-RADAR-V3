@@ -1,5 +1,4 @@
 import argparse
-import ipaddress
 import json
 import socket
 import time
@@ -35,12 +34,18 @@ def get_endpoint(axon):
         port = axon.get("port")
         if ip is None or port is None:
             return None
-        value = format_endpoint(ip, port)
+        try:
+            value = format_endpoint(ip, port)
+        except (ValueError, TypeError):
+            return None
     else:
         ip = getattr(axon, "ip", None)
         port = getattr(axon, "port", None)
         if ip is not None and port is not None:
-            value = format_endpoint(ip, port)
+            try:
+                value = format_endpoint(ip, port)
+            except (ValueError, TypeError):
+                return None
         else:
             value = str(axon)
 
