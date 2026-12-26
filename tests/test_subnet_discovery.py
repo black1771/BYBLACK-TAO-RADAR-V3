@@ -1,0 +1,36 @@
+import math
+import unittest
+
+from subnet_discovery import number, validate_options
+
+
+class TestSubnetDiscoveryValidation(unittest.TestCase):
+    def test_accepts_valid_options_and_normalizes_network(self):
+        self.assertEqual(validate_options(" finney ", 142, 0.3), ("finney", 142, 0.3))
+        self.assertEqual(validate_options("test", 1, 0), ("test", 1, 0.0))
+        self.assertEqual(validate_options("local", 500, 60), ("local", 500, 60.0))
+
+    def test_rejects_invalid_network(self):
+        for network in ("", "   ", None, "x" * 129):
+            with self.subTest(network=network), self.assertRaises(ValueError):
+                validate_options(network, 10, 0.3)
+
+    def test_rejects_out_of_range_limit(self):
+        for limit in (0, -1, 501, 1.5, True):
+            with self.subTest(limit=limit), self.assertRaises(ValueError):
+                validate_options("finney", limit, 0.3)
+
+    def test_rejects_invalid_delay(self):
+        for delay in (-0.1, 60.1, float("nan"), float("inf"), -float("inf"), True):
+            with self.subTest(delay=delay), self.assertRaises(ValueError):
+                validate_options("finney", 10, delay)
+
+    def test_nonfinite_or_invalid_metrics_fall_back_to_zero(self):
+        for value in (float("nan"), float("inf"), -float("inf"), None, "bad"):
+            with self.subTest(value=value):
+                self.assertEqual(number(value), 0.0)
+        self.assertEqual(number("1.25"), 1.25)
+
+
+if __name__ == "__main__":
+    unittest.main()
