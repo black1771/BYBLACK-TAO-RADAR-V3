@@ -118,6 +118,31 @@ class TestApiHardening(unittest.TestCase):
         )
         self.assertEqual([item["total_attempts"] for item in body["results"]], [2, 5])
 
+    def test_confidence_history_limit_keeps_tail_and_full_history_trend(self):
+        self.snapshot.write_text(json.dumps({
+            "miners": [{"netuid": 1, "uid": 2}],
+            "subnets": [],
+        }), encoding="utf-8")
+        rows = [
+            {"netuid": 1, "uid": 2, "measured_at": f"2026-01-01T00:0{i}:00Z",
+             "attempts": 5, "success": 5, "median_ms": 40.0}
+            for i in range(4)
+        ]
+        self.history.write_text("\\n".join(json.dumps(x) for x in rows) + "\\n", encoding="utf-8")
+
+        full = self.client.get("/api/miners/1/2/confidence-history").json()
+        limited_response = self.client.get("/api/miners/1/2/confidence-history?limit=2")
+        self.assertEqual(limited_response.status_code, 200)
+        limited = limited_response.json()
+
+        self.assertEqual(limited["count"], 2)
+        self.assertEqual([item["record_count"] for item in limited["results"]], [3, 4])
+        self.assertEqual([item["total_attempts"] for item in limited["results"]], [15, 20])
+        self.assertEqual(limited["first_confidence_score"], full["first_confidence_score"])
+        self.assertEqual(limited["latest_confidence_score"], full["latest_confidence_score"])
+        self.assertEqual(limited["confidence_change"], full["confidence_change"])
+        self.assertEqual(limited["trend"], full["trend"])
+
     def test_confidence_history_rejects_invalid_limit(self):
         response = self.client.get("/api/miners/1/2/confidence-history?limit=0")
         self.assertEqual(response.status_code, 422)
