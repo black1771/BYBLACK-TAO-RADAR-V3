@@ -14,6 +14,13 @@ MAX_DELAY = 60.0
 MAX_NETWORK_LENGTH = 128
 
 
+def close_subtensor(subtensor):
+    """Close the SDK client when the installed SDK exposes close()."""
+    close = getattr(subtensor, "close", None)
+    if callable(close):
+        close()
+
+
 def number(value):
     try:
         result = float(value)
@@ -76,62 +83,66 @@ def main():
     print("Network:", network)
 
     sub = bt.Subtensor(network=network)
-    subnet_list = sub.subnets.all()[:limit]
-
-    results = []
-    errors = []
-
-    for index, subnet in enumerate(subnet_list, 1):
-        try:
-            netuid = int(subnet.netuid)
-        except (AttributeError, TypeError, ValueError, OverflowError) as exc:
-            errors.append({"netuid": None, "error": f"Invalid subnet record: {exc}"})
-            save_report(out, network, index, results, errors)
-            continue
-
-        print(
-            f"[{index}/{len(subnet_list)}] Subnet {netuid} taranıyor...",
-            flush=True
-        )
-
-        try:
-            mg = sub.subnets.metagraph(netuid=netuid)
-            neurons = list(mg)
-
-            axon_count = sum(1 for neuron in neurons if neuron.axon is not None)
-            incentives = [number(neuron.incentive) for neuron in neurons]
-            emissions = [number(neuron.emission) for neuron in neurons]
-
-            item = {
-                "netuid": netuid,
-                "state": str(getattr(subnet, "state", "unknown")),
-                "neuron_count": len(neurons),
-                "axon_count": axon_count,
-                "axon_ratio": round(axon_count / len(neurons), 4) if neurons else 0,
-                "nonzero_incentive": sum(value > 0 for value in incentives),
-                "max_incentive": max(incentives, default=0),
-                "nonzero_emission": sum(value > 0 for value in emissions),
-                "max_emission": max(emissions, default=0),
-                "scan_status": "success",
-            }
-            results.append(item)
-
+    try:
+        subnet_list = sub.subnets.all()[:limit]
+    
+        results = []
+        errors = []
+    
+        for index, subnet in enumerate(subnet_list, 1):
+            try:
+                netuid = int(subnet.netuid)
+            except (AttributeError, TypeError, ValueError, OverflowError) as exc:
+                errors.append({"netuid": None, "error": f"Invalid subnet record: {exc}"})
+                save_report(out, network, index, results, errors)
+                continue
+    
             print(
-                f"  Neurons={len(neurons)} Axons={axon_count} "
-                f"Active incentives={item['nonzero_incentive']}"
+                f"[{index}/{len(subnet_list)}] Subnet {netuid} taranıyor...",
+                flush=True
             )
-        except Exception as exc:
-            errors.append({"netuid": netuid, "error": str(exc)})
-            print("  ERROR:", str(exc)[:200])
+    
+            try:
+                mg = sub.subnets.metagraph(netuid=netuid)
+                neurons = list(mg)
+    
+                axon_count = sum(1 for neuron in neurons if neuron.axon is not None)
+                incentives = [number(neuron.incentive) for neuron in neurons]
+                emissions = [number(neuron.emission) for neuron in neurons]
+    
+                item = {
+                    "netuid": netuid,
+                    "state": str(getattr(subnet, "state", "unknown")),
+                    "neuron_count": len(neurons),
+                    "axon_count": axon_count,
+                    "axon_ratio": round(axon_count / len(neurons), 4) if neurons else 0,
+                    "nonzero_incentive": sum(value > 0 for value in incentives),
+                    "max_incentive": max(incentives, default=0),
+                    "nonzero_emission": sum(value > 0 for value in emissions),
+                    "max_emission": max(emissions, default=0),
+                    "scan_status": "success",
+                }
+                results.append(item)
+    
+                print(
+                    f"  Neurons={len(neurons)} Axons={axon_count} "
+                    f"Active incentives={item['nonzero_incentive']}"
+                )
+            except Exception as exc:
+                errors.append({"netuid": netuid, "error": str(exc)})
+                print("  ERROR:", str(exc)[:200])
+    
+            save_report(out, network, index, results, errors)
+            time.sleep(delay)
+    
+        print("\n========== SCAN SUMMARY ==========")
+        print("Scanned:", len(subnet_list))
+        print("Successful:", len(results))
+        print("Failed:", len(errors))
+        print("Saved: data/subnet_discovery.json")
+    finally:
+        close_subtensor(sub)
 
-        save_report(out, network, index, results, errors)
-        time.sleep(delay)
-
-    print("\n========== SCAN SUMMARY ==========")
-    print("Scanned:", len(subnet_list))
-    print("Successful:", len(results))
-    print("Failed:", len(errors))
-    print("Saved: data/subnet_discovery.json")
 
 
 if __name__ == "__main__":
