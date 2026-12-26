@@ -19,7 +19,7 @@ Miner adaylarını yalnızca tek seferlik gecikmeye göre sıralamak yanıltıc�
 - Python compileall kontrolü başarılı.
 - Test paketinde loopback TCP soket testi ve dry-run testi bulunur.
 - Merge commit: 91017957d7a3f3a68e90ccc4438a3cc753f8e5bf.
-- Kod deposu: https://github.com/black1771/BYBLACK-TAO-RADAR-V3 (Private).
+- Kod deposu: https://github.com/black1771/BYBLACK-TAO-RADAR-V3 (Public); MIT lisansı eklendi.
 
 ## Ölçüm sınırları ve dürüstlük
 TCP latency yalnızca TCP bağlantısının kurulma süresidir; model inference süresi, model kalitesi, protokol doğruluğu veya validator güvenilirliği değildir. Confidence Score miner performans puanı değil, değerlendirmeyi destekleyen kanıtın yeterliliği/güncelliğidir. Paket içindeki tarihli snapshot ve geçmiş kayıtlar geçmiş ölçümlerdir; güncel çevrimiçi olma garantisi vermez.
@@ -28,7 +28,7 @@ TCP latency yalnızca TCP bağlantısının kurulma süresidir; model inference 
 - [ ] Yarışmanın resmî adı, kategori ve başvuru bağlantısı doğrulandı.
 - [ ] Resmî şartlar; repo görünürlüğü, lisans, demo ve teslim formatı kontrol edildi.
 - [ ] İzin verilen kapsamda küçük ölçekli canlı Finney smoke test çalıştırıldı ve tarihli sonuç eklendi.
-- [ ] Demo ekran görüntüsü veya kısa kayıt alındı.
+- [ ] Gerçek terminal/panel ekran kaydı alınarak herkese açık demo bağlantısı eklendi.
 - [ ] Gerekli ise açık kaynak lisansı ve public repository şartı, kodu koruma kararıyla birlikte değerlendirildi.
 
 ## Canlı Finney smoke-test kanıtı (26 Aralık 2026)
@@ -48,4 +48,4 @@ HackQuest'in duyurduğu resmî Typeform: https://xsxo494365r.typeform.com/bitten
 Etkinlik: https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon
 
 ## Teslim durumu
-Teknik kod tabanı main dalında birleştirilmiş, CI ve küçük kapsamlı canlı Finney TCP smoke testi başarılıdır. HackQuest sayfası açık kaynak GitHub deposu istediği için mevcut Private görünürlük başvuru öncesinde Public yapılmalıdır. Bu bağlantıda depo görünürlüğünü değiştirme yetkisi bulunmadığından repo Private bırakılmıştır. Typeform başvurusu da hesap/katılımcı bilgileri gerektirdiği için gönderilmemiştir. Demo videosu ve pitch dosyası hazırlanıp başvuru formuna eklenmelidir.
+Teknik kod tabanı main dalında birleştirilmiş, CI ve küçük kapsamlı canlı Finney TCP smoke testi başarılıdır. Depo artık Public görünürlüktedir ve MIT lisansı eklenmiştir. Typeform başvurusu kullanıcı tarafından gönderilmiştir. Başvuru sırasında kullanılan demo bağlantısı için animasyonlu tanıtım videosu hazırlanmıştır; jüriye daha güçlü kanıt sunmak için ayrıca gerçek terminal ve panel ekran kaydı hazırlanması önerilir.
