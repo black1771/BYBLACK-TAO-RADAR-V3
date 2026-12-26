@@ -17,7 +17,7 @@ Bütün subnet'lerdeki miner'ları analiz eder; yetersiz verili miner'ları öne
 | `exclude_anomalies` | `bool` | `false` | `true` ise aktif kopma/gecikme artışı anomalisi olanları filtreler |
 | `max_age_hours` | `float` (>0–8760) | `24.0` | Veri eskilik eşiği (saat) |
 
-**Hata Kodları:** `400` (geçersiz `sort_by`), `503` (`radar_snapshot.json` bulunamadı).
+**Hata Kodları:** `400` (geçersiz `sort_by`), `503` (snapshot dosyası bulunamadı).
 
 ### `GET /api/miners/smart-selection/subnets/{netuid}`
 Belirtilen subnet için Akıllı Miner Seçim raporunu döndürür. Tüm sorgu parametreleri `GET /api/miners/smart-selection` ile aynıdır (`netuid` yol parametresinden alınır).
@@ -53,4 +53,12 @@ Tek bir miner'ın sağlık raporunu ve adım adım puan hesabını döndürür. 
 - `GET /api/miners/{netuid}/{uid}` — Tek miner detayı
 - `GET /api/miners/{netuid}/{uid}/history` — Miner ölçüm geçmişi (`limit`)
 
-\n## Otomatik Risk Uyarıları\n\n### `GET /api/miners/risk-alerts`\nMiner'ları düşük Confidence Score, TCP kopması/gecikme anomalisi, endpoint değişikliği, eski ölçüm ve sağlık durumu sinyallerine göre tarar.\n\nParametreler: `netuid` (opsiyonel), `confidence_below` (0–100, varsayılan 60), `max_age_hours` (varsayılan 24), `limit` (1–500, varsayılan 100).\n\n`severity=high` birden fazla risk sinyalini veya 40 altı Confidence Score'u belirtir. Bu uyarılar arıza/AI kalitesi tahmini değildir; gözlenen veri ve TCP/sağlık sinyalleridir.\n
+
+## Otomatik Risk Uyarıları
+
+### `GET /api/miners/risk-alerts`
+Miner'ları düşük Confidence Score, TCP kopması/gecikme anomalisi, endpoint değişikliği, eski ölçüm ve sağlık durumu sinyallerine göre tarar.
+
+Parametreler: `netuid` (opsiyonel), `confidence_below` (0–100, varsayılan 60), `max_age_hours` (varsayılan 24), `limit` (1–500, varsayılan 100).
+
+`severity=high` birden fazla risk sinyalini veya 40 altı Confidence Score'u belirtir. Bu uyarılar arıza/AI kalitesi tahmini değildir; gözlenen veri ve TCP/sağlık sinyalleridir.
