@@ -57,8 +57,9 @@ def main():
             print("METAGRAPH ERROR:", exc)
             continue
 
+        neurons_by_uid = {int(neuron.uid): neuron for neuron in metagraph}
         for uid, item in sorted(grouped[netuid].items()):
-            neuron = metagraph.neuron(uid)
+            neuron = neurons_by_uid.get(uid)
             if neuron is None:
                 print(f"UID {uid}: no longer present in metagraph")
                 continue
