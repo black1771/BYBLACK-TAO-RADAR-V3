@@ -17,6 +17,13 @@ MAX_NETUIDS = 32
 MAX_NETUID = 65535
 
 
+def close_subtensor(subtensor):
+    """Close the SDK client when the installed SDK exposes close()."""
+    close = getattr(subtensor, "close", None)
+    if callable(close):
+        close()
+
+
 def format_endpoint(host, port):
     """Return an endpoint string that remains unambiguous for IPv6."""
     host = str(host).strip()
@@ -125,73 +132,77 @@ def main():
     results = []
     cache = {}
 
-    for netuid in netuids:
-        print(f"\\n===== SUBNET {netuid} =====")
-        try:
-            mg = sub.subnets.metagraph(netuid=netuid)
-            neurons = list(mg)
-            candidates = []
-            for n in neurons:
-                endpoint = get_endpoint(n.axon)
-                if endpoint is None:
-                    continue
-                candidates.append({
-                    "netuid": netuid,
-                    "uid": int(n.uid),
-                    "hotkey": str(n.hotkey),
-                    "incentive": float(n.incentive),
-                    "dividends": float(n.dividends),
-                    "endpoint": format_endpoint(*endpoint),
-                    "_host": endpoint[0],
-                    "_port": endpoint[1],
-                })
+    try:
+        for netuid in netuids:
+            print(f"\\n===== SUBNET {netuid} =====")
+            try:
+                mg = sub.subnets.metagraph(netuid=netuid)
+                neurons = list(mg)
+                candidates = []
+                for n in neurons:
+                    endpoint = get_endpoint(n.axon)
+                    if endpoint is None:
+                        continue
+                    candidates.append({
+                        "netuid": netuid,
+                        "uid": int(n.uid),
+                        "hotkey": str(n.hotkey),
+                        "incentive": float(n.incentive),
+                        "dividends": float(n.dividends),
+                        "endpoint": format_endpoint(*endpoint),
+                        "_host": endpoint[0],
+                        "_port": endpoint[1],
+                    })
+    
+                candidates.sort(key=lambda x: x["incentive"], reverse=True)
+                candidates = candidates[:args.top]
+                print(f"Axon bulunan: {sum(n.axon is not None for n in neurons)}")
+                print(f"Test edilecek: {len(candidates)}")
+    
+                for item in candidates:
+                    key = (item["_host"], item["_port"])
+                    if key not in cache:
+                        cache[key] = check_tcp(item["_host"], item["_port"], args.timeout)
+                        time.sleep(0.1)
+                    item["tcp"] = cache[key]
+                    item.pop("_host")
+                    item.pop("_port")
+                    results.append(item)
+                    print(
+                        f"UID {item['uid']:3} | {item['endpoint']:35} | "
+                        f"{item['tcp']['status']} | {item['tcp'].get('latency_ms', '-')} ms"
+                    )
+            except Exception as exc:
+                print("SUBNET ERROR:", str(exc))
+    
+        results.sort(
+            key=lambda x: (
+                x["tcp"]["status"] == "open",
+                -x["tcp"].get("latency_ms", 999999),
+                x["incentive"],
+            ),
+            reverse=True,
+        )
+        output = {
+            "network": "finney",
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "tested_subnets": netuids,
+            "total_tested": len(results),
+            "tcp_open": sum(x["tcp"]["status"] == "open" for x in results),
+            "results": results,
+        }
+        Path("data").mkdir(exist_ok=True)
+        atomic_write_text(
+            Path("data/miner_probe.json"),
+            json.dumps(output, indent=2, ensure_ascii=False) + "\n",
+        )
+        print("\\n===== PROBE SUMMARY =====")
+        print("Test edilen:", len(results))
+        print("TCP açık:", output["tcp_open"])
+        print("Kaydedildi: data/miner_probe.json")
+    finally:
+        close_subtensor(sub)
 
-            candidates.sort(key=lambda x: x["incentive"], reverse=True)
-            candidates = candidates[:args.top]
-            print(f"Axon bulunan: {sum(n.axon is not None for n in neurons)}")
-            print(f"Test edilecek: {len(candidates)}")
-
-            for item in candidates:
-                key = (item["_host"], item["_port"])
-                if key not in cache:
-                    cache[key] = check_tcp(item["_host"], item["_port"], args.timeout)
-                    time.sleep(0.1)
-                item["tcp"] = cache[key]
-                item.pop("_host")
-                item.pop("_port")
-                results.append(item)
-                print(
-                    f"UID {item['uid']:3} | {item['endpoint']:35} | "
-                    f"{item['tcp']['status']} | {item['tcp'].get('latency_ms', '-')} ms"
-                )
-        except Exception as exc:
-            print("SUBNET ERROR:", str(exc))
-
-    results.sort(
-        key=lambda x: (
-            x["tcp"]["status"] == "open",
-            -x["tcp"].get("latency_ms", 999999),
-            x["incentive"],
-        ),
-        reverse=True,
-    )
-    output = {
-        "network": "finney",
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "tested_subnets": netuids,
-        "total_tested": len(results),
-        "tcp_open": sum(x["tcp"]["status"] == "open" for x in results),
-        "results": results,
-    }
-    Path("data").mkdir(exist_ok=True)
-    atomic_write_text(
-        Path("data/miner_probe.json"),
-        json.dumps(output, indent=2, ensure_ascii=False) + "\\n",
-    )
-    print("\\n===== PROBE SUMMARY =====")
-    print("Test edilen:", len(results))
-    print("TCP açık:", output["tcp_open"])
-    print("Kaydedildi: data/miner_probe.json")
 
 
 if __name__ == "__main__":
