@@ -21,8 +21,8 @@ yeterliliğini ve güncelliğini açıklar.
 
 ## Dahil edilen veri
 
-26 Aralık 2026 tarihli paket; beş subnet üzerinde test edilmiş 150 miner ve
-450 TCP benchmark geçmiş kaydı içerir. Bunlar paketteki tarihsel ölçümlerdir;
+26 Aralık 2026 tarihli paket; 142 subnet için metaveri, bunların beşinde test
+edilmiş 150 miner ve 450 TCP benchmark geçmiş kaydı içerir. Bunlar paketteki tarihsel ölçümlerdir;
 minerların şu anda çevrimiçi olduğunu göstermez.
 
 ## Kurulum
