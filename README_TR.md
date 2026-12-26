@@ -55,7 +55,7 @@ benchmark geçmiş dosyalarına işaret eder.
 python -m unittest discover -s tests -v
 ```
 
-Paketlenen kaynak kodu 51/51 birim testinden geçti; `compileall` kontrolü de başarılı.
+Paketlenen kaynak kodu 53/53 birim testinden geçti; `compileall` kontrolü de başarılı.
 
 ## Güvenli kullanım
 
