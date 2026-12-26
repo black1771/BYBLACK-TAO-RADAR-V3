@@ -7,6 +7,8 @@ from pathlib import Path
 
 import bittensor as bt
 
+from atomic_file import atomic_write_text
+
 
 MAX_TOP = 150
 MIN_TIMEOUT = 0.1
@@ -182,8 +184,9 @@ def main():
         "results": results,
     }
     Path("data").mkdir(exist_ok=True)
-    Path("data/miner_probe.json").write_text(
-        json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8"
+    atomic_write_text(
+        Path("data/miner_probe.json"),
+        json.dumps(output, indent=2, ensure_ascii=False) + "\\n",
     )
     print("\\n===== PROBE SUMMARY =====")
     print("Test edilen:", len(results))
