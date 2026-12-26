@@ -21,8 +21,9 @@ and exposes the resulting snapshot through a FastAPI service and browser dashboa
 
 ## Current snapshot
 
-The included December 26, 2026 snapshot contains 150 tested miners across five
-subnets and a 450-record TCP benchmark history. These are historical observations
+The included December 26, 2026 snapshot contains metadata for 142 subnets,
+150 tested miners across five of those subnets, and a 450-record TCP benchmark
+history. These are historical observations
 from the included data files, not a claim that those miners are currently online.
 
 ## Requirements
