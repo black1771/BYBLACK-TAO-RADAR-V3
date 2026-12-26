@@ -26,7 +26,7 @@ def main():
     sub = bt.Subtensor(network=args.network.strip())
 
     for netuid in netuids:
-        print("\\n" + "=" * 55)
+        print("\n" + "=" * 55)
         print("SUBNET:", netuid)
 
         try:
