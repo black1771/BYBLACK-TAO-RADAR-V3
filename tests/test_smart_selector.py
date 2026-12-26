@@ -394,5 +394,31 @@ class TestSmartSelector(unittest.TestCase):
         self.assertEqual([x["uid"] for x in report["top_recommendations"]], [1])
 
 
+    def test_confidence_history_ignores_nonfinite_attempt_counts(self):
+        snapshot = {
+            "generated_at": "2026-12-21T14:30:00+00:00",
+            "subnets": [{"netuid": 5}],
+            "miners": [{"netuid": 5, "uid": 1}],
+        }
+        rows = [
+            rec("2026-12-21T10:00:00+00:00", netuid=5, uid=1, attempts=5),
+            rec("2026-12-21T11:00:00+00:00", netuid=5, uid=1, attempts=5),
+        ]
+        rows.append({
+            **rec("2026-12-21T12:00:00+00:00", netuid=5, uid=1),
+            "attempts": float("inf"),
+        })
+        with tempfile.TemporaryDirectory() as tmp:
+            data_file = Path(tmp) / "snapshot.json"
+            history_file = Path(tmp) / "history.jsonl"
+            data_file.write_text(json.dumps(snapshot), encoding="utf-8")
+            write_history(history_file, rows)
+            with mock.patch.object(api, "DATA_FILE", data_file), mock.patch.object(api, "HISTORY_FILE", history_file):
+                result = api.miner_confidence_history(5, 1, limit=10)
+
+        self.assertEqual(result["count"], 3)
+        self.assertEqual([x["total_attempts"] for x in result["results"]], [5, 10, 10])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
