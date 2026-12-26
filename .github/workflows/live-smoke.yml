@@ -29,12 +29,12 @@ jobs:
 
       - name: Query Finney and probe up to 3 miners in subnet 79
         run: |
-          python miner_probe.py --netuids 79 --top 3 --timeout 3
+          python miner_probe.py --netuids 79,32,5,13,18 --top 1 --timeout 3
 
       - name: Run bounded live TCP benchmark
         run: |
           python latency_benchmark.py \
-            --max-miners 3 \
+            --max-miners 5 \
             --workers 2 \
             --attempts 2 \
             --timeout 3 \
