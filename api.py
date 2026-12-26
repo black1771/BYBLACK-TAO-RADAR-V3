@@ -24,6 +24,22 @@ app = FastAPI(
     version="1.1.0"
 )
 
+def _history_timestamp_key(value):
+    """Convert an ISO-8601 timestamp to a UTC epoch for chronological ordering."""
+    if not isinstance(value, str) or not value.strip():
+        return float("-inf")
+    raw_timestamp = value.strip()
+    if raw_timestamp.endswith("Z"):
+        raw_timestamp = raw_timestamp[:-1] + "+00:00"
+    try:
+        parsed_timestamp = datetime.fromisoformat(raw_timestamp)
+        if parsed_timestamp.tzinfo is None:
+            parsed_timestamp = parsed_timestamp.replace(tzinfo=timezone.utc)
+        return parsed_timestamp.timestamp()
+    except (ValueError, OverflowError, OSError):
+        return float("-inf")
+
+
 def get_data():
     if not DATA_FILE.exists():
         raise HTTPException(503, "Radar snapshot not found")
@@ -345,19 +361,7 @@ def miner_history(
                     continue
 
                 matched_count += 1
-                timestamp = item.get("measured_at")
-                timestamp_key = float("-inf")
-                if isinstance(timestamp, str) and timestamp.strip():
-                    raw_timestamp = timestamp.strip()
-                    if raw_timestamp.endswith("Z"):
-                        raw_timestamp = raw_timestamp[:-1] + "+00:00"
-                    try:
-                        parsed_timestamp = datetime.fromisoformat(raw_timestamp)
-                        if parsed_timestamp.tzinfo is None:
-                            parsed_timestamp = parsed_timestamp.replace(tzinfo=timezone.utc)
-                        timestamp_key = parsed_timestamp.timestamp()
-                    except ValueError:
-                        pass
+                timestamp_key = _history_timestamp_key(item.get("measured_at"))
                 entry = (timestamp_key, next(sequence), item)
                 if len(newest) < limit:
                     heapq.heappush(newest, entry)
@@ -407,7 +411,8 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
         raise HTTPException(503, "Miner history is unreadable") from exc
 
     # Keep the full series for cumulative calculations; limit only the response tail.
-    records.sort(key=lambda item: item.get("measured_at") or "")
+    # Use UTC chronology; lexical ISO strings misorder mixed UTC offsets.
+    records.sort(key=lambda item: _history_timestamp_key(item.get("measured_at")))
 
     snapshot = get_data()
     miner = next(
