@@ -135,7 +135,8 @@ class TestApiHardening(unittest.TestCase):
         self.assertEqual(limited_response.status_code, 200)
         limited = limited_response.json()
 
-        self.assertEqual(limited["count"], 2)
+        self.assertEqual(limited["count"], 4)
+        self.assertEqual(len(limited["results"]), 2)
         self.assertEqual([item["record_count"] for item in limited["results"]], [3, 4])
         self.assertEqual([item["total_attempts"] for item in limited["results"]], [15, 20])
         self.assertEqual(limited["first_confidence_score"], full["first_confidence_score"])
