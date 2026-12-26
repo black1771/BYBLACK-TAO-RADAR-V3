@@ -108,7 +108,7 @@ class TestApiHardening(unittest.TestCase):
             {"netuid": 1, "uid": 2, "measured_at": "2026-01-01T00:00:00Z",
              "attempts": 3, "success": 3, "median_ms": 42.0},
         ]
-        self.history.write_text("\\n".join(json.dumps(x) for x in rows) + "\\n", encoding="utf-8")
+        self.history.write_text("\n".join(json.dumps(x) for x in rows) + "\n", encoding="utf-8")
         response = self.client.get("/api/miners/1/2/confidence-history")
         self.assertEqual(response.status_code, 200)
         body = response.json()
