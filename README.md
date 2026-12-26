@@ -62,7 +62,7 @@ The included configuration points to the December 26, 2026 data files.
 python -m unittest discover -s tests -v
 ```
 
-The packaged source snapshot was verified with **51 passing unit tests** and
+The packaged source snapshot was verified with **53 passing unit tests** and
 `python -m compileall -q .`.
 
 ## Main components
