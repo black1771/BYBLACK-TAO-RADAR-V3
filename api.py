@@ -1,4 +1,5 @@
 import heapq
+from collections import deque
 import json
 from datetime import datetime, timezone
 from itertools import count
@@ -440,7 +441,11 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
     cumulative_records = 0
     cumulative_attempts = 0
     cumulative_valid = 0
-    results = []
+    # Keep only the response tail; cumulative counters and trend still use
+    # every chronologically ordered record.
+    results = deque(maxlen=limit)
+    first_score = None
+    latest_score = None
     for item in records:
         cumulative_records += 1
         attempts = item.get("attempts", 0)
@@ -467,22 +472,26 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
             protocol_tested=False,
             ai_quality_tested=False,
         )
+        current_score = confidence["score"]
+        if first_score is None:
+            first_score = current_score
+        latest_score = current_score
         results.append({
             "measured_at": item.get("measured_at"),
             "record_count": cumulative_records,
             "total_attempts": cumulative_attempts,
-            "confidence_score": confidence["score"],
+            "confidence_score": current_score,
             "confidence_level": confidence["level"],
             "confidence_reasons": confidence["reasons"],
         })
 
-    # Trend is calculated over the full history and must not depend on the
-    # response pagination limit.
-    first_score = results[0]["confidence_score"] if results else None
-    latest_score = results[-1]["confidence_score"] if results else None
-    score_change = round(latest_score - first_score, 2) if results else None
-    # Return only the requested tail after calculating the full-history trend.
-    results = results[-limit:]
+    # Trend uses the full history even though only the response tail is kept.
+    score_change = (
+        round(latest_score - first_score, 2)
+        if first_score is not None and latest_score is not None
+        else None
+    )
+    results = list(results)
     trend = (
         "improving" if score_change is not None and score_change >= 5.0
         else "declining" if score_change is not None and score_change <= -5.0
