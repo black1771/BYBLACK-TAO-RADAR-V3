@@ -1,7 +1,10 @@
+import json
 import math
+import tempfile
 import unittest
+from pathlib import Path
 
-from subnet_discovery import number, validate_options
+from subnet_discovery import number, save_report, validate_options
 
 
 class TestSubnetDiscoveryValidation(unittest.TestCase):
@@ -24,6 +27,17 @@ class TestSubnetDiscoveryValidation(unittest.TestCase):
         for delay in (-0.1, 60.1, float("nan"), float("inf"), -float("inf"), True):
             with self.subTest(delay=delay), self.assertRaises(ValueError):
                 validate_options("finney", 10, delay)
+
+    def test_save_report_persists_invalid_subnet_errors_without_successes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            errors = [{"netuid": None, "error": "Invalid subnet record"}]
+            save_report(directory, "finney", 1, [], errors)
+            report_path = Path(directory) / "subnet_discovery.json"
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["scanned"], 1)
+            self.assertEqual(report["success_count"], 0)
+            self.assertEqual(report["error_count"], 1)
+            self.assertEqual(report["errors"], errors)
 
     def test_nonfinite_or_invalid_metrics_fall_back_to_zero(self):
         for value in (float("nan"), float("inf"), -float("inf"), None, "bad"):
