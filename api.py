@@ -242,7 +242,7 @@ def subnet_smart_selection(
     if not has_subnet and not has_miner:
         raise HTTPException(404, "Subnet not found")
 
-    return build_smart_selection(
+    return _build_smart_selection(
         data,
         HISTORY_FILE,
         netuid=netuid,
