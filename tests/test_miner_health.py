@@ -68,6 +68,12 @@ class TestMinerHealthAnalysis(unittest.TestCase):
                 self.assertIsNone(mh.normalize_record(record))
         self.assertIsNone(mh._to_nonneg_int(float("inf")))
 
+    def test_huge_integer_latency_is_rejected_without_crashing(self):
+        record = make_rec("2026-12-21T10:00:00+00:00")
+        record["median_ms"] = 10 ** 10000
+        self.assertIsNone(mh.normalize_record(record)["median_ms"])
+        self.assertIsNone(mh._to_finite_float(10 ** 10000))
+
     def test_insufficient_data_cases(self):
         miner = {"netuid": 5, "uid": 10, "endpoint": "1.1.1.1:8000", "tcp": {"status": "open"}}
 
