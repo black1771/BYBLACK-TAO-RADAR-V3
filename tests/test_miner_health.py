@@ -60,6 +60,14 @@ class TestMinerHealthAnalysis(unittest.TestCase):
         api.HISTORY_FILE = cls._original_history_file
         super().tearDownClass()
 
+    def test_nonfinite_integer_fields_are_rejected_safely(self):
+        for value in (float("inf"), float("-inf"), float("nan")):
+            with self.subTest(value=value):
+                record = make_rec("2026-12-21T10:00:00+00:00")
+                record["netuid"] = value
+                self.assertIsNone(mh.normalize_record(record))
+        self.assertIsNone(mh._to_nonneg_int(float("inf")))
+
     def test_insufficient_data_cases(self):
         miner = {"netuid": 5, "uid": 10, "endpoint": "1.1.1.1:8000", "tcp": {"status": "open"}}
 
