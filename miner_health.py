@@ -72,7 +72,7 @@ def _to_nonneg_int(value: Any) -> int | None:
         if isinstance(value, float) and not value.is_integer():
             return None
         num = int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
     if num < 0:
         return None
