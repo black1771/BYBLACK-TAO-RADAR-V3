@@ -4,11 +4,28 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from subnet_discovery import number, save_report, validate_options
-from network_scanner import validate_netuid
+from subnet_discovery import close_subtensor as close_discovery_subtensor, number, save_report, validate_options
+from network_scanner import close_subtensor as close_network_subtensor, validate_netuid
 
 
 class TestSubnetDiscoveryValidation(unittest.TestCase):
+    def test_scanner_and_discovery_close_sdk_clients(self):
+        class Client:
+            def __init__(self):
+                self.closed = False
+
+            def close(self):
+                self.closed = True
+
+        for close in (close_network_subtensor, close_discovery_subtensor):
+            client = Client()
+            close(client)
+            self.assertTrue(client.closed)
+
+    def test_close_helpers_tolerate_missing_close(self):
+        close_network_subtensor(None)
+        close_discovery_subtensor(object())
+
     def test_network_scanner_netuid_validation(self):
         self.assertIsNone(validate_netuid(None))
         self.assertEqual(validate_netuid(0), 0)
