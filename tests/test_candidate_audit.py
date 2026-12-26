@@ -3,10 +3,24 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from candidate_audit import load_benchmarks
+from candidate_audit import close_subtensor, load_benchmarks
 
 
 class TestCandidateAudit(unittest.TestCase):
+    def test_close_subtensor_calls_sdk_close(self):
+        class Client:
+            closed = False
+
+            def close(self):
+                self.closed = True
+
+        client = Client()
+        close_subtensor(client)
+        self.assertTrue(client.closed)
+
+    def test_close_subtensor_tolerates_clients_without_close(self):
+        close_subtensor(object())
+
     def test_loads_jsonl_benchmark_history(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "history.jsonl"
