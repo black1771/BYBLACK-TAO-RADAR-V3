@@ -89,3 +89,7 @@ a recommendation of model quality or economic value.
 
 No license has been assigned in this snapshot yet. All rights remain with the
 respective rights holders until a license is explicitly added.
+
+## Hackathon project-history disclosure
+
+This repository contains the BYBLACK TAO RADAR V3 development history and the December 26, 2026 data snapshot. A project backup dated December 21, 2026 and earlier development/measurement work exist. The 2026 Bittensor Global Hackathon submission must disclose this existing work clearly and distinguish any new features or development completed during the event by commit/date. This is not a new Bittensor subnet; it is intended for the Developer Tools & Infrastructure track as a subnet monitoring, TCP performance measurement, and developer observability tool.
