@@ -282,7 +282,7 @@ class TestSmartSelector(unittest.TestCase):
             "subnets": [{"netuid": 5, "name": "TestSN"}],
             "miners": [{
                 "netuid": 5, "uid": 1, "endpoint": "1.2.3.4:8091",
-                "protocol_tested": False, "ai_quality_tested": False,
+                "protocol_tested": True, "ai_quality_tested": True,
             }],
         }
         rows = [
@@ -302,6 +302,11 @@ class TestSmartSelector(unittest.TestCase):
         self.assertEqual([x["record_count"] for x in result["results"]], [3, 4])
         self.assertEqual([x["total_attempts"] for x in result["results"]], [15, 20])
         self.assertEqual(result["results"][-1]["measured_at"], "2026-12-21T13:00:00+00:00")
+        # Current snapshot test flags are not historical evidence and must not
+        # be retroactively credited to earlier measurement points.
+        self.assertEqual(result["results"][-1]["confidence_score"], 85.0)
+        self.assertTrue(any("Protokol testi yapılmadı" in reason for reason in result["results"][-1]["confidence_reasons"]))
+        self.assertTrue(any("AI kalite testi yapılmadı" in reason for reason in result["results"][-1]["confidence_reasons"]))
 
     def test_api_endpoints(self):
         res = api.miners_smart_selection(
