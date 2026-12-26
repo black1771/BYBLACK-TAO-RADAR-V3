@@ -1,6 +1,7 @@
 import unittest
 
 from miner_probe import (
+    close_subtensor,
     get_endpoint,
     parse_netuids,
     validate_probe_options,
@@ -8,6 +9,20 @@ from miner_probe import (
 
 
 class TestMinerProbeValidation(unittest.TestCase):
+    def test_close_subtensor_calls_sdk_close(self):
+        class Client:
+            closed = False
+
+            def close(self):
+                self.closed = True
+
+        client = Client()
+        close_subtensor(client)
+        self.assertTrue(client.closed)
+
+    def test_close_subtensor_tolerates_missing_close(self):
+        close_subtensor(object())
+
     def test_valid_defaults_and_limits(self):
         self.assertEqual(parse_netuids("79,32,5,13,18"), [79, 32, 5, 13, 18])
         self.assertEqual(validate_probe_options("0,65535", 150, 30), [0, 65535])
