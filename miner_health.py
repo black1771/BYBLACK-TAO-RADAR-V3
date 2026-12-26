@@ -285,21 +285,39 @@ def analyze_miner_health(
     success_rate_pct = (success_rate * 100.0) if success_rate is not None else None
 
     # Gecikme istatistikleri
-    valid_median_values = [r["median_ms"] for r in records if r["median_ms"] is not None]
-    valid_mean_candidates = [r["mean_ms"] for r in records if r["mean_ms"] is not None]
-    valid_min_values = [r["min_ms"] for r in records if r["min_ms"] is not None]
-    valid_max_values = [r["max_ms"] for r in records if r["max_ms"] is not None]
+    # Median/stddev require the median series; other latency aggregates can
+    # be accumulated without allocating three additional per-record lists.
+    valid_median_values: list[float] = []
+    mean_total = 0.0
+    mean_count = 0
+    min_value: float | None = None
+    max_value: float | None = None
+    for record in records:
+        median_value = record["median_ms"]
+        if median_value is None:
+            continue
+        valid_median_values.append(median_value)
+        mean_value = record["mean_ms"]
+        if mean_value is not None:
+            mean_total += mean_value
+            mean_count += 1
+        record_min = record["min_ms"]
+        if record_min is not None:
+            min_value = record_min if min_value is None else min(min_value, record_min)
+        record_max = record["max_ms"]
+        if record_max is not None:
+            max_value = record_max if max_value is None else max(max_value, record_max)
 
     valid_latency_records = len(valid_median_values)
     if valid_median_values:
-        if len(valid_mean_candidates) == valid_latency_records:
-            avg_ms = statistics.fmean(valid_mean_candidates)
+        if mean_count == valid_latency_records:
+            avg_ms = mean_total / mean_count
             mean_source = "run_mean_ms"
         else:
             avg_ms = statistics.fmean(valid_median_values)
             mean_source = "run_median_ms"
-        min_ms = min(valid_min_values) if valid_min_values else min(valid_median_values)
-        max_ms = max(valid_max_values) if valid_max_values else max(valid_median_values)
+        min_ms = min_value if min_value is not None else min(valid_median_values)
+        max_ms = max_value if max_value is not None else max(valid_median_values)
         median_ms = statistics.median(valid_median_values)
         spread_ms = max_ms - min_ms
         std_ms = statistics.pstdev(valid_median_values) if valid_latency_records >= 2 else None
