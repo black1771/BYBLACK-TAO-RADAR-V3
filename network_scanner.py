@@ -30,6 +30,15 @@ def serialize(obj):
     return str(obj)
 
 
+def close_subtensor(subtensor):
+    """Close the SDK client when the installed SDK exposes close()."""
+    if subtensor is None:
+        return
+    close = getattr(subtensor, "close", None)
+    if callable(close):
+        close()
+
+
 def validate_netuid(netuid):
     if netuid is None:
         return None
@@ -69,6 +78,7 @@ def main():
     print(f"Network: {args.network}")
     print("Connecting to Bittensor...")
 
+    sub = None
     try:
         sub = bt.Subtensor(network=args.network)
 
@@ -140,6 +150,8 @@ def main():
     except Exception as exc:
         print(f"\nSCAN FAILED: {type(exc).__name__}: {exc}")
         raise SystemExit(1)
+    finally:
+        close_subtensor(sub)
 
 
 if __name__ == "__main__":
