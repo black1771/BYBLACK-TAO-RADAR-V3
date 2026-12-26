@@ -175,7 +175,7 @@ class TestApiHardening(unittest.TestCase):
             "confidence_score": 50.0,
             "freshness": {"is_stale": False},
         }
-        with patch.object(api, "get_data", return_value={"miners": [], "subnets": []}), \\
+        with patch.object(api, "get_data", return_value={"miners": [], "subnets": []}), \
              patch.object(api, "build_smart_selection", return_value={
                  "top_recommendations": [],
                  "excluded_miners": [excluded],
