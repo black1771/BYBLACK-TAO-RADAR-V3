@@ -1,58 +1,67 @@
-import bittensor as bt
 import json
 import os
 from datetime import datetime, timezone
 
+import bittensor as bt
+
+
 NETUIDS = [5, 13, 18, 32, 79]
 
-sub = bt.Subtensor(network="finney")
-results = {}
 
-def safe_call(name, netuid):
+def safe_call(subnets, name, netuid):
     try:
-        fn = getattr(sub.subnets, name)
+        fn = getattr(subnets, name)
         return fn(netuid=netuid)
-    except Exception as e:
-        return {"error": str(e)}
+    except Exception as exc:
+        return {"error": str(exc)}
 
-for netuid in NETUIDS:
-    print(f"\n{'=' * 55}")
-    print(f"SUBNET {netuid}")
 
-    item = {}
+def main():
+    sub = bt.Subtensor(network="finney")
+    results = {}
 
-    for method in [
-        "subnet",
-        "subnet_identity",
-        "subnet_hyperparameters",
-        "subnet_state",
-        "services",
-    ]:
-        print(f"Reading {method}...")
-        value = safe_call(method, netuid)
-        item[method] = value
+    for netuid in NETUIDS:
+        print(f"\n{'=' * 55}")
+        print(f"SUBNET {netuid}")
 
-        if method == "services" and isinstance(value, dict):
-            print("Published services:", len(value))
-            for hotkey, service in value.items():
-                print(" ", hotkey, "=>", service)
+        item = {}
 
-    results[str(netuid)] = item
+        for method in [
+            "subnet",
+            "subnet_identity",
+            "subnet_hyperparameters",
+            "subnet_state",
+            "services",
+        ]:
+            print(f"Reading {method}...")
+            value = safe_call(sub.subnets, method, netuid)
+            item[method] = value
 
-    print("Identity:", item["subnet_identity"])
-    print("Subnet:", item["subnet"])
-    print("Lifecycle:", item["subnet_state"])
+            if method == "services" and isinstance(value, dict):
+                print("Published services:", len(value))
+                for hotkey, service in value.items():
+                    print(" ", hotkey, "=>", service)
 
-os.makedirs("data", exist_ok=True)
+        results[str(netuid)] = item
 
-output = {
-    "network": "finney",
-    "collected_at": datetime.now(timezone.utc).isoformat(),
-    "subnets": results,
-}
+        print("Identity:", item["subnet_identity"])
+        print("Subnet:", item["subnet"])
+        print("Lifecycle:", item["subnet_state"])
 
-with open("data/subnet_deep_audit.json", "w") as f:
-    json.dump(output, f, indent=2, default=str)
+    os.makedirs("data", exist_ok=True)
 
-print("\nSaved: data/subnet_deep_audit.json")
-print("Audit complete.")
+    output = {
+        "network": "finney",
+        "collected_at": datetime.now(timezone.utc).isoformat(),
+        "subnets": results,
+    }
+
+    with open("data/subnet_deep_audit.json", "w", encoding="utf-8") as file:
+        json.dump(output, file, indent=2, default=str)
+
+    print("\nSaved: data/subnet_deep_audit.json")
+    print("Audit complete.")
+
+
+if __name__ == "__main__":
+    main()
