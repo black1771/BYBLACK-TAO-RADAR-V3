@@ -722,9 +722,10 @@ def load_history_by_miner(history_file: Path) -> tuple[dict[tuple[int, int], lis
             if netuid is None or uid is None:
                 stats["skipped"] += 1
                 continue
-            item_copy = dict(item)
-            item_copy["_source"] = "history"
-            grouped.setdefault((netuid, uid), []).append(item_copy)
+            # json.loads already created a fresh dict for this line; tag it
+            # directly instead of allocating a second full copy per history row.
+            item["_source"] = "history"
+            grouped.setdefault((netuid, uid), []).append(item)
             stats["loaded"] += 1
 
     return grouped, stats
