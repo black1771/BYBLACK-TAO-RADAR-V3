@@ -31,5 +31,21 @@ TCP latency yalnızca TCP bağlantısının kurulma süresidir; model inference 
 - [ ] Demo ekran görüntüsü veya kısa kayıt alındı.
 - [ ] Gerekli ise açık kaynak lisansı ve public repository şartı, kodu koruma kararıyla birlikte değerlendirildi.
 
+## Canlı Finney smoke-test kanıtı (26 Aralık 2026)
+GitHub Actions run: https://github.com/black1771/BYBLACK-TAO-RADAR-V3/actions/runs/51949024199
+
+- Finney metagraph sorgusu 5 subnet'te başarılı: 79, 32, 5, 13, 18.
+- Her subnet'ten bir üst-incentive axon seçildi; toplam 5 endpoint TCP ile denendi.
+- 4/5 endpoint TCP bağlantısını kabul etti; 1 endpoint erişilemedi.
+- Erişilebilir dört miner için benchmark: 2 deneme/miner, 2/2 başarılı; toplam 4/4 miner tamamlandı.
+- Benchmark bağlantı kurulum medyanları: SN5 UID77 33.25 ms; SN32 UID90 43.45 ms; SN18 UID224 122.54 ms; SN13 UID0 130.88 ms.
+- SN79 UID173 (84.32.220.92:8203) bu test anında erişilemedi.
+- 2 worker ve saniyede 1 bağlantı başlangıcı sınırı kullanıldı; tarama yaklaşık 7.1 saniye sürdü.
+- JSON kanıtı Actions artifact olarak yüklendi. Bu küçük kapsamlı TCP smoke testidir; model inference, kalite, protokol doğruluğu veya validator güvenilirliği testi değildir.
+
+## Resmî başvuru
+HackQuest'in duyurduğu resmî Typeform: https://xsxo494365r.typeform.com/bittensor
+Etkinlik: https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon
+
 ## Teslim durumu
-Teknik kod tabanı main dalında birleştirilmiş ve otomatik CI doğrulaması geçmiştir. Bu not, yarışma başvuru metni için temel sağlar; resmî yarışma şartları ve canlı ağ smoke-test kanıtı olmadan "tam teslim edildi" veya "canlı ağda doğrulandı" iddiasında bulunmaz.
+Teknik kod tabanı main dalında birleştirilmiş, CI ve küçük kapsamlı canlı Finney TCP smoke testi başarılıdır. HackQuest sayfası açık kaynak GitHub deposu istediği için mevcut Private görünürlük başvuru öncesinde Public yapılmalıdır. Bu bağlantıda depo görünürlüğünü değiştirme yetkisi bulunmadığından repo Private bırakılmıştır. Typeform başvurusu da hesap/katılımcı bilgileri gerektirdiği için gönderilmemiştir. Demo videosu ve pitch dosyası hazırlanıp başvuru formuna eklenmelidir.
