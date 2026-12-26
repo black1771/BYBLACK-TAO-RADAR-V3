@@ -15,6 +15,9 @@ class TestBittensorV11Compatibility(unittest.TestCase):
             self.assertTrue(callable(subtensor.subnets.all))
             self.assertTrue(callable(subtensor.subnets.metagraph))
             self.assertTrue(callable(subtensor.subnets.info))
+            for method in ("subnet", "subnet_identity", "subnet_hyperparameters", "subnet_state", "services"):
+                with self.subTest(method=method):
+                    self.assertTrue(callable(getattr(subtensor.subnets, method)))
         finally:
             subtensor.close()
 
