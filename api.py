@@ -231,10 +231,12 @@ def miner_risk_alerts(
 ):
     """Evidence and telemetry risk flags; not a prediction of miner failure."""
     data = get_data()
+    # Risk alerts must cover every miner, not only an arbitrary first 200.
+    # The snapshot itself bounds the candidate population for this request.
     report = build_smart_selection(
         data, HISTORY_FILE, netuid=netuid, sort_by="confidence_score",
-        limit=200, include_excluded=True, exclude_anomalies=False,
-        max_age_hours=max_age_hours,
+        limit=max(1, len(data.get("miners", []))), include_excluded=True,
+        exclude_anomalies=False, max_age_hours=max_age_hours,
     )
     alerts = []
     for miner in report.get("top_recommendations", []):
