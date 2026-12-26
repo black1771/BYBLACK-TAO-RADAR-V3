@@ -447,7 +447,8 @@ class TestSmartSelector(unittest.TestCase):
         self.assertEqual(result["count"], 3)
         self.assertEqual([x["record_count"] for x in result["results"]], [1, 2, 3])
         self.assertEqual([x["total_attempts"] for x in result["results"]], [5, 10, 15])
-        self.assertEqual(result["results"][-1]["confidence_score"], result["results"][-2]["confidence_score"])
+        self.assertEqual(result["results"][-1]["confidence_score"], 80.0)
+        self.assertTrue(any("Geçerli gecikme ölçümü 2/3 kayıt" in reason for reason in result["results"][-1]["confidence_reasons"]))
 
 
 if __name__ == "__main__":
