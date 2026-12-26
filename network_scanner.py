@@ -8,6 +8,8 @@ from dataclasses import fields, is_dataclass
 
 import bittensor as bt
 
+from atomic_file import atomic_write_text
+
 
 def serialize(obj):
     if obj is None or isinstance(obj, (str, int, float, bool)):
@@ -30,6 +32,23 @@ def serialize(obj):
     return str(obj)
 
 
+def close_subtensor(subtensor):
+    """Close the SDK client when the installed SDK exposes close()."""
+    if subtensor is None:
+        return
+    close = getattr(subtensor, "close", None)
+    if callable(close):
+        close()
+
+
+def validate_netuid(netuid):
+    if netuid is None:
+        return None
+    if isinstance(netuid, bool) or not isinstance(netuid, int) or not 0 <= netuid <= 65535:
+        raise ValueError("--netuid 0 ile 65535 arasında bir tam sayı olmalı")
+    return netuid
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="BYBLACK TAO RADAR - Network Scanner"
@@ -42,6 +61,10 @@ def main():
     parser.add_argument("--netuid", type=int, default=None)
     parser.add_argument("--output", default="data")
     args = parser.parse_args()
+    try:
+        args.netuid = validate_netuid(args.netuid)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     logging.basicConfig(
         level=logging.WARNING,
@@ -57,6 +80,7 @@ def main():
     print(f"Network: {args.network}")
     print("Connecting to Bittensor...")
 
+    sub = None
     try:
         sub = bt.Subtensor(network=args.network)
 
@@ -74,9 +98,9 @@ def main():
         }
 
         subnet_file = output_dir / "subnets.json"
-        subnet_file.write_text(
-            json.dumps(result, indent=2, ensure_ascii=False),
-            encoding="utf-8",
+        atomic_write_text(
+            subnet_file,
+            json.dumps(result, indent=2, ensure_ascii=False) + "\n",
         )
 
         print(f"Subnets found: {len(subnets)}")
@@ -115,9 +139,9 @@ def main():
             }
 
             graph_file = output_dir / f"metagraph_{args.netuid}.json"
-            graph_file.write_text(
-                json.dumps(graph_data, indent=2, ensure_ascii=False),
-                encoding="utf-8",
+            atomic_write_text(
+                graph_file,
+                json.dumps(graph_data, indent=2, ensure_ascii=False) + "\n",
             )
 
             print(f"Neurons found: {len(neurons)}")
@@ -128,6 +152,8 @@ def main():
     except Exception as exc:
         print(f"\nSCAN FAILED: {type(exc).__name__}: {exc}")
         raise SystemExit(1)
+    finally:
+        close_subtensor(sub)
 
 
 if __name__ == "__main__":

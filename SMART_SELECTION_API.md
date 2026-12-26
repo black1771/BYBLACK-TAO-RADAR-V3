@@ -17,7 +17,7 @@ Bütün subnet'lerdeki miner'ları analiz eder; yetersiz verili miner'ları öne
 | `exclude_anomalies` | `bool` | `false` | `true` ise aktif kopma/gecikme artışı anomalisi olanları filtreler |
 | `max_age_hours` | `float` (>0–8760) | `24.0` | Veri eskilik eşiği (saat) |
 
-**Hata Kodları:** `400` (geçersiz `sort_by`), `503` (`radar_snapshot.json` bulunamadı).
+**Hata Kodları:** `400` (geçersiz `sort_by`), `503` (snapshot dosyası bulunamadı).
 
 ### `GET /api/miners/smart-selection/subnets/{netuid}`
 Belirtilen subnet için Akıllı Miner Seçim raporunu döndürür. Tüm sorgu parametreleri `GET /api/miners/smart-selection` ile aynıdır (`netuid` yol parametresinden alınır).
@@ -32,11 +32,20 @@ Bağımsız **Akıllı Miner Seçimi** web arayüzünü (`smart_selection.html`)
 ## Miner Sağlık ve Güvenilirlik Analizi
 
 ### `GET /api/miners/health`
-Tüm miner'ların geçmiş TCP bağlantı istatistiklerini, anomalilerini ve `0–100` güvenilirlik puanlarını döndürür.
+Tüm miner'ların geçmiş TCP bağlantı istatistiklerini, anomalilerini ve gözlenen TCP kanıtına dayalı `0–100` sağlık puanlarını döndürür. Bu puanlar genel miner güvenilirliği, AI kalitesi veya protokol başarısı garantisi değildir.
 Parametreler: `netuid`, `status` (`healthy`, `watch`, `degraded`, `insufficient_data`), `only_scored`, `only_anomalies`, `limit` (1–500).
 
 ### `GET /api/miners/{netuid}/{uid}/health`
 Tek bir miner'ın sağlık raporunu ve adım adım puan hesabını döndürür. Bulunamazsa `404`.
+
+### `GET /api/miners/{netuid}/{uid}/confidence-history`
+Miner'ın ölçüm geçmişinden kümülatif Confidence Score tahminlerini yeniden oluşturur.
+
+- `limit`: 1–1000, varsayılan 100; yalnızca yanıtta dönen son kayıt sayısını sınırlar.
+- `trend`: tam geçmişteki ilk ve son tahmini karşılaştırır (`improving`, `declining`, `stable`, `insufficient_history`).
+- `historical_estimate: true`: bunlar geçmişte saklanmış gerçek skorlar değil, her ölçüm anına kadar biriken TCP kanıtından yeniden oluşturulan tahminlerdir.
+- Geçmiş protokol ve AI kalite testlerinin zaman damgaları tutulmadığından bu kanıtlar geçmiş puanlara eklenmez.
+- Geçmiş dosyası okunamıyorsa `503`, miner snapshot'ta yoksa `404` döner.
 
 ---
 
@@ -53,4 +62,12 @@ Tek bir miner'ın sağlık raporunu ve adım adım puan hesabını döndürür. 
 - `GET /api/miners/{netuid}/{uid}` — Tek miner detayı
 - `GET /api/miners/{netuid}/{uid}/history` — Miner ölçüm geçmişi (`limit`)
 
-\n## Otomatik Risk Uyarıları\n\n### `GET /api/miners/risk-alerts`\nMiner'ları düşük Confidence Score, TCP kopması/gecikme anomalisi, endpoint değişikliği, eski ölçüm ve sağlık durumu sinyallerine göre tarar.\n\nParametreler: `netuid` (opsiyonel), `confidence_below` (0–100, varsayılan 60), `max_age_hours` (varsayılan 24), `limit` (1–500, varsayılan 100).\n\n`severity=high` birden fazla risk sinyalini veya 40 altı Confidence Score'u belirtir. Bu uyarılar arıza/AI kalitesi tahmini değildir; gözlenen veri ve TCP/sağlık sinyalleridir.\n
+
+## Otomatik Risk Uyarıları
+
+### `GET /api/miners/risk-alerts`
+Miner'ları düşük Confidence Score, TCP kopması/gecikme anomalisi, endpoint değişikliği, eski ölçüm ve sağlık durumu sinyallerine göre tarar.
+
+Parametreler: `netuid` (opsiyonel), `confidence_below` (0–100, varsayılan 60), `max_age_hours` (varsayılan 24), `limit` (1–500, varsayılan 100).
+
+`severity=high` birden fazla risk sinyalini veya 40 altı Confidence Score'u belirtir. Bu uyarılar arıza/AI kalitesi tahmini değildir; gözlenen veri ve TCP/sağlık sinyalleridir.

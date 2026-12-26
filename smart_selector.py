@@ -30,6 +30,7 @@ from miner_health import (
     _parse_timestamp,
     _round_or_none,
     _to_finite_float,
+    _to_nonneg_int,
     build_health_report,
 )
 
@@ -382,19 +383,25 @@ def build_smart_selection(
     # Snapshot metaveri haritaları
     subnet_meta: dict[int, dict[str, Any]] = {}
     for s in (snapshot.get("subnets", []) if isinstance(snapshot, dict) else []):
-        if isinstance(s, dict) and s.get("netuid") is not None:
-            subnet_meta[int(s["netuid"])] = s
+        if isinstance(s, dict):
+            sn = _to_nonneg_int(s.get("netuid"))
+            if sn is not None:
+                subnet_meta[sn] = s
 
     miner_meta: dict[tuple[int, int], dict[str, Any]] = {}
     subnet_max_incentive: dict[int, float] = defaultdict(float)
     for m in (snapshot.get("miners", []) if isinstance(snapshot, dict) else []):
-        if not isinstance(m, dict) or m.get("netuid") is None or m.get("uid") is None:
+        if not isinstance(m, dict):
             continue
-        key = (int(m["netuid"]), int(m["uid"]))
+        sn = _to_nonneg_int(m.get("netuid"))
+        uid = _to_nonneg_int(m.get("uid"))
+        if sn is None or uid is None:
+            continue
+        key = (sn, uid)
         miner_meta[key] = m
         inc = _to_finite_float(m.get("incentive"))
-        if inc is not None and inc > subnet_max_incentive[int(m["netuid"])]:
-            subnet_max_incentive[int(m["netuid"])] = inc
+        if inc is not None and inc > subnet_max_incentive[sn]:
+            subnet_max_incentive[sn] = inc
 
     snapshot_age_hours = _compute_age_hours(
         snapshot.get("generated_at") if isinstance(snapshot, dict) else None, eval_now
@@ -587,7 +594,7 @@ def build_smart_selection(
             and freshness["status"] != "critical_stale"
         ):
             tier = "strong"
-            tier_label = "Güçlü Aday"
+            tier_label = "Güçlü TCP Adayı"
         else:
             tier = "candidate"
             tier_label = "Aday"

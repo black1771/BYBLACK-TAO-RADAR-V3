@@ -39,6 +39,14 @@ class TestConfidenceScore(unittest.TestCase):
             valid_latency_records=None, freshness=None)
         self.assertEqual(result["score"], 0.0)
 
+    def test_extremely_large_attempt_count_is_safe(self):
+        result = calculate_confidence(
+            record_count=3, total_attempts=10**10000,
+            valid_latency_records=3, freshness={"status": "fresh"},
+        )
+        self.assertEqual(result["components"]["tcp_attempts"], 25.0)
+        self.assertEqual(result["score"], 85.0)
+
 
 if __name__ == "__main__":
     unittest.main()

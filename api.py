@@ -1,12 +1,14 @@
 import heapq
+from collections import deque
 import json
+from datetime import datetime, timezone
 from itertools import count
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from confidence_score import calculate_confidence
 
-from miner_health import build_health_report, build_single_miner_health
+from miner_health import _to_finite_float, _to_nonneg_int, build_health_report, build_single_miner_health
 from smart_selector import (
     DEFAULT_STALE_HOURS,
     VALID_SORT_FIELDS,
@@ -22,6 +24,36 @@ app = FastAPI(
     description="Bittensor subnet and miner monitoring API",
     version="1.1.0"
 )
+
+def _history_timestamp_key(value):
+    """Convert an ISO-8601 timestamp to a UTC epoch for chronological ordering."""
+    if not isinstance(value, str) or not value.strip():
+        return float("-inf")
+    raw_timestamp = value.strip()
+    if raw_timestamp.endswith("Z"):
+        raw_timestamp = raw_timestamp[:-1] + "+00:00"
+    try:
+        parsed_timestamp = datetime.fromisoformat(raw_timestamp)
+        if parsed_timestamp.tzinfo is None:
+            parsed_timestamp = parsed_timestamp.replace(tzinfo=timezone.utc)
+        return parsed_timestamp.timestamp()
+    except (ValueError, OverflowError, OSError):
+        return float("-inf")
+
+
+def _build_health_report(data):
+    try:
+        return build_health_report(data, HISTORY_FILE)
+    except (OSError, UnicodeDecodeError) as exc:
+        raise HTTPException(503, "Miner history is unreadable") from exc
+
+
+def _build_smart_selection(*args, **kwargs):
+    try:
+        return build_smart_selection(*args, **kwargs)
+    except (OSError, UnicodeDecodeError) as exc:
+        raise HTTPException(503, "Miner history is unreadable") from exc
+
 
 def get_data():
     if not DATA_FILE.exists():
@@ -145,7 +177,7 @@ def miners_health(
         )
 
     data = get_data()
-    report = build_health_report(data, HISTORY_FILE)
+    report = _build_health_report(data)
     items = report["results"]
 
     if netuid is not None:
@@ -179,7 +211,7 @@ def miners_smart_selection(
         )
 
     data = get_data()
-    return build_smart_selection(
+    return _build_smart_selection(
         data,
         HISTORY_FILE,
         netuid=netuid,
@@ -211,7 +243,7 @@ def subnet_smart_selection(
     if not has_subnet and not has_miner:
         raise HTTPException(404, "Subnet not found")
 
-    return build_smart_selection(
+    return _build_smart_selection(
         data,
         HISTORY_FILE,
         netuid=netuid,
@@ -231,10 +263,12 @@ def miner_risk_alerts(
 ):
     """Evidence and telemetry risk flags; not a prediction of miner failure."""
     data = get_data()
-    report = build_smart_selection(
+    # Risk alerts must cover every miner, not only an arbitrary first 200.
+    # The snapshot itself bounds the candidate population for this request.
+    report = _build_smart_selection(
         data, HISTORY_FILE, netuid=netuid, sort_by="confidence_score",
-        limit=200, include_excluded=True, exclude_anomalies=False,
-        max_age_hours=max_age_hours,
+        limit=max(1, len(data.get("miners", []))), include_excluded=True,
+        exclude_anomalies=False, max_age_hours=max_age_hours,
     )
     alerts = []
     for miner in report.get("top_recommendations", []):
@@ -276,7 +310,8 @@ def miner_risk_alerts(
             "netuid": miner.get("netuid"), "uid": miner.get("uid"),
             "subnet_name": None, "confidence_score": score,
             "smart_score": None, "health_status": miner.get("health_status"),
-            "severity": "high", "reasons": reasons,
+            "severity": "high" if isinstance(score, (int, float)) and score < 40 else "warning",
+            "reasons": reasons,
             "detail_url": f"/api/miners/{miner.get('netuid')}/{miner.get('uid')}",
         })
     alerts.sort(key=lambda item: (0 if item["severity"] == "high" else 1,
@@ -322,7 +357,8 @@ def miner_history(
         }
 
     # Keep memory bounded by `limit` even when the JSONL history grows large.
-    # ISO-8601 timestamps sort lexicographically when consistently formatted.
+    # Normalize ISO-8601 offsets before comparing timestamps; lexical ordering
+    # is not chronological when records use different UTC offsets.
     newest = []
     sequence = count()
     matched_count = 0
@@ -341,8 +377,7 @@ def miner_history(
                     continue
 
                 matched_count += 1
-                timestamp = item.get("measured_at")
-                timestamp_key = timestamp if isinstance(timestamp, str) else ""
+                timestamp_key = _history_timestamp_key(item.get("measured_at"))
                 entry = (timestamp_key, next(sequence), item)
                 if len(newest) < limit:
                     heapq.heappush(newest, entry)
@@ -391,8 +426,9 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
     except (OSError, UnicodeDecodeError) as exc:
         raise HTTPException(503, "Miner history is unreadable") from exc
 
-    records.sort(key=lambda item: item.get("measured_at") or "")
-    records = records[-limit:]
+    # Keep the full series for cumulative calculations; limit only the response tail.
+    # Use UTC chronology; lexical ISO strings misorder mixed UTC offsets.
+    records.sort(key=lambda item: _history_timestamp_key(item.get("measured_at")))
 
     snapshot = get_data()
     miner = next(
@@ -406,16 +442,18 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
     cumulative_records = 0
     cumulative_attempts = 0
     cumulative_valid = 0
-    results = []
+    # Keep only the response tail; cumulative counters and trend still use
+    # every chronologically ordered record.
+    results = deque(maxlen=limit)
+    first_score = None
+    latest_score = None
     for item in records:
         cumulative_records += 1
-        attempts = item.get("attempts", 0)
-        if isinstance(attempts, (int, float)) and not isinstance(attempts, bool) and attempts > 0:
-            cumulative_attempts += int(attempts)
+        attempts = _to_nonneg_int(item.get("attempts"))
+        if attempts is not None and attempts > 0:
+            cumulative_attempts += attempts
         if any(
-            isinstance(item.get(key), (int, float))
-            and not isinstance(item.get(key), bool)
-            and item.get(key) >= 0
+            _to_finite_float(item.get(key)) is not None
             for key in ("median_ms", "run_median_ms", "run_mean_ms")
         ):
             cumulative_valid += 1
@@ -428,21 +466,31 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
                 "status": "fresh", "label": "Güncel (ölçüm anında)",
                 "is_stale": False, "age_hours": 0.0, "penalty": 0.0,
             },
-            protocol_tested=bool(miner.get("protocol_tested", False)),
-            ai_quality_tested=bool(miner.get("ai_quality_tested", False)),
+            # Current snapshot flags have no historical timestamps. Do not
+            # retroactively award protocol/AI-quality evidence to old records.
+            protocol_tested=False,
+            ai_quality_tested=False,
         )
+        current_score = confidence["score"]
+        if first_score is None:
+            first_score = current_score
+        latest_score = current_score
         results.append({
             "measured_at": item.get("measured_at"),
             "record_count": cumulative_records,
             "total_attempts": cumulative_attempts,
-            "confidence_score": confidence["score"],
+            "confidence_score": current_score,
             "confidence_level": confidence["level"],
             "confidence_reasons": confidence["reasons"],
         })
 
-    first_score = results[0]["confidence_score"] if results else None
-    latest_score = results[-1]["confidence_score"] if results else None
-    score_change = round(latest_score - first_score, 2) if results else None
+    # Trend uses the full history even though only the response tail is kept.
+    score_change = (
+        round(latest_score - first_score, 2)
+        if first_score is not None and latest_score is not None
+        else None
+    )
+    results = list(results)
     trend = (
         "improving" if score_change is not None and score_change >= 5.0
         else "declining" if score_change is not None and score_change <= -5.0
@@ -452,7 +500,7 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
     return {
         "netuid": netuid,
         "uid": uid,
-        "count": len(results),
+        "count": cumulative_records,
         "results": results,
         "trend": trend,
         "first_confidence_score": first_score,
@@ -465,6 +513,7 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
             "Geçmiş puanlar, her ölçüm anına kadar biriken kayıt ve TCP denemeleriyle "
             "yeniden oluşturulmuş tahminlerdir; o tarihte saklanmış gerçek skorlar değildir. "
             "Tazelik, her ölçüm kendi anında güncel kabul edilerek hesaplanır. "
+            "Protokol ve AI kalite testlerinin tarihçesi saklanmadığından geçmiş puanlara bu puanlar eklenmez. "
             "Kümülatif puan geçmişi veri birikimini gösterir; tek başına düşüş alarmı değildir. "
             "Anlık riskler /api/miners/risk-alerts uç noktasında güncel sinyallerle hesaplanır."
         ),
@@ -473,7 +522,10 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
 @app.get("/api/miners/{netuid}/{uid}/health")
 def miner_health_detail(netuid: int, uid: int):
     data = get_data()
-    detail = build_single_miner_health(data, HISTORY_FILE, netuid, uid)
+    try:
+        detail = build_single_miner_health(data, HISTORY_FILE, netuid, uid)
+    except (OSError, UnicodeDecodeError) as exc:
+        raise HTTPException(503, "Miner history is unreadable") from exc
     if detail is None:
         raise HTTPException(404, "Miner not found")
     return detail

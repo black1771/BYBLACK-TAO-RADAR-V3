@@ -1,131 +1,146 @@
+"""Build a radar snapshot from the checked-in subnet, probe and TCP history data."""
 import json
-from pathlib import Path
 from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from atomic_file import atomic_write_text
 
 DATA = Path(__file__).resolve().parent / "data"
 
-def load(name):
-    with open(DATA / name) as f:
-        return json.load(f)
 
-subnets = load("subnets.json")
-discovery = load("subnet_discovery.json")
-probes = load("miner_probe.json")
-benchmarks = load("latency_benchmark_live150_20261226.json")
-deep = load("subnet_deep_audit.json")
+def load_json(data_dir: Path, name: str) -> dict[str, Any]:
+    path = data_dir / name
+    with path.open(encoding="utf-8") as stream:
+        value = json.load(stream)
+    if not isinstance(value, dict):
+        raise ValueError(f"{path} must contain a JSON object")
+    return value
 
-discovery_map = {
-    x["netuid"]: x for x in discovery["subnets"]
-}
 
-identity_map = {
-    int(k): v.get("subnet_identity")
-    for k, v in deep["subnets"].items()
-}
+def load_history(data_dir: Path, name: str = "latency_history_20261226.jsonl") -> list[dict[str, Any]]:
+    path = data_dir / name
+    rows: list[dict[str, Any]] = []
+    with path.open(encoding="utf-8") as stream:
+        for line_number, line in enumerate(stream, start=1):
+            if not line.strip():
+                continue
+            try:
+                item = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"Invalid JSON in {path}:{line_number}") from exc
+            if not isinstance(item, dict):
+                raise ValueError(f"Expected an object in {path}:{line_number}")
+            rows.append(item)
+    return rows
 
-benchmark_map = {
-    (x["netuid"], x["uid"]): x
-    for x in benchmarks
-}
 
-miners = []
+def build_snapshot(data_dir: Path = DATA) -> dict[str, Any]:
+    subnets = load_json(data_dir, "subnets.json")
+    discovery = load_json(data_dir, "subnet_discovery.json")
+    probes = load_json(data_dir, "miner_probe.json")
+    deep = load_json(data_dir, "subnet_deep_audit.json")
+    history = load_history(data_dir)
 
-for p in probes["results"]:
-    key = (p["netuid"], p["uid"])
-    benchmark = benchmark_map.get(key, {})
+    discovery_map = {
+        item["netuid"]: item for item in discovery.get("subnets", [])
+        if isinstance(item, dict) and item.get("netuid") is not None
+    }
+    deep_subnets = deep.get("subnets", {})
+    identity_map = {
+        int(key): value.get("subnet_identity")
+        for key, value in deep_subnets.items() if isinstance(value, dict)
+    }
 
-    miners.append({
-        "netuid": p["netuid"],
-        "uid": p["uid"],
-        "hotkey": p["hotkey"],
-        "endpoint": p["endpoint"],
-        "incentive": p.get("incentive"),
-        "dividends": p.get("dividends"),
-        "tcp": p.get("tcp"),
-        "benchmark": {
-            "success": benchmark.get("success"),
-            "attempts": benchmark.get("attempts"),
-            "median_ms": benchmark.get("median_ms"),
-            "min_ms": benchmark.get("min_ms"),
-            "max_ms": benchmark.get("max_ms"),
-        } if benchmark else None,
-        "endpoint_verified": False,
-        "endpoint_status": (
-            "tcp_reachable"
-            if (p.get("tcp") or {}).get("status") == "open"
-            else "tcp_unreachable"
-            if (p.get("tcp") or {}).get("status") == "unreachable"
-            else "not_tested"
-        ),
-        "protocol_tested": False,
-        "ai_quality_tested": False,
-    })
+    # Keep the latest benchmark row per miner; JSONL is the actual packaged source.
+    benchmark_map: dict[tuple[int, int], dict[str, Any]] = {}
+    for row in history:
+        if row.get("netuid") is None or row.get("uid") is None:
+            continue
+        key = (int(row["netuid"]), int(row["uid"]))
+        previous = benchmark_map.get(key)
+        if previous is None or str(row.get("measured_at", "")) >= str(previous.get("measured_at", "")):
+            benchmark_map[key] = row
 
-radar_subnets = []
+    miners = []
+    for probe in probes.get("results", []):
+        if not isinstance(probe, dict) or probe.get("netuid") is None or probe.get("uid") is None:
+            continue
+        key = (int(probe["netuid"]), int(probe["uid"]))
+        benchmark = benchmark_map.get(key)
+        tcp = probe.get("tcp") if isinstance(probe.get("tcp"), dict) else {}
+        miners.append({
+            "netuid": key[0],
+            "uid": key[1],
+            "hotkey": probe.get("hotkey"),
+            "endpoint": probe.get("endpoint"),
+            "incentive": probe.get("incentive"),
+            "dividends": probe.get("dividends"),
+            "tcp": tcp,
+            "benchmark": {
+                field: benchmark.get(field)
+                for field in ("success", "attempts", "median_ms", "min_ms", "max_ms")
+            } if benchmark else None,
+            "endpoint_verified": False,
+            "endpoint_status": (
+                "tcp_reachable" if tcp.get("status") == "open"
+                else "tcp_unreachable" if tcp.get("status") == "unreachable"
+                else "not_tested"
+            ),
+            "protocol_tested": False,
+            "ai_quality_tested": False,
+        })
 
-for s in subnets["subnets"]:
-    netuid = s["netuid"]
-    d = discovery_map.get(netuid, {})
-    identity = identity_map.get(netuid)
+    radar_subnets = []
+    for subnet in subnets.get("subnets", []):
+        netuid = subnet.get("netuid")
+        if netuid is None:
+            continue
+        discovered = discovery_map.get(netuid, {})
+        identity = identity_map.get(int(netuid))
+        radar_subnets.append({
+            "netuid": netuid,
+            "name": identity.get("subnet_name") if identity else None,
+            "description": identity.get("description") if identity else None,
+            "github": identity.get("github_repo") if identity else None,
+            "website": identity.get("subnet_url") if identity else None,
+            "tempo": subnet.get("tempo"),
+            "burn": subnet.get("burn"),
+            "neuron_count": subnet.get("neuron_count"),
+            "axon_count": discovered.get("axon_count"),
+            "axon_ratio": discovered.get("axon_ratio"),
+            "state": subnet.get("state"),
+            "identity_available": identity is not None,
+        })
 
-    radar_subnets.append({
-        "netuid": netuid,
-        "name": identity.get("subnet_name") if identity else None,
-        "description": identity.get("description") if identity else None,
-        "github": identity.get("github_repo") if identity else None,
-        "website": identity.get("subnet_url") if identity else None,
-        "tempo": s.get("tempo"),
-        "burn": s.get("burn"),
-        "neuron_count": s.get("neuron_count"),
-        "axon_count": d.get("axon_count"),
-        "axon_ratio": d.get("axon_ratio"),
-        "state": s.get("state"),
-        "identity_available": identity is not None,
-    })
+    return {
+        "project": "BYBLACK TAO RADAR",
+        "version": "1.0.0",
+        "network": probes.get("network", "finney"),
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "statistics": {
+            "subnets": len(radar_subnets),
+            "miners_tested": len(miners),
+            "tcp_open": sum(1 for miner in miners if miner["tcp"].get("status") == "open"),
+            "benchmarked": sum(1 for miner in miners if miner["benchmark"] is not None),
+            "protocol_tested": 0,
+            "ai_quality_tested": 0,
+        },
+        "subnets": radar_subnets,
+        "miners": miners,
+    }
 
-snapshot = {
-    "project": "BYBLACK TAO RADAR",
-    "version": "1.0.0",
-    "network": "finney",
-    "generated_at": datetime.now(timezone.utc).isoformat(),
-    "statistics": {
-        "subnets": len(radar_subnets),
-        "miners_tested": len(miners),
-        "tcp_open": sum(
-            1 for m in miners
-            if m.get("tcp", {}).get("status") == "open"
-        ),
-        "benchmarked": sum(
-            1 for m in miners if m["benchmark"] is not None
-        ),
-        "protocol_tested": 0,
-        "ai_quality_tested": 0,
-    },
-    "subnets": radar_subnets,
-    "miners": miners,
-}
 
-output = DATA / "radar_snapshot_20261226.json"
+def main() -> None:
+    snapshot = build_snapshot()
+    output = DATA / "radar_snapshot_20261226.json"
+    atomic_write_text(output, json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n")
+    print(f"Snapshot saved: {output}")
+    print(f"Subnets: {snapshot['statistics']['subnets']}")
+    print(f"Miners: {snapshot['statistics']['miners_tested']}")
+    print(f"TCP open: {snapshot['statistics']['tcp_open']}")
+    print(f"Benchmarked: {snapshot['statistics']['benchmarked']}")
 
-with open(output, "w") as f:
-    json.dump(snapshot, f, indent=2, ensure_ascii=False)
 
-print("\n===== BYBLACK TAO RADAR V1 =====")
-print("Subnets:", len(radar_subnets))
-print("Tested miners:", len(miners))
-print("TCP open:", snapshot["statistics"]["tcp_open"])
-print("Benchmarked:", snapshot["statistics"]["benchmarked"])
-print("Saved:", output)
-print("\nTOP 10 TCP CANDIDATES:")
-
-ranked = sorted(
-    [m for m in miners if m["benchmark"]],
-    key=lambda x: x["benchmark"]["median_ms"]
-)
-
-for m in ranked[:10]:
-    print(
-        f"SN{m['netuid']} UID{m['uid']} | "
-        f"{m['benchmark']['median_ms']} ms | "
-        f"Incentive: {m['incentive']:.6f}"
-    )
+if __name__ == "__main__":
+    main()

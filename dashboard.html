@@ -212,9 +212,9 @@ function showError(msg){$("error").style.display="block";$("error").textContent=
 function clearError(){$("error").style.display="none"}
 async function get(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw Error(path+" HTTP "+r.status);return r.json()}
 function renderTop(){
- $("topRows").innerHTML=topData.map((m,i)=>`<tr><td>${i+1}</td><td><span class="tag">SN${esc(m.netuid)}</span></td><td>${esc(m.uid)}</td><td class="cyan">${num(m.benchmark?.median_ms)} ms</td><td>${m.benchmark?.success??0}/${m.benchmark?.attempts??0}</td></tr>`).join("")||'<tr><td colspan="5">Benchmark verisi yok</td></tr>';
+ $("topRows").innerHTML=topData.map((m,i)=>`<tr><td>${i+1}</td><td><span class="tag">SN${esc(m.netuid)}</span></td><td>${esc(m.uid)}</td><td class="cyan">${num(m.benchmark?.median_ms)} ms</td><td>${esc(m.benchmark?.success??0)}/${esc(m.benchmark?.attempts??0)}</td></tr>`).join("")||'<tr><td colspan="5">Benchmark verisi yok</td></tr>';
  const max=Math.max(1,...topData.slice(0,10).map(m=>Number(m.benchmark?.median_ms)||0));
- $("bars").innerHTML=topData.slice(0,10).map(m=>{const v=Number(m.benchmark?.median_ms)||0;return `<div class="barrow"><span>SN${m.netuid} · #${m.uid}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><b>${num(v)} ms</b></div>`}).join("")||"Veri yok";
+ $("bars").innerHTML=topData.slice(0,10).map(m=>{const v=Number(m.benchmark?.median_ms)||0;return `<div class="barrow"><span>SN${esc(m.netuid)} · #${esc(m.uid)}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><b>${num(v)} ms</b></div>`}).join("")||"Veri yok";
 }
 function renderSubnets(){
  const q=$("search").value.toLowerCase(),state=$("state").value;
@@ -225,7 +225,7 @@ function renderMiners(){
  const n=$("netuid").value,sort=$("sort").value;
  let rows=minerData.filter(m=>!n||String(m.netuid)===n);
  rows.sort((a,b)=>sort==="fast"?(Number(a.benchmark?.median_ms??Infinity)-Number(b.benchmark?.median_ms??Infinity)):(Number(b.incentive||0)-Number(a.incentive||0)));
- $("minerRows").innerHTML=rows.map(m=>`<tr class="minerrow" data-netuid="${m.netuid}" data-uid="${m.uid}" title="Miner detayını aç"><td>SN${esc(m.netuid)}</td><td>${esc(m.uid)}</td><td>${esc(m.endpoint||"—")}</td><td>${m.benchmark?.median_ms==null?"—":num(m.benchmark.median_ms)+" ms"}</td><td>${num(m.incentive,6)}</td><td>${m.endpoint_status==="tcp_reachable"?"TCP ERİŞİLEBİLİR":m.endpoint_status==="tcp_unreachable"?"TCP ULAŞILAMIYOR":"TEST EDİLMEDİ"}</td></tr>`).join("")||'<tr><td colspan="6">Miner bulunamadı</td></tr>';
+ $("minerRows").innerHTML=rows.map(m=>`<tr class="minerrow" data-netuid="${esc(m.netuid)}" data-uid="${esc(m.uid)}" title="Miner detayını aç"><td>SN${esc(m.netuid)}</td><td>${esc(m.uid)}</td><td>${esc(m.endpoint||"—")}</td><td>${m.benchmark?.median_ms==null?"—":num(m.benchmark.median_ms)+" ms"}</td><td>${num(m.incentive,6)}</td><td>${m.endpoint_status==="tcp_reachable"?"TCP ERİŞİLEBİLİR":m.endpoint_status==="tcp_unreachable"?"TCP ULAŞILAMIYOR":"TEST EDİLMEDİ"}</td></tr>`).join("")||'<tr><td colspan="6">Miner bulunamadı</td></tr>';
 }
 function healthBadgeClass(status){
  if(status==="healthy")return "badge badge-healthy";

@@ -58,7 +58,7 @@ def _to_finite_float(value: Any) -> float | None:
         return None
     try:
         num = float(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
     if not math.isfinite(num) or num < 0:
         return None
@@ -72,7 +72,7 @@ def _to_nonneg_int(value: Any) -> int | None:
         if isinstance(value, float) and not value.is_integer():
             return None
         num = int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
     if num < 0:
         return None
@@ -87,11 +87,12 @@ def _parse_timestamp(value: Any) -> datetime | None:
         raw = raw[:-1] + "+00:00"
     try:
         dt = datetime.fromisoformat(raw)
-    except ValueError:
+        if dt.tzinfo is None:
+            return dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except (ValueError, OverflowError, OSError):
+        # Malformed or out-of-range offsets must not abort a whole health report.
         return None
-    if dt.tzinfo is None:
-        return dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc)
 
 
 def _round_or_none(value: float | None, digits: int = 2) -> float | None:
@@ -168,14 +169,17 @@ def _dedupe_key(record: dict[str, Any]) -> tuple[Any, ...]:
 
 
 def _sort_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    def key_fn(item: tuple[int, dict[str, Any]]) -> tuple[int, float, int]:
-        idx, rec = item
+    # Python's sort is stable, so equal/invalid timestamps retain input order.
+    # Sorting in place avoids allocating both enumerate() tuples and a second
+    # list of record references for large miner histories.
+    def key_fn(rec: dict[str, Any]) -> tuple[int, float]:
         dt = _parse_timestamp(rec.get("measured_at"))
         if dt is None:
-            return (1, 0.0, idx)
-        return (0, dt.timestamp(), idx)
+            return (1, 0.0)
+        return (0, dt.timestamp())
 
-    return [rec for _, rec in sorted(enumerate(records), key=key_fn)]
+    records.sort(key=key_fn)
+    return records
 
 
 def get_methodology() -> dict[str, Any]:
@@ -285,21 +289,39 @@ def analyze_miner_health(
     success_rate_pct = (success_rate * 100.0) if success_rate is not None else None
 
     # Gecikme istatistikleri
-    valid_median_values = [r["median_ms"] for r in records if r["median_ms"] is not None]
-    valid_mean_candidates = [r["mean_ms"] for r in records if r["mean_ms"] is not None]
-    valid_min_values = [r["min_ms"] for r in records if r["min_ms"] is not None]
-    valid_max_values = [r["max_ms"] for r in records if r["max_ms"] is not None]
+    # Median/stddev require the median series; other latency aggregates can
+    # be accumulated without allocating three additional per-record lists.
+    valid_median_values: list[float] = []
+    mean_total = 0.0
+    mean_count = 0
+    min_value: float | None = None
+    max_value: float | None = None
+    for record in records:
+        median_value = record["median_ms"]
+        if median_value is None:
+            continue
+        valid_median_values.append(median_value)
+        mean_value = record["mean_ms"]
+        if mean_value is not None:
+            mean_total += mean_value
+            mean_count += 1
+        record_min = record["min_ms"]
+        if record_min is not None:
+            min_value = record_min if min_value is None else min(min_value, record_min)
+        record_max = record["max_ms"]
+        if record_max is not None:
+            max_value = record_max if max_value is None else max(max_value, record_max)
 
     valid_latency_records = len(valid_median_values)
     if valid_median_values:
-        if len(valid_mean_candidates) == valid_latency_records:
-            avg_ms = statistics.fmean(valid_mean_candidates)
+        if mean_count == valid_latency_records:
+            avg_ms = mean_total / mean_count
             mean_source = "run_mean_ms"
         else:
             avg_ms = statistics.fmean(valid_median_values)
             mean_source = "run_median_ms"
-        min_ms = min(valid_min_values) if valid_min_values else min(valid_median_values)
-        max_ms = max(valid_max_values) if valid_max_values else max(valid_median_values)
+        min_ms = min_value if min_value is not None else min(valid_median_values)
+        max_ms = max_value if max_value is not None else max(valid_median_values)
         median_ms = statistics.median(valid_median_values)
         spread_ms = max_ms - min_ms
         std_ms = statistics.pstdev(valid_median_values) if valid_latency_records >= 2 else None
@@ -722,9 +744,10 @@ def load_history_by_miner(history_file: Path) -> tuple[dict[tuple[int, int], lis
             if netuid is None or uid is None:
                 stats["skipped"] += 1
                 continue
-            item_copy = dict(item)
-            item_copy["_source"] = "history"
-            grouped.setdefault((netuid, uid), []).append(item_copy)
+            # json.loads already created a fresh dict for this line; tag it
+            # directly instead of allocating a second full copy per history row.
+            item["_source"] = "history"
+            grouped.setdefault((netuid, uid), []).append(item)
             stats["loaded"] += 1
 
     return grouped, stats

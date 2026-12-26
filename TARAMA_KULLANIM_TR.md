@@ -53,7 +53,11 @@ Yerel adresler:
 - Akıllı seçim: `http://127.0.0.1:8000/smart-selection`
 - API belgeleri: `http://127.0.0.1:8000/docs`
 
-Tarama sonuçları `data/latency_benchmark.json` dosyasına, geçmiş kayıtları `data/latency_history.jsonl` dosyasına eklenir. Geçmiş endpoint'i en yeni kayıtları istenen limit kadar bellekte tutar.
+Tarama CLI'sinin varsayılan çıktı dosyaları `data/latency_benchmark.json` ve `data/latency_history.jsonl` dosyalarıdır. Özel konum vermek için `--output-file` ve `--history-file` seçenekleri kullanılabilir.
+
+**Önemli: CLI çıktısı ile API'nin okuduğu paket verisi farklıdır.** Bu depodaki API, `api.py` içinde tanımlanan `data/radar_snapshot_20261226.json` ve `data/latency_history_20261226.jsonl` dosyalarını okur. CLI'nin varsayılan `latency_history.jsonl` dosyasına yazması API'nin kullandığı tarihli geçmişi otomatik olarak güncellemez. Yeni tarama sonuçlarını API'de göstermek için veri dosyalarının kontrollü biçimde eşleştirilmesi ve snapshot'ın yeniden oluşturulması gerekir; yalnızca CLI taramasını çalıştırmak yeterli değildir.
+
+Geçmiş endpoint'i istenen en yeni kayıtları döndürür; kümülatif confidence geçmişinde limit yalnızca dönen kayıt sayısını sınırlar, hesaplama tüm geçmiş üzerinden yapılır.
 
 ## Tekilleştirme notu
 
@@ -63,4 +67,11 @@ Her taramaya zaman damgası tabanlı bir `scan_id` verilir. Aynı `--scan-id` te
 
 Bu paket üzerinde birim testleri, loopback TCP testi ve dry-run gerçekleştirilmiştir. Gerçek Finney miner'larına tam 150 miner canlı taraması bu denetim sırasında çalıştırılmamıştır.
 
-\n## V3 Confidence ve risk uyarıları\n\nConfidence Score'a göre sıralama: `/api/miners/smart-selection?sort_by=confidence_score`\n\nRisk uyarılarını görüntüleme: `/api/miners/risk-alerts?confidence_below=60&limit=100`\n\nAkıllı seçim ekranında risk uyarı paneli otomatik yenilenir. Uyarılar veri/TCP/sağlık sinyalleridir; AI kalite veya arıza tahmini değildir.\n
+
+## V3 Confidence ve risk uyarıları
+
+Confidence Score'a göre sıralama: `/api/miners/smart-selection?sort_by=confidence_score`
+
+Risk uyarılarını görüntüleme: `/api/miners/risk-alerts?confidence_below=60&limit=100`
+
+Akıllı seçim ekranında risk uyarı paneli otomatik yenilenir. Uyarılar veri/TCP/sağlık sinyalleridir; AI kalite veya arıza tahmini değildir.

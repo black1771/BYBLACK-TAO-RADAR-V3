@@ -96,7 +96,7 @@ class TestSmartSelector(unittest.TestCase):
         self.assertEqual(report["count"], 1)
         cand = report["top_recommendations"][0]
         self.assertEqual(cand["tier"], "strong")
-        self.assertEqual(cand["tier_label"], "Güçlü Aday")
+        self.assertEqual(cand["tier_label"], "Güçlü TCP Adayı")
         self.assertAlmostEqual(cand["smart_score"], round(45 * 0.985 + 20 + 15 + 10 + 10, 2), places=2)
         self.assertFalse(cand["protocol_tested"])
         self.assertEqual(cand["protocol_status"], "TEST EDİLMEDİ")
@@ -276,6 +276,67 @@ class TestSmartSelector(unittest.TestCase):
         self.assertEqual(report["summary"]["ai_quality_tested_miners"], 0)
         self.assertEqual(report["top_recommendations"], [])
 
+    def test_confidence_history_limit_preserves_full_cumulative_basis(self):
+        snapshot = {
+            "generated_at": "2026-12-21T14:30:00+00:00",
+            "subnets": [{"netuid": 5, "name": "TestSN"}],
+            "miners": [{
+                "netuid": 5, "uid": 1, "endpoint": "1.2.3.4:8091",
+                "protocol_tested": True, "ai_quality_tested": True,
+            }],
+        }
+        rows = [
+            rec(f"2026-12-21T{hour}:00:00+00:00", netuid=5, uid=1,
+                median_ms=40.0, success=5, attempts=5)
+            for hour in (10, 11, 12, 13)
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            data_file = Path(tmp) / "snapshot.json"
+            history_file = Path(tmp) / "history.jsonl"
+            data_file.write_text(json.dumps(snapshot), encoding="utf-8")
+            write_history(history_file, rows)
+            with mock.patch.object(api, "DATA_FILE", data_file), mock.patch.object(api, "HISTORY_FILE", history_file):
+                result = api.miner_confidence_history(5, 1, limit=2)
+
+        self.assertEqual(result["count"], 4)
+        self.assertEqual(len(result["results"]), 2)
+        self.assertEqual([x["record_count"] for x in result["results"]], [3, 4])
+        self.assertEqual([x["total_attempts"] for x in result["results"]], [15, 20])
+        self.assertEqual(result["results"][-1]["measured_at"], "2026-12-21T13:00:00+00:00")
+        # Current snapshot test flags are not historical evidence and must not
+        # be retroactively credited to earlier measurement points.
+        self.assertEqual(result["results"][-1]["confidence_score"], 85.0)
+        self.assertEqual(result["trend"], "improving")
+        self.assertGreater(result["confidence_change"], 5.0)
+
+        self.assertTrue(any("Protokol testi yapılmadı" in reason for reason in result["results"][-1]["confidence_reasons"]))
+        self.assertTrue(any("AI kalite testi yapılmadı" in reason for reason in result["results"][-1]["confidence_reasons"]))
+
+    def test_risk_alerts_scan_all_miners_beyond_200(self):
+        miners = [
+            {
+                "netuid": 5, "uid": uid, "confidence_score": 20.0,
+                "smart_score": None, "health_status": "insufficient_data",
+                "freshness": {"is_stale": False},
+            }
+            for uid in range(250)
+        ]
+        data = {"miners": [{} for _ in range(250)]}
+        fake_report = {
+            "top_recommendations": miners,
+            "excluded_miners": [],
+        }
+        with mock.patch.object(api, "get_data", return_value=data), \
+             mock.patch.object(api, "build_smart_selection", return_value=fake_report) as build:
+            result = api.miner_risk_alerts(
+                netuid=None, confidence_below=60.0,
+                max_age_hours=24.0, limit=500,
+            )
+
+        self.assertEqual(build.call_args.kwargs["limit"], 250)
+        self.assertEqual(result["total_alerts"], 250)
+        self.assertEqual(result["count"], 250)
+
     def test_api_endpoints(self):
         res = api.miners_smart_selection(
             netuid=None, sort_by="smart_score", limit=10,
@@ -305,6 +366,90 @@ class TestSmartSelector(unittest.TestCase):
                 include_excluded=False, exclude_anomalies=False, max_age_hours=24.0
             )
         self.assertEqual(ctx404.exception.status_code, 404)
+
+
+    def test_malformed_snapshot_ids_are_skipped_safely(self):
+        snapshot = {
+            "generated_at": "2026-12-21T14:30:00+00:00",
+            "subnets": [
+                {"netuid": "not-a-number"},
+                {"netuid": float("inf")},
+                {"netuid": 5},
+            ],
+            "miners": [
+                {"netuid": "bad", "uid": 1, "incentive": 1.0},
+                {"netuid": 5, "uid": float("inf"), "incentive": 1.0},
+                {"netuid": 5, "uid": 1, "incentive": 0.01},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            hfile = Path(tmp) / "h.jsonl"
+            write_history(hfile, [
+                rec(f"2026-12-21T1{i}:00:00+00:00", netuid=5, uid=1)
+                for i in range(1, 5)
+            ])
+            report = ss.build_smart_selection(snapshot, hfile, now=FIXED_NOW)
+
+        self.assertEqual(report["summary"]["total_miners_analyzed"], 1)
+        self.assertEqual(report["summary"]["subnets_analyzed"], 1)
+        self.assertEqual([x["uid"] for x in report["top_recommendations"]], [1])
+
+
+    def test_confidence_history_ignores_nonfinite_attempt_counts(self):
+        snapshot = {
+            "generated_at": "2026-12-21T14:30:00+00:00",
+            "subnets": [{"netuid": 5}],
+            "miners": [{"netuid": 5, "uid": 1}],
+        }
+        rows = [
+            rec("2026-12-21T10:00:00+00:00", netuid=5, uid=1, attempts=5),
+            rec("2026-12-21T11:00:00+00:00", netuid=5, uid=1, attempts=5),
+        ]
+        rows.append({
+            **rec("2026-12-21T12:00:00+00:00", netuid=5, uid=1),
+            "attempts": float("inf"),
+        })
+        with tempfile.TemporaryDirectory() as tmp:
+            data_file = Path(tmp) / "snapshot.json"
+            history_file = Path(tmp) / "history.jsonl"
+            data_file.write_text(json.dumps(snapshot), encoding="utf-8")
+            write_history(history_file, rows)
+            with mock.patch.object(api, "DATA_FILE", data_file), mock.patch.object(api, "HISTORY_FILE", history_file):
+                result = api.miner_confidence_history(5, 1, limit=10)
+
+        self.assertEqual(result["count"], 3)
+        self.assertEqual([x["total_attempts"] for x in result["results"]], [5, 10, 10])
+
+
+    def test_confidence_history_does_not_count_nonfinite_latency(self):
+        snapshot = {
+            "generated_at": "2026-12-21T14:30:00+00:00",
+            "subnets": [{"netuid": 5}],
+            "miners": [{"netuid": 5, "uid": 1}],
+        }
+        rows = [
+            rec("2026-12-21T10:00:00+00:00", netuid=5, uid=1, median_ms=40.0),
+            rec("2026-12-21T11:00:00+00:00", netuid=5, uid=1, median_ms=40.0),
+            {
+                **rec("2026-12-21T12:00:00+00:00", netuid=5, uid=1),
+                "median_ms": float("inf"),
+                "run_median_ms": float("nan"),
+                "run_mean_ms": float("-inf"),
+            },
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            data_file = Path(tmp) / "snapshot.json"
+            history_file = Path(tmp) / "history.jsonl"
+            data_file.write_text(json.dumps(snapshot), encoding="utf-8")
+            write_history(history_file, rows)
+            with mock.patch.object(api, "DATA_FILE", data_file), mock.patch.object(api, "HISTORY_FILE", history_file):
+                result = api.miner_confidence_history(5, 1, limit=10)
+
+        self.assertEqual(result["count"], 3)
+        self.assertEqual([x["record_count"] for x in result["results"]], [1, 2, 3])
+        self.assertEqual([x["total_attempts"] for x in result["results"]], [5, 10, 15])
+        self.assertEqual(result["results"][-1]["confidence_score"], 80.0)
+        self.assertTrue(any("Geçerli gecikme ölçümü 2/3 kayıt" in reason for reason in result["results"][-1]["confidence_reasons"]))
 
 
 if __name__ == "__main__":

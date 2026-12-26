@@ -60,6 +60,20 @@ class TestMinerHealthAnalysis(unittest.TestCase):
         api.HISTORY_FILE = cls._original_history_file
         super().tearDownClass()
 
+    def test_nonfinite_integer_fields_are_rejected_safely(self):
+        for value in (float("inf"), float("-inf"), float("nan")):
+            with self.subTest(value=value):
+                record = make_rec("2026-12-21T10:00:00+00:00")
+                record["netuid"] = value
+                self.assertIsNone(mh.normalize_record(record))
+        self.assertIsNone(mh._to_nonneg_int(float("inf")))
+
+    def test_huge_integer_latency_is_rejected_without_crashing(self):
+        record = make_rec("2026-12-21T10:00:00+00:00")
+        record["median_ms"] = 10 ** 10000
+        self.assertIsNone(mh.normalize_record(record)["median_ms"])
+        self.assertIsNone(mh._to_finite_float(10 ** 10000))
+
     def test_insufficient_data_cases(self):
         miner = {"netuid": 5, "uid": 10, "endpoint": "1.1.1.1:8000", "tcp": {"status": "open"}}
 
@@ -235,6 +249,10 @@ class TestMinerHealthAnalysis(unittest.TestCase):
         self.assertEqual([r["uid"] for r in ranked], [100, 101, 102])
         self.assertEqual([r["rank"] for r in ranked], [1, 2, None])
 
+    def test_timestamp_parser_rejects_utc_conversion_overflow(self):
+        self.assertIsNone(mh._parse_timestamp("0001-01-01T00:00:00+23:59"))
+        self.assertIsNone(mh._parse_timestamp("9999-12-31T23:59:59-23:59"))
+
     def test_endpoint_change_and_deduplication_and_corrupt_lines(self):
         with tempfile.TemporaryDirectory() as tmp:
             hfile = Path(tmp) / "history.jsonl"
@@ -259,6 +277,20 @@ class TestMinerHealthAnalysis(unittest.TestCase):
             self.assertEqual(item["record_count"], 3)  # snapshot benchmark NOT double-counted
             self.assertTrue(item["endpoint_changed"])
             self.assertEqual(item["endpoint"], "2.2.2.2:8000")
+
+    def test_history_loader_tags_parsed_rows_without_changing_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            hfile = Path(tmp) / "history.jsonl"
+            original = make_rec("2026-12-21T10:00:00+00:00", 40.0)
+            hfile.write_text(json.dumps(original) + "\n", encoding="utf-8")
+            grouped, stats = mh.load_history_by_miner(hfile)
+            self.assertEqual(stats, {"loaded": 1, "skipped": 0})
+            loaded = grouped[(5, 1)][0]
+            self.assertEqual(loaded["_source"], "history")
+            self.assertEqual(
+                {key: value for key, value in loaded.items() if key != "_source"},
+                original,
+            )
 
     def test_snapshot_benchmark_fallback_when_history_missing(self):
         with tempfile.TemporaryDirectory() as tmp:

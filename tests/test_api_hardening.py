@@ -62,6 +62,16 @@ class TestApiHardening(unittest.TestCase):
         self.assertEqual([x["success"] for x in body["results"]], [7, 8, 9])
 
 
+    def test_history_orders_mixed_timezone_offsets_chronologically(self):
+        rows = [
+            {"netuid": 1, "uid": 2, "measured_at": "2026-01-01T00:30:00+02:00", "success": 1},
+            {"netuid": 1, "uid": 2, "measured_at": "2026-01-01T00:00:00Z", "success": 2},
+        ]
+        self.history.write_text("\n".join(json.dumps(x) for x in rows) + "\n", encoding="utf-8")
+        response = self.client.get("/api/miners/1/2/history?limit=1")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["results"][0]["success"], 2)
+
     def test_confidence_history_reconstructs_cumulative_estimates(self):
         self.snapshot.write_text(json.dumps({
             "miners": [{
@@ -87,6 +97,53 @@ class TestApiHardening(unittest.TestCase):
         self.assertIn(body["trend"], ("improving", "stable", "declining"))
         self.assertFalse(body["confidence_loss_detected"])
 
+    def test_confidence_history_orders_mixed_timezone_offsets_chronologically(self):
+        self.snapshot.write_text(json.dumps({
+            "miners": [{"netuid": 1, "uid": 2}],
+            "subnets": [],
+        }), encoding="utf-8")
+        rows = [
+            {"netuid": 1, "uid": 2, "measured_at": "2026-01-01T00:30:00+02:00",
+             "attempts": 2, "success": 2, "median_ms": 40.0},
+            {"netuid": 1, "uid": 2, "measured_at": "2026-01-01T00:00:00Z",
+             "attempts": 3, "success": 3, "median_ms": 42.0},
+        ]
+        self.history.write_text("\n".join(json.dumps(x) for x in rows) + "\n", encoding="utf-8")
+        response = self.client.get("/api/miners/1/2/confidence-history")
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(
+            [item["measured_at"] for item in body["results"]],
+            ["2026-01-01T00:30:00+02:00", "2026-01-01T00:00:00Z"],
+        )
+        self.assertEqual([item["total_attempts"] for item in body["results"]], [2, 5])
+
+    def test_confidence_history_limit_keeps_tail_and_full_history_trend(self):
+        self.snapshot.write_text(json.dumps({
+            "miners": [{"netuid": 1, "uid": 2}],
+            "subnets": [],
+        }), encoding="utf-8")
+        rows = [
+            {"netuid": 1, "uid": 2, "measured_at": f"2026-01-01T00:0{i}:00Z",
+             "attempts": 5, "success": 5, "median_ms": 40.0}
+            for i in range(4)
+        ]
+        self.history.write_text("\n".join(json.dumps(x) for x in rows) + "\n", encoding="utf-8")
+
+        full = self.client.get("/api/miners/1/2/confidence-history").json()
+        limited_response = self.client.get("/api/miners/1/2/confidence-history?limit=2")
+        self.assertEqual(limited_response.status_code, 200)
+        limited = limited_response.json()
+
+        self.assertEqual(limited["count"], 4)
+        self.assertEqual(len(limited["results"]), 2)
+        self.assertEqual([item["record_count"] for item in limited["results"]], [3, 4])
+        self.assertEqual([item["total_attempts"] for item in limited["results"]], [15, 20])
+        self.assertEqual(limited["first_confidence_score"], full["first_confidence_score"])
+        self.assertEqual(limited["latest_confidence_score"], full["latest_confidence_score"])
+        self.assertEqual(limited["confidence_change"], full["confidence_change"])
+        self.assertEqual(limited["trend"], full["trend"])
+
     def test_confidence_history_rejects_invalid_limit(self):
         response = self.client.get("/api/miners/1/2/confidence-history?limit=0")
         self.assertEqual(response.status_code, 422)
@@ -111,9 +168,40 @@ class TestApiHardening(unittest.TestCase):
         self.assertEqual(body["results"][0]["severity"], "high")
         self.assertGreaterEqual(len(body["results"][0]["reasons"]), 3)
 
+    def test_risk_alerts_treat_insufficient_data_as_warning(self):
+        excluded = {
+            "netuid": 5,
+            "uid": 9,
+            "exclusion_reason": "Yetersiz ölçüm verisi",
+            "confidence_score": 50.0,
+            "freshness": {"is_stale": False},
+        }
+        with patch.object(api, "get_data", return_value={"miners": [], "subnets": []}), \
+             patch.object(api, "build_smart_selection", return_value={
+                 "top_recommendations": [],
+                 "excluded_miners": [excluded],
+             }):
+            response = self.client.get("/api/miners/risk-alerts")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["results"][0]["severity"], "warning")
+
     def test_risk_alerts_validate_threshold(self):
         response = self.client.get("/api/miners/risk-alerts?confidence_below=101")
         self.assertEqual(response.status_code, 422)
+
+    def test_health_endpoint_returns_503_for_invalid_utf8_history(self):
+        self.history.write_bytes(b"\xff\xfe")
+        self.snapshot.write_text(json.dumps({"miners": [], "subnets": []}), encoding="utf-8")
+        response = self.client.get("/api/miners/health")
+        self.assertEqual(response.status_code, 503)
+        self.assertIn("history", response.json()["detail"].lower())
+
+    def test_smart_selection_returns_503_for_unreadable_history(self):
+        self.history.write_bytes(b"\xff\xfe")
+        self.snapshot.write_text(json.dumps({"miners": [], "subnets": []}), encoding="utf-8")
+        response = self.client.get("/api/miners/smart-selection")
+        self.assertEqual(response.status_code, 503)
+        self.assertIn("history", response.json()["detail"].lower())
 
     def test_history_rejects_invalid_limit(self):
         response = self.client.get("/api/miners/1/2/history?limit=0")

@@ -113,7 +113,7 @@ tr:hover td{background:#17263a}
  <section class="cards">
   <div class="card"><small>ANALİZ EDİLEN SUBNET</small><div class="value cyan" id="kSubnets">—</div></div>
   <div class="card"><small>UYGUN ADAY</small><div class="value" id="kEligible">—</div></div>
-  <div class="card"><small>GÜÇLÜ ADAY</small><div class="value green" id="kStrong">—</div></div>
+  <div class="card"><small>GÜÇLÜ TCP ADAYI</small><div class="value green" id="kStrong">—</div></div>
   <div class="card"><small>YETERSİZ VERİ (HARİÇ)</small><div class="value orange" id="kExcluded">—</div></div>
   <div class="card"><small>ANOMALİ / ENDPOINT DEĞ.</small><div class="value red" id="kRisks">—</div></div>
   <div class="card"><small>PROTOKOL TESTİ</small><div class="value" id="kProtocol">—</div></div>
@@ -130,7 +130,7 @@ tr:hover td{background:#17263a}
     <div class="formula-item"><small>EKONOMİK (%10)</small><code>10 × (inc / sn_max)</code></div>
     <div class="formula-item"><small>GÜNCELLİK (%10)</small><code>10 − eskilik − risk cezası</code></div>
    </div>
-   <div class="muted" id="algoPolicy" style="margin-top:7px;font-size:11px">Yetersiz verili miner'lar öneri listesinden çıkarılır. Gerçek protokol/AI testi yapılmadıysa başarılı gösterilmez.</div>
+   <div class="muted" id="algoPolicy" style="margin-top:7px;font-size:11px">Yetersiz verili miner'lar öneri listesinden çıkarılır. “Güçlü TCP Adayı” etiketi yalnızca gözlenen ağ/sağlık sinyallerini ifade eder; protokol ve AI kalite doğrulaması değildir. Bu testler yapılmadıysa “TEST EDİLMEDİ” olarak kalır.</div>
   </div>
 
   <div class="toolbar">

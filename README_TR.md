@@ -21,13 +21,13 @@ yeterliliğini ve güncelliğini açıklar.
 
 ## Dahil edilen veri
 
-26 Aralık 2026 tarihli paket; beş subnet üzerinde test edilmiş 150 miner ve
-450 TCP benchmark geçmiş kaydı içerir. Bunlar paketteki tarihsel ölçümlerdir;
+26 Aralık 2026 tarihli paket; 142 subnet için metaveri, bunların beşinde test
+edilmiş 150 miner ve 450 TCP benchmark geçmiş kaydı içerir. Bunlar paketteki tarihsel ölçümlerdir;
 minerların şu anda çevrimiçi olduğunu göstermez.
 
 ## Kurulum
 
-Python 3.10+ gerekir.
+Python 3.10+ ve Bittensor SDK `>=11,<12` gerekir.
 
 ```bash
 python -m venv .venv
@@ -55,7 +55,7 @@ benchmark geçmiş dosyalarına işaret eder.
 python -m unittest discover -s tests -v
 ```
 
-Paketlenen kaynak kodu 51/51 birim testinden geçti; `compileall` kontrolü de başarılı.
+Birim testleri ve `compileall` kontrolü GitHub Actions üzerinde doğrulanır.
 
 ## Güvenli kullanım
 

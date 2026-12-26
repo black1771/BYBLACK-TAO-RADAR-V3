@@ -30,6 +30,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+from atomic_file import atomic_write_text
+
 # Güvenli varsayılanlar ve sert üst sınırlar
 DEFAULT_MAX_MINERS = 20
 HARD_MAX_MINERS = 150
@@ -312,17 +314,26 @@ def append_history_deduped(history_file: Path, records: list[dict[str, Any]]) ->
     appended = 0
     duplicates_skipped = 0
 
-    with history_file.open("a", encoding="utf-8") as f:
-        for item in records:
-            item_keys = make_history_dedupe_keys(item)
-            if any(k in existing_keys for k in item_keys):
-                duplicates_skipped += 1
-                continue
-            f.write(json.dumps(item, ensure_ascii=False) + "\n")
-            for k in item_keys:
-                existing_keys.add(k)
-            appended += 1
-        f.flush()
+    pending_lines = []
+    for item in records:
+        item_keys = make_history_dedupe_keys(item)
+        if any(key in existing_keys for key in item_keys):
+            duplicates_skipped += 1
+            continue
+        pending_lines.append(json.dumps(item, ensure_ascii=False) + "\n")
+        existing_keys.update(item_keys)
+        appended += 1
+
+    if pending_lines:
+        fd = os.open(history_file, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o666)
+        try:
+            for line in pending_lines:
+                payload = line.encode("utf-8")
+                if os.write(fd, payload) != len(payload):
+                    raise OSError("Incomplete JSONL record write")
+            os.fsync(fd)
+        finally:
+            os.close(fd)
 
     return {
         "appended": appended,
@@ -333,20 +344,7 @@ def append_history_deduped(history_file: Path, records: list[dict[str, Any]]) ->
 
 def write_json_atomic(path: Path, payload: Any) -> None:
     """JSON dosyasını yarım/bozuk kalmayacak şekilde atomik yazar."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(payload, f, indent=2, ensure_ascii=False)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp_name, path)
-    except Exception:
-        try:
-            os.unlink(tmp_name)
-        except OSError:
-            pass
-        raise
+    atomic_write_text(path, json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
 
 
 def benchmark_single_miner(
