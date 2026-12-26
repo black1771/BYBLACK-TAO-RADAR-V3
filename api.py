@@ -500,7 +500,7 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
     return {
         "netuid": netuid,
         "uid": uid,
-        "count": len(results),
+        "count": cumulative_records,
         "results": results,
         "trend": trend,
         "first_confidence_score": first_score,
