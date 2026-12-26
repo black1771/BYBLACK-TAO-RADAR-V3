@@ -68,7 +68,7 @@ def main():
     
         atomic_write_text(
             "data/subnet_deep_audit.json",
-            json.dumps(output, indent=2, default=str) + "\\n",
+            json.dumps(output, indent=2, default=str) + "\n",
         )
     
         print("\nSaved: data/subnet_deep_audit.json")
