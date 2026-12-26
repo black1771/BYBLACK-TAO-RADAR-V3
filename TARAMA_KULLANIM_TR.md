@@ -65,7 +65,7 @@ Her taramaya zaman damgası tabanlı bir `scan_id` verilir. Aynı `--scan-id` te
 
 ## Henüz yapılmamış doğrulama
 
-Bu paket üzerinde birim testleri, loopback TCP testi ve dry-run gerçekleştirilmiştir. Gerçek Finney miner'larına tam 150 miner canlı taraması bu denetim sırasında çalıştırılmamıştır.
+Bu paket üzerinde birim testleri, loopback TCP testi ve dry-run gerçekleştirilmiştir. Ayrıca 26 Aralık 2026'da GitHub Actions üzerinden 5 subnet/5 endpoint kapsamlı sınırlı Finney TCP smoke testi yapılmıştır; 4 endpoint erişilebilir bulunmuş, erişilebilir 4 miner için 8/8 benchmark bağlantı denemesi başarılı olmuştur. Bu test 150 miner'lık tam tarama değildir.
 
 
 ## V3 Confidence ve risk uyarıları
