@@ -311,6 +311,31 @@ class TestSmartSelector(unittest.TestCase):
         self.assertTrue(any("Protokol testi yapılmadı" in reason for reason in result["results"][-1]["confidence_reasons"]))
         self.assertTrue(any("AI kalite testi yapılmadı" in reason for reason in result["results"][-1]["confidence_reasons"]))
 
+    def test_risk_alerts_scan_all_miners_beyond_200(self):
+        miners = [
+            {
+                "netuid": 5, "uid": uid, "confidence_score": 20.0,
+                "smart_score": None, "health_status": "insufficient_data",
+                "freshness": {"is_stale": False},
+            }
+            for uid in range(250)
+        ]
+        data = {"miners": [{} for _ in range(250)]}
+        fake_report = {
+            "top_recommendations": miners,
+            "excluded_miners": [],
+        }
+        with mock.patch.object(api, "get_data", return_value=data), \
+             mock.patch.object(api, "build_smart_selection", return_value=fake_report) as build:
+            result = api.miner_risk_alerts(
+                netuid=None, confidence_below=60.0,
+                max_age_hours=24.0, limit=500,
+            )
+
+        self.assertEqual(build.call_args.kwargs["limit"], 250)
+        self.assertEqual(result["total_alerts"], 250)
+        self.assertEqual(result["count"], 250)
+
     def test_api_endpoints(self):
         res = api.miners_smart_selection(
             netuid=None, sort_by="smart_score", limit=10,
