@@ -298,7 +298,8 @@ class TestSmartSelector(unittest.TestCase):
             with mock.patch.object(api, "DATA_FILE", data_file), mock.patch.object(api, "HISTORY_FILE", history_file):
                 result = api.miner_confidence_history(5, 1, limit=2)
 
-        self.assertEqual(result["count"], 2)
+        self.assertEqual(result["count"], 4)
+        self.assertEqual(len(result["results"]), 2)
         self.assertEqual([x["record_count"] for x in result["results"]], [3, 4])
         self.assertEqual([x["total_attempts"] for x in result["results"]], [15, 20])
         self.assertEqual(result["results"][-1]["measured_at"], "2026-12-21T13:00:00+00:00")
