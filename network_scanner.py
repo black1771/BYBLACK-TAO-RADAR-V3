@@ -30,6 +30,14 @@ def serialize(obj):
     return str(obj)
 
 
+def validate_netuid(netuid):
+    if netuid is None:
+        return None
+    if isinstance(netuid, bool) or not isinstance(netuid, int) or not 0 <= netuid <= 65535:
+        raise ValueError("--netuid 0 ile 65535 arasında bir tam sayı olmalı")
+    return netuid
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="BYBLACK TAO RADAR - Network Scanner"
@@ -42,6 +50,10 @@ def main():
     parser.add_argument("--netuid", type=int, default=None)
     parser.add_argument("--output", default="data")
     args = parser.parse_args()
+    try:
+        args.netuid = validate_netuid(args.netuid)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     logging.basicConfig(
         level=logging.WARNING,
