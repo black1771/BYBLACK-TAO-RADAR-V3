@@ -96,7 +96,7 @@ class TestSmartSelector(unittest.TestCase):
         self.assertEqual(report["count"], 1)
         cand = report["top_recommendations"][0]
         self.assertEqual(cand["tier"], "strong")
-        self.assertEqual(cand["tier_label"], "Güçlü Aday")
+        self.assertEqual(cand["tier_label"], "Güçlü TCP Adayı")
         self.assertAlmostEqual(cand["smart_score"], round(45 * 0.985 + 20 + 15 + 10 + 10, 2), places=2)
         self.assertFalse(cand["protocol_tested"])
         self.assertEqual(cand["protocol_status"], "TEST EDİLMEDİ")
