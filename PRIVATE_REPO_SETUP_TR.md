@@ -1,7 +1,7 @@
 # BYBLACK TAO RADAR V3 — Özel GitHub deposu hazırlığı
 
 ## Güvenlik kararı
-Bu paket **Private (özel)** GitHub deposu için hazırlanmıştır. Bu ZIP kendi başına GitHub'da depo oluşturmaz veya yükleme yapmaz. GitHub hesabında son adım kullanıcı tarafından yapılmalıdır.
+Depo oluşturuldu ve GitHub'da **Private (özel)** olarak tutuluyor: https://github.com/black1771/BYBLACK-TAO-RADAR-V3. Kodun yarışma öncesi kopyalanma riskini azaltmak için görünürlük Private kalır; resmi şartlar açık depo gerektiriyorsa görünürlük yalnızca son teslim aşamasında yeniden değerlendirilir.
 
 ## 1. GitHub'da özel depo oluştur
 1. GitHub → New repository.
@@ -57,4 +57,4 @@ pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-Beklenen son doğrulanmış test sonucu: 51/51. Bu sonuç 26 Aralık 2026 tarihli kaynak anlık görüntüsüne aittir; yeni ortamda tekrar çalıştır.
+GitHub Actions üzerinde merge commit `9101795` için 100/100 unit test ve compileall kontrolü başarılıdır. Canlı Finney miner taraması bu doğrulamanın kapsamında değildir.
