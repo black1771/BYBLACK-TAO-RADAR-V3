@@ -11,8 +11,8 @@ class TestCandidateAudit(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "history.jsonl"
             path.write_text(
-                json.dumps({"netuid": 5, "uid": 2, "median_ms": 12.5}) + "\\n"
-                + json.dumps({"netuid": 13, "uid": 4, "median_ms": 20.0}) + "\\n",
+                json.dumps({"netuid": 5, "uid": 2, "median_ms": 12.5}) + "\n"
+                + json.dumps({"netuid": 13, "uid": 4, "median_ms": 20.0}) + "\n",
                 encoding="utf-8",
             )
             self.assertEqual(
@@ -27,8 +27,8 @@ class TestCandidateAudit(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "history.jsonl"
             path.write_text(
-                "\\n" + json.dumps({"scan_id": "x"}) + "\\n"
-                + json.dumps({"netuid": 5, "uid": 2}) + "\\n",
+                "\n" + json.dumps({"scan_id": "x"}) + "\n"
+                + json.dumps({"netuid": 5, "uid": 2}) + "\n",
                 encoding="utf-8",
             )
             self.assertEqual(load_benchmarks(path), [{"netuid": 5, "uid": 2}])
@@ -36,7 +36,7 @@ class TestCandidateAudit(unittest.TestCase):
     def test_rejects_invalid_json_with_line_number(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "history.jsonl"
-            path.write_text("{}\\nnot-json\\n", encoding="utf-8")
+            path.write_text("{}\nnot-json\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "line 2"):
                 load_benchmarks(path)
 
