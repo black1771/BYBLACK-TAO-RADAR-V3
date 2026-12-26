@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from subnet_discovery import atomic_write_text, close_subtensor as close_discovery_subtensor, number, save_report, validate_options
+from atomic_file import atomic_write_text
+from subnet_discovery import close_subtensor as close_discovery_subtensor, number, save_report, validate_options
 from network_scanner import close_subtensor as close_network_subtensor, validate_netuid
 
 
@@ -68,7 +69,7 @@ class TestSubnetDiscoveryValidation(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "report.json"
             path.write_text("old report", encoding="utf-8")
-            with patch("subnet_discovery.os.replace", side_effect=OSError("simulated replace failure")):
+            with patch("atomic_file.os.replace", side_effect=OSError("simulated replace failure")):
                 with self.assertRaises(OSError):
                     atomic_write_text(path, "new report")
             self.assertEqual(path.read_text(encoding="utf-8"), "old report")
