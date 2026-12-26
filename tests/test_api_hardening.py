@@ -167,6 +167,23 @@ class TestApiHardening(unittest.TestCase):
         self.assertEqual(body["results"][0]["severity"], "high")
         self.assertGreaterEqual(len(body["results"][0]["reasons"]), 3)
 
+    def test_risk_alerts_treat_insufficient_data_as_warning(self):
+        excluded = {
+            "netuid": 5,
+            "uid": 9,
+            "exclusion_reason": "Yetersiz ölçüm verisi",
+            "confidence_score": 50.0,
+            "freshness": {"is_stale": False},
+        }
+        with patch.object(api, "get_data", return_value={"miners": [], "subnets": []}), \\
+             patch.object(api, "build_smart_selection", return_value={
+                 "top_recommendations": [],
+                 "excluded_miners": [excluded],
+             }):
+            response = self.client.get("/api/miners/risk-alerts")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["results"][0]["severity"], "warning")
+
     def test_risk_alerts_validate_threshold(self):
         response = self.client.get("/api/miners/risk-alerts?confidence_below=101")
         self.assertEqual(response.status_code, 422)
