@@ -391,8 +391,8 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
     except (OSError, UnicodeDecodeError) as exc:
         raise HTTPException(503, "Miner history is unreadable") from exc
 
+    # Keep the full series for cumulative calculations; limit only the response tail.
     records.sort(key=lambda item: item.get("measured_at") or "")
-    records = records[-limit:]
 
     snapshot = get_data()
     miner = next(
@@ -440,6 +440,8 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
             "confidence_reasons": confidence["reasons"],
         })
 
+    # Cumulative counters above include all earlier records, even when limit is small.
+    results = results[-limit:]
     first_score = results[0]["confidence_score"] if results else None
     latest_score = results[-1]["confidence_score"] if results else None
     score_change = round(latest_score - first_score, 2) if results else None
