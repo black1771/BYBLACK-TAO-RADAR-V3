@@ -97,6 +97,27 @@ class TestApiHardening(unittest.TestCase):
         self.assertIn(body["trend"], ("improving", "stable", "declining"))
         self.assertFalse(body["confidence_loss_detected"])
 
+    def test_confidence_history_orders_mixed_timezone_offsets_chronologically(self):
+        self.snapshot.write_text(json.dumps({
+            "miners": [{"netuid": 1, "uid": 2}],
+            "subnets": [],
+        }), encoding="utf-8")
+        rows = [
+            {"netuid": 1, "uid": 2, "measured_at": "2026-01-01T00:30:00+02:00",
+             "attempts": 2, "success": 2, "median_ms": 40.0},
+            {"netuid": 1, "uid": 2, "measured_at": "2026-01-01T00:00:00Z",
+             "attempts": 3, "success": 3, "median_ms": 42.0},
+        ]
+        self.history.write_text("\\n".join(json.dumps(x) for x in rows) + "\\n", encoding="utf-8")
+        response = self.client.get("/api/miners/1/2/confidence-history")
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(
+            [item["measured_at"] for item in body["results"]],
+            ["2026-01-01T00:30:00+02:00", "2026-01-01T00:00:00Z"],
+        )
+        self.assertEqual([item["total_attempts"] for item in body["results"]], [2, 5])
+
     def test_confidence_history_rejects_invalid_limit(self):
         response = self.client.get("/api/miners/1/2/confidence-history?limit=0")
         self.assertEqual(response.status_code, 422)
