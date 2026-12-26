@@ -53,7 +53,11 @@ Yerel adresler:
 - Akıllı seçim: `http://127.0.0.1:8000/smart-selection`
 - API belgeleri: `http://127.0.0.1:8000/docs`
 
-Tarama sonuçları `data/latency_benchmark.json` dosyasına, geçmiş kayıtları `data/latency_history.jsonl` dosyasına eklenir. Geçmiş endpoint'i en yeni kayıtları istenen limit kadar bellekte tutar.
+Tarama CLI'sinin varsayılan çıktı dosyaları `data/latency_benchmark.json` ve `data/latency_history.jsonl` dosyalarıdır. Özel konum vermek için `--output-file` ve `--history-file` seçenekleri kullanılabilir.
+
+**Önemli: CLI çıktısı ile API'nin okuduğu paket verisi farklıdır.** Bu depodaki API, `api.py` içinde tanımlanan `data/radar_snapshot_20261226.json` ve `data/latency_history_20261226.jsonl` dosyalarını okur. CLI'nin varsayılan `latency_history.jsonl` dosyasına yazması API'nin kullandığı tarihli geçmişi otomatik olarak güncellemez. Yeni tarama sonuçlarını API'de göstermek için veri dosyalarının kontrollü biçimde eşleştirilmesi ve snapshot'ın yeniden oluşturulması gerekir; yalnızca CLI taramasını çalıştırmak yeterli değildir.
+
+Geçmiş endpoint'i istenen en yeni kayıtları döndürür; kümülatif confidence geçmişinde limit yalnızca dönen kayıt sayısını sınırlar, hesaplama tüm geçmiş üzerinden yapılır.
 
 ## Tekilleştirme notu
 
