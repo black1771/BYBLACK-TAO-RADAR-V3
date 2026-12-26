@@ -420,5 +420,35 @@ class TestSmartSelector(unittest.TestCase):
         self.assertEqual([x["total_attempts"] for x in result["results"]], [5, 10, 10])
 
 
+    def test_confidence_history_does_not_count_nonfinite_latency(self):
+        snapshot = {
+            "generated_at": "2026-12-21T14:30:00+00:00",
+            "subnets": [{"netuid": 5}],
+            "miners": [{"netuid": 5, "uid": 1}],
+        }
+        rows = [
+            rec("2026-12-21T10:00:00+00:00", netuid=5, uid=1, median_ms=40.0),
+            rec("2026-12-21T11:00:00+00:00", netuid=5, uid=1, median_ms=40.0),
+            {
+                **rec("2026-12-21T12:00:00+00:00", netuid=5, uid=1),
+                "median_ms": float("inf"),
+                "run_median_ms": float("nan"),
+                "run_mean_ms": float("-inf"),
+            },
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            data_file = Path(tmp) / "snapshot.json"
+            history_file = Path(tmp) / "history.jsonl"
+            data_file.write_text(json.dumps(snapshot), encoding="utf-8")
+            write_history(history_file, rows)
+            with mock.patch.object(api, "DATA_FILE", data_file), mock.patch.object(api, "HISTORY_FILE", history_file):
+                result = api.miner_confidence_history(5, 1, limit=10)
+
+        self.assertEqual(result["count"], 3)
+        self.assertEqual([x["record_count"] for x in result["results"]], [1, 2, 3])
+        self.assertEqual([x["total_attempts"] for x in result["results"]], [5, 10, 15])
+        self.assertEqual(result["results"][-1]["confidence_score"], result["results"][-2]["confidence_score"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
