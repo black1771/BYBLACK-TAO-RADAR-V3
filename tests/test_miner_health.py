@@ -235,6 +235,10 @@ class TestMinerHealthAnalysis(unittest.TestCase):
         self.assertEqual([r["uid"] for r in ranked], [100, 101, 102])
         self.assertEqual([r["rank"] for r in ranked], [1, 2, None])
 
+    def test_timestamp_parser_rejects_utc_conversion_overflow(self):
+        self.assertIsNone(mh._parse_timestamp("0001-01-01T00:00:00+23:59"))
+        self.assertIsNone(mh._parse_timestamp("9999-12-31T23:59:59-23:59"))
+
     def test_endpoint_change_and_deduplication_and_corrupt_lines(self):
         with tempfile.TemporaryDirectory() as tmp:
             hfile = Path(tmp) / "history.jsonl"
