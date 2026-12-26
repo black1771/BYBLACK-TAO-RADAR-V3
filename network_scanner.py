@@ -8,6 +8,8 @@ from dataclasses import fields, is_dataclass
 
 import bittensor as bt
 
+from atomic_file import atomic_write_text
+
 
 def serialize(obj):
     if obj is None or isinstance(obj, (str, int, float, bool)):
@@ -96,9 +98,9 @@ def main():
         }
 
         subnet_file = output_dir / "subnets.json"
-        subnet_file.write_text(
-            json.dumps(result, indent=2, ensure_ascii=False),
-            encoding="utf-8",
+        atomic_write_text(
+            subnet_file,
+            json.dumps(result, indent=2, ensure_ascii=False) + "\n",
         )
 
         print(f"Subnets found: {len(subnets)}")
@@ -137,9 +139,9 @@ def main():
             }
 
             graph_file = output_dir / f"metagraph_{args.netuid}.json"
-            graph_file.write_text(
-                json.dumps(graph_data, indent=2, ensure_ascii=False),
-                encoding="utf-8",
+            atomic_write_text(
+                graph_file,
+                json.dumps(graph_data, indent=2, ensure_ascii=False) + "\n",
             )
 
             print(f"Neurons found: {len(neurons)}")
