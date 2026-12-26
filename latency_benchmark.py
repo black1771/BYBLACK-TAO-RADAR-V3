@@ -320,7 +320,7 @@ def append_history_deduped(history_file: Path, records: list[dict[str, Any]]) ->
         if any(key in existing_keys for key in item_keys):
             duplicates_skipped += 1
             continue
-        pending_lines.append(json.dumps(item, ensure_ascii=False) + "\\n")
+        pending_lines.append(json.dumps(item, ensure_ascii=False) + "\n")
         existing_keys.update(item_keys)
         appended += 1
 
@@ -344,7 +344,7 @@ def append_history_deduped(history_file: Path, records: list[dict[str, Any]]) ->
 
 def write_json_atomic(path: Path, payload: Any) -> None:
     """JSON dosyasını yarım/bozuk kalmayacak şekilde atomik yazar."""
-    atomic_write_text(path, json.dumps(payload, indent=2, ensure_ascii=False) + "\\n")
+    atomic_write_text(path, json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
 
 
 def benchmark_single_miner(
