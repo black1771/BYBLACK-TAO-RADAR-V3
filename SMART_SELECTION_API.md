@@ -32,7 +32,7 @@ Bağımsız **Akıllı Miner Seçimi** web arayüzünü (`smart_selection.html`)
 ## Miner Sağlık ve Güvenilirlik Analizi
 
 ### `GET /api/miners/health`
-Tüm miner'ların geçmiş TCP bağlantı istatistiklerini, anomalilerini ve `0–100` güvenilirlik puanlarını döndürür.
+Tüm miner'ların geçmiş TCP bağlantı istatistiklerini, anomalilerini ve gözlenen TCP kanıtına dayalı `0–100` sağlık puanlarını döndürür. Bu puanlar genel miner güvenilirliği, AI kalitesi veya protokol başarısı garantisi değildir.
 Parametreler: `netuid`, `status` (`healthy`, `watch`, `degraded`, `insufficient_data`), `only_scored`, `only_anomalies`, `limit` (1–500).
 
 ### `GET /api/miners/{netuid}/{uid}/health`
