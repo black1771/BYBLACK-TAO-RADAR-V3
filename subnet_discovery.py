@@ -1,13 +1,13 @@
 import argparse
 import json
 import math
-import os
-import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 import bittensor as bt
+
+from atomic_file import atomic_write_text
 
 
 MAX_LIMIT = 500
@@ -47,34 +47,6 @@ def validate_options(network, limit, delay):
     ):
         raise ValueError(f"--delay {MIN_DELAY} ile {MAX_DELAY} saniye arasında olmalı")
     return network, limit, float(delay)
-
-
-def atomic_write_text(path, content):
-    """Write beside the destination, then atomically replace the old report."""
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temp_path = None
-    try:
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            encoding="utf-8",
-            dir=path.parent,
-            prefix=f".{path.name}.",
-            suffix=".tmp",
-            delete=False,
-        ) as stream:
-            temp_path = Path(stream.name)
-            stream.write(content)
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.replace(temp_path, path)
-        temp_path = None
-    finally:
-        if temp_path is not None:
-            try:
-                temp_path.unlink()
-            except FileNotFoundError:
-                pass
 
 
 def save_report(out, network, scanned, results, errors):
