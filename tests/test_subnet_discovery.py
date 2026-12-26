@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from subnet_discovery import close_subtensor as close_discovery_subtensor, number, save_report, validate_options
+from subnet_discovery import atomic_write_text, close_subtensor as close_discovery_subtensor, number, save_report, validate_options
 from network_scanner import close_subtensor as close_network_subtensor, validate_netuid
 
 
@@ -53,6 +53,26 @@ class TestSubnetDiscoveryValidation(unittest.TestCase):
         for delay in (-0.1, 60.1, float("nan"), float("inf"), -float("inf"), True):
             with self.subTest(delay=delay), self.assertRaises(ValueError):
                 validate_options("finney", 10, delay)
+
+    def test_atomic_write_replaces_existing_file_with_complete_content(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "report.json"
+            path.write_text("old report", encoding="utf-8")
+            atomic_write_text(path, '{"status":"complete"}\\n')
+            self.assertEqual(path.read_text(encoding="utf-8"), '{"status":"complete"}\\n')
+            self.assertEqual(list(Path(directory).glob("*.tmp")), [])
+
+    def test_atomic_write_preserves_existing_file_when_replace_fails(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "report.json"
+            path.write_text("old report", encoding="utf-8")
+            with patch("subnet_discovery.os.replace", side_effect=OSError("simulated replace failure")):
+                with self.assertRaises(OSError):
+                    atomic_write_text(path, "new report")
+            self.assertEqual(path.read_text(encoding="utf-8"), "old report")
+            self.assertEqual(list(Path(directory).glob("*.tmp")), [])
 
     def test_save_report_persists_invalid_subnet_errors_without_successes(self):
         with tempfile.TemporaryDirectory() as directory:
