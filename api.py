@@ -428,8 +428,10 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
                 "status": "fresh", "label": "Güncel (ölçüm anında)",
                 "is_stale": False, "age_hours": 0.0, "penalty": 0.0,
             },
-            protocol_tested=bool(miner.get("protocol_tested", False)),
-            ai_quality_tested=bool(miner.get("ai_quality_tested", False)),
+            # Current snapshot flags have no historical timestamps. Do not
+            # retroactively award protocol/AI-quality evidence to old records.
+            protocol_tested=False,
+            ai_quality_tested=False,
         )
         results.append({
             "measured_at": item.get("measured_at"),
@@ -467,6 +469,7 @@ def miner_confidence_history(netuid: int, uid: int, limit: int = Query(100, ge=1
             "Geçmiş puanlar, her ölçüm anına kadar biriken kayıt ve TCP denemeleriyle "
             "yeniden oluşturulmuş tahminlerdir; o tarihte saklanmış gerçek skorlar değildir. "
             "Tazelik, her ölçüm kendi anında güncel kabul edilerek hesaplanır. "
+            "Protokol ve AI kalite testlerinin tarihçesi saklanmadığından geçmiş puanlara bu puanlar eklenmez. "
             "Kümülatif puan geçmişi veri birikimini gösterir; tek başına düşüş alarmı değildir. "
             "Anlık riskler /api/miners/risk-alerts uç noktasında güncel sinyallerle hesaplanır."
         ),
