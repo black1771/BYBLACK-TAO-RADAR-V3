@@ -87,11 +87,12 @@ def _parse_timestamp(value: Any) -> datetime | None:
         raw = raw[:-1] + "+00:00"
     try:
         dt = datetime.fromisoformat(raw)
-    except ValueError:
+        if dt.tzinfo is None:
+            return dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except (ValueError, OverflowError, OSError):
+        # Malformed or out-of-range offsets must not abort a whole health report.
         return None
-    if dt.tzinfo is None:
-        return dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc)
 
 
 def _round_or_none(value: float | None, digits: int = 2) -> float | None:
