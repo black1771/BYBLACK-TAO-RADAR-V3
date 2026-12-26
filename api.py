@@ -1,5 +1,6 @@
 import heapq
 import json
+from datetime import datetime, timezone
 from itertools import count
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Query
@@ -324,7 +325,8 @@ def miner_history(
         }
 
     # Keep memory bounded by `limit` even when the JSONL history grows large.
-    # ISO-8601 timestamps sort lexicographically when consistently formatted.
+    # Normalize ISO-8601 offsets before comparing timestamps; lexical ordering
+    # is not chronological when records use different UTC offsets.
     newest = []
     sequence = count()
     matched_count = 0
@@ -344,7 +346,18 @@ def miner_history(
 
                 matched_count += 1
                 timestamp = item.get("measured_at")
-                timestamp_key = timestamp if isinstance(timestamp, str) else ""
+                timestamp_key = float("-inf")
+                if isinstance(timestamp, str) and timestamp.strip():
+                    raw_timestamp = timestamp.strip()
+                    if raw_timestamp.endswith("Z"):
+                        raw_timestamp = raw_timestamp[:-1] + "+00:00"
+                    try:
+                        parsed_timestamp = datetime.fromisoformat(raw_timestamp)
+                        if parsed_timestamp.tzinfo is None:
+                            parsed_timestamp = parsed_timestamp.replace(tzinfo=timezone.utc)
+                        timestamp_key = parsed_timestamp.timestamp()
+                    except ValueError:
+                        pass
                 entry = (timestamp_key, next(sequence), item)
                 if len(newest) < limit:
                     heapq.heappush(newest, entry)
