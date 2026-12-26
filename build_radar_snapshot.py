@@ -4,6 +4,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from atomic_file import atomic_write_text
+
 DATA = Path(__file__).resolve().parent / "data"
 
 
@@ -132,7 +134,7 @@ def build_snapshot(data_dir: Path = DATA) -> dict[str, Any]:
 def main() -> None:
     snapshot = build_snapshot()
     output = DATA / "radar_snapshot_20261226.json"
-    output.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    atomic_write_text(output, json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n")
     print(f"Snapshot saved: {output}")
     print(f"Subnets: {snapshot['statistics']['subnets']}")
     print(f"Miners: {snapshot['statistics']['miners_tested']}")
