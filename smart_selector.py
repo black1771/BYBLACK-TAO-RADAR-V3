@@ -587,7 +587,7 @@ def build_smart_selection(
             and freshness["status"] != "critical_stale"
         ):
             tier = "strong"
-            tier_label = "Güçlü Aday"
+            tier_label = "Güçlü TCP Adayı"
         else:
             tier = "candidate"
             tier_label = "Aday"
