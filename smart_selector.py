@@ -53,6 +53,10 @@ PENALTY_AGING = 1.5
 PENALTY_STALE = 3.5
 PENALTY_CRITICAL_STALE = 5.0
 PENALTY_ENDPOINT_CHANGE = 2.0
+# Retained for public algorithm metadata/backward compatibility; no longer applied twice.
+PENALTY_LATENCY_SPIKE = 3.0
+PENALTY_CONNECTION_DROP = 2.5
+PENALTY_FULL_OUTAGE = 5.0
 
 VALID_SORT_FIELDS = {
     "smart_score",
