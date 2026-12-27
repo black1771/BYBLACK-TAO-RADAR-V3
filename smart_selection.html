@@ -497,7 +497,7 @@ async function openMinerDetail(netuid,uid){
    const poly=pts.map(p=>`${p.x},${p.y}`).join(" ");
    const circles=pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${Number(p.r.success)===0?"#ff7b89":"#36d9ff"}"><title>${esc(num(p.r.median_ms))} ms (${esc(p.r.success)}/${esc(p.r.attempts)})</title></circle>`).join("");
    const histRows=rows.slice().reverse().map(r=>`<div class="detailstatus">
-    <span>${esc(r.measured_at?new Date(r.measured_at).toLocaleString("tr-TR"):"Tarih yok")}</span>
+    <span>${esc(r.measured_at?new Date(r.measured_at).toLocaleString(document.documentElement.lang==="en"?"en-US":"tr-TR"):"Tarih yok")}</span>
     <span><b>${esc(r.success??0)}/${esc(r.attempts??0)}</b> · <b class="cyan">${esc(fmtMs(r.median_ms))}</b></span>
    </div>`).join("");
    chartHtml=`
@@ -605,7 +605,7 @@ async function load(){
   renderTop(report);
   renderSubnets(report);
   renderExcluded(report);
-  $("updated").textContent="Son güncelleme: "+new Date().toLocaleString("tr-TR");
+  $("updated").textContent="Son güncelleme: "+new Date().toLocaleString(document.documentElement.lang==="en"?"en-US":"tr-TR");
  }catch(e){
   $("connection").textContent="HATA";
   showError("Akıllı seçim verisi alınamadı: "+e.message);
