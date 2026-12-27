@@ -160,6 +160,8 @@ class TestMinerHealthAnalysis(unittest.TestCase):
         self.assertEqual(res["latency"]["mean_source"], "run_mean_ms")
         self.assertEqual(res["latency"]["avg_ms"], 45.0)
         self.assertEqual(res["latency"]["median_ms"], 40.0)
+        self.assertAlmostEqual(res["latency"]["std_ms"], 2.45, places=2)
+        self.assertAlmostEqual(res["latency"]["cv"], 0.0544, places=4)
 
     def test_connection_drop_and_full_outage_detection(self):
         # Kısmi kopma (son pencerede başarı oranı 6/10 = %60)
