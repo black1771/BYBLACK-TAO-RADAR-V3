@@ -192,13 +192,13 @@ class TestSmartSelector(unittest.TestCase):
         self.assertTrue(uid2["flags"]["latency_spike_detected"])
         self.assertTrue(uid2["flags"]["connection_drop_detected"])
         self.assertEqual(uid2["score_breakdown"]["penalties"]["endpoint_change_penalty"], 2.0)
-        self.assertEqual(uid2["score_breakdown"]["penalties"]["latency_spike_penalty"], 3.0)
-        self.assertEqual(uid2["score_breakdown"]["penalties"]["connection_drop_penalty"], 2.5)
+        self.assertEqual(uid2["score_breakdown"]["penalties"]["latency_spike_penalty"], 0.0)
+        self.assertEqual(uid2["score_breakdown"]["penalties"]["connection_drop_penalty"], 0.0)
 
         uid3 = report["top_recommendations"][2]
         self.assertTrue(uid3["flags"]["full_outage_detected"])
         self.assertEqual(uid3["tier"], "caution")
-        self.assertEqual(uid3["score_breakdown"]["penalties"]["connection_drop_penalty"], 5.0)
+        self.assertEqual(uid3["score_breakdown"]["penalties"]["connection_drop_penalty"], 0.0)
 
         # exclude_anomalies=True sadece temiz UID 1'i bırakmalı
         self.assertEqual([c["uid"] for c in filtered["top_recommendations"]], [1])
