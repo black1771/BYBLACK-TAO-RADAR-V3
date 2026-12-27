@@ -324,8 +324,18 @@ def analyze_miner_health(
         max_ms = max_value if max_value is not None else max(valid_median_values)
         median_ms = statistics.median(valid_median_values)
         spread_ms = max_ms - min_ms
-        std_ms = statistics.pstdev(valid_median_values) if valid_latency_records >= 2 else None
-        cv = (std_ms / avg_ms) if (std_ms is not None and avg_ms > 0) else (0.0 if std_ms == 0.0 else None)
+        cv_values = (
+            [r["mean_ms"] for r in records if r["median_ms"] is not None and r["mean_ms"] is not None]
+            if mean_source == "run_mean_ms"
+            else valid_median_values
+        )
+        cv_avg_ms = statistics.fmean(cv_values) if cv_values else None
+        std_ms = statistics.pstdev(cv_values) if len(cv_values) >= 2 else None
+        cv = (
+            std_ms / cv_avg_ms
+            if std_ms is not None and cv_avg_ms is not None and cv_avg_ms > 0
+            else (0.0 if std_ms == 0.0 else None)
+        )
     else:
         avg_ms = None
         mean_source = None
