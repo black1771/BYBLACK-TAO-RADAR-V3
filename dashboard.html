@@ -534,13 +534,20 @@ load();setInterval(load,30000);
  button.setAttribute("aria-label","Switch interface language");
  const headerActions=document.querySelector("header > div:last-child");
  if(headerActions){headerActions.prepend(button);}
+ function translateDynamic(source){
+  const rules=[["^Gösterilen: (\\d+) \\/ (\\d+) miner · Detaylı puan hesabı için satıra tıklayın\\.$","Showing: $1 / $2 miners · Click a row for the detailed score calculation."],["^Puanlama eşiği: En az (\\d+) geçmiş ölçüm ve (\\d+) toplam TCP denemesi\\. Altındaki miner'lar \"Yetersiz Veri\" olarak işaretlenir\\. \\(Şu an (\\d+) miner'da en az 1 benchmark kaydı bulunuyor\\.\\)$","Scoring threshold: at least $1 historical measurements and $2 total TCP attempts. Miners below this threshold are marked as “Insufficient Data”. ($3 miners currently have at least one benchmark record.)"],["^Puanlama eşiği: En az (\\d+) geçmiş ölçüm ve (\\d+) toplam TCP denemesi\\. Altındaki miner'lar \"Yetersiz Veri\" olarak işaretlenir\\.$","Scoring threshold: at least $1 historical measurements and $2 total TCP attempts. Miners below this threshold are marked as “Insufficient Data”."],["^Gösterilen: (\\d+) \\/ (\\d+) miner$","Showing: $1 / $2 miners"]];
+  for(const [pattern,replacement] of rules){const match=source.match(new RegExp(pattern));if(match)return source.replace(new RegExp(pattern),replacement);}
+  if(source.startsWith("Risk uyarıları alınamadı:"))return "Could not retrieve risk alerts: "+source.slice("Risk uyarıları alınamadı:".length).trim();
+  if(source.startsWith("Veri güncelliği uyarısı:"))return "Data freshness warning: "+source.slice("Veri güncelliği uyarısı:".length).trim();
+  return source;
+ }
  function translateText(node){
   if(node.nodeType!==Node.TEXT_NODE)return;
   const raw=node.nodeValue, trimmed=raw.trim();
   if(!trimmed)return;
   if(!original.has(node))original.set(node,trimmed);
   const source=original.get(node);
-  const target=lang==="en"?(translations[source]||source):source;
+  const target=lang==="en"?((translations[source]||translateDynamic(source))):source;
   if(trimmed!==target)node.nodeValue=raw.replace(trimmed,target);
  }
  function translateElement(el){
