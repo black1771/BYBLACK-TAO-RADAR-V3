@@ -661,10 +661,12 @@ setInterval(load,30000);
   if(node.nodeType!==Node.TEXT_NODE)return;
   const raw=node.nodeValue, trimmed=raw.trim();
   if(!trimmed)return;
-  if(!original.has(node))original.set(node,trimmed);
-  const source=original.get(node);
-  const target=lang==="en"?((translations[source]||translateDynamic(source))):source;
+  let state=original.get(node);
+  if(!state){state={source:trimmed,rendered:trimmed};original.set(node,state);}
+  else if(trimmed!==state.rendered){state.source=trimmed;}
+  const target=lang==="en"?((translations[state.source]||translateDynamic(state.source))):state.source;
   if(trimmed!==target)node.nodeValue=raw.replace(trimmed,target);
+  state.rendered=target;
  }
  function translateElement(el){
   if(el.nodeType===Node.TEXT_NODE){translateText(el);return;}
