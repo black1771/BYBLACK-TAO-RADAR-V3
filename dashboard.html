@@ -453,7 +453,7 @@ async function loadMinerHistory(netuid, uid){
 
   records.innerHTML=rows.slice().reverse().map(r=>`
    <div class="detailstatus">
-    <span>${esc(r.measured_at?new Date(r.measured_at).toLocaleString("tr-TR"):"Tarih yok")}</span>
+    <span>${esc(r.measured_at?new Date(r.measured_at).toLocaleString(document.documentElement.lang==="en"?"en-US":"tr-TR"):"Tarih yok")}</span>
     <b class="cyan">${esc(num(r.median_ms))} ms</b>
    </div>`).join("");
  }catch(e){
@@ -495,7 +495,7 @@ async function load(){
   populateNetuidSelect($("healthNetuid"),healthData);
   renderHealth();
   renderMiners();
-  $("updated").textContent="Son veri: "+new Date().toLocaleString("tr-TR");
+  $("updated").textContent="Son veri: "+new Date().toLocaleString(document.documentElement.lang==="en"?"en-US":"tr-TR");
  }catch(e){$("connection").textContent="BAĞLANTI HATASI";showError("API verisi alınamadı: "+e.message+" · API sunucusunun çalıştığını kontrol et.") }
 }
 $("search").addEventListener("input",renderSubnets);
