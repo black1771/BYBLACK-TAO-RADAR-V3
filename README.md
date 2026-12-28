@@ -63,8 +63,10 @@ The included configuration points to the December 26, 2026 data files.
 python -m unittest discover -s tests -v
 ```
 
-The packaged source snapshot was verified with **73 passing unit tests** and
-`python -m compileall -q .`.
+The project test suite is verified by GitHub Actions. The latest main-branch workflow
+(run #312 for merge commit `f628cc6`) completed successfully, including dashboard
+JavaScript syntax checks, unit tests, and Python compilation. A previous recorded full
+run reported 100 passing unit tests.
 
 ## Main components
 
@@ -87,8 +89,7 @@ a recommendation of model quality or economic value.
 
 ## License
 
-No license has been assigned in this snapshot yet. All rights remain with the
-respective rights holders until a license is explicitly added.
+This project is released under the MIT License. See [LICENSE](LICENSE) for details.
 
 ## Hackathon project-history disclosure
 
