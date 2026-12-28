@@ -15,7 +15,8 @@ with sync_playwright() as p:
         device_scale_factor=1
     )
 
-    page.on("pageerror", lambda e: print("PAGE ERROR:", e))
+    page_errors = []
+    page.on("pageerror", lambda e: page_errors.append(str(e)))
 
     # Desktop language screenshots and runtime checks.
     for name, path in pages:
@@ -86,5 +87,8 @@ with sync_playwright() as p:
             )
 
     browser.close()
+
+if page_errors:
+    raise AssertionError("Browser JavaScript errors: " + " | ".join(page_errors))
 
 print("DESKTOP + MOBILE BILINGUAL CHECKS PASSED.")
