@@ -37,4 +37,4 @@ TCP latency yalnızca TCP bağlantı kurulum süresidir. AI yanıt süresi, mode
 - Depo Private kalır; yarışma şartları açıklık gerektirirse yayınlama kararı teslimden hemen önce ayrıca verilmelidir.
 
 ## Canlı ağ doğrulaması
-Bu sürüm için bu oturumda Finney miner uç noktalarına canlı TCP taraması çalıştırılmadı. Birim testleri içindeki loopback TCP testi gerçek yerel soket kullanır, fakat bu canlı Bittensor miner testi değildir. Yarışma gönderiminden önce küçük kapsamlı, izin verilen canlı smoke test sonucu eklenmelidir.
+26 Aralık 2026'da küçük kapsamlı Finney canlı TCP smoke test çalıştırılmıştır; ayrıntılar YARISMA_TESLIM_NOTU_TR.md dosyasındadır. Final gönderiminden hemen önce, ağ kurallarına uygun sınırlı kapsamda tekrar smoke test yapılması önerilir.
