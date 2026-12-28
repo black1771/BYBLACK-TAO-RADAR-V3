@@ -15,21 +15,22 @@ Miner adaylarını yalnızca tek seferlik gecikmeye göre sıralamak yanıltıc�
 - Hata/bozuk veri durumları için otomatik testler.
 
 ## Doğrulanmış test kanıtı
-- 26 Aralık 2026 tarihli GitHub Actions çalıştırması: 100/100 unit test başarılı.
+- 26 Aralık 2026 tarihli tam test raporu: 100/100 unit test başarılı.
 - Python compileall kontrolü başarılı.
-- Test paketinde loopback TCP soket testi ve dry-run testi bulunur.
-- Merge commit: 91017957d7a3f3a68e90ccc4438a3cc753f8e5bf.
-- Kod deposu: https://github.com/black1771/BYBLACK-TAO-RADAR-V3 (Public); MIT lisansı eklendi.
+- 28 Aralık 2026 tarihli ana dal CI run #312 başarılı: JavaScript sözdizimi, unit test ve Python derleme adımları geçti.
+- Dashboard ve Smart Selection için EN/TR masaüstü ve 390 px mobil tarayıcı kontrolleri 8/8 geçti; yatay taşma görülmedi.
+- PR #3 squash merge commit: f628cc673189888c168b04b9e59ac95fc69c056e.
+- Kod deposu Public ve MIT lisanslıdır: https://github.com/black1771/BYBLACK-TAO-RADAR-V3.
 
 ## Ölçüm sınırları ve dürüstlük
 TCP latency yalnızca TCP bağlantısının kurulma süresidir; model inference süresi, model kalitesi, protokol doğruluğu veya validator güvenilirliği değildir. Confidence Score miner performans puanı değil, değerlendirmeyi destekleyen kanıtın yeterliliği/güncelliğidir. Paket içindeki tarihli snapshot ve geçmiş kayıtlar geçmiş ölçümlerdir; güncel çevrimiçi olma garantisi vermez.
 
 ## Teslim öncesi tamamlanması gereken kanıt
-- [ ] Yarışmanın resmî adı, kategori ve başvuru bağlantısı doğrulandı.
-- [ ] Resmî şartlar; repo görünürlüğü, lisans, demo ve teslim formatı kontrol edildi.
-- [ ] İzin verilen kapsamda küçük ölçekli canlı Finney smoke test çalıştırıldı ve tarihli sonuç eklendi.
+- [x] Yarışmanın resmî adı, kategori ve başvuru bağlantısı doğrulandı.
+- [x] Resmî şartlar; repo görünürlüğü, MIT lisansı, demo ve teslim formatı kontrol edildi.
+- [x] İzin verilen kapsamda küçük ölçekli canlı Finney smoke test çalıştırıldı ve tarihli sonuç eklendi.
 - [ ] Gerçek terminal/panel ekran kaydı alınarak herkese açık demo bağlantısı eklendi.
-- [ ] Gerekli ise açık kaynak lisansı ve public repository şartı, kodu koruma kararıyla birlikte değerlendirildi.
+- [x] Açık kaynak ve public repository şartı karşılandı; repo MIT lisanslı ve herkese açıktır.
 
 ## Canlı Finney smoke-test kanıtı (26 Aralık 2026)
 GitHub Actions run: https://github.com/black1771/BYBLACK-TAO-RADAR-V3/actions/runs/51949024199
@@ -48,4 +49,4 @@ HackQuest'in duyurduğu resmî Typeform: https://xsxo494365r.typeform.com/bitten
 Etkinlik: https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon
 
 ## Teslim durumu
-Teknik kod tabanı main dalında birleştirilmiş, CI ve küçük kapsamlı canlı Finney TCP smoke testi başarılıdır. Depo artık Public görünürlüktedir ve MIT lisansı eklenmiştir. Typeform başvurusu kullanıcı tarafından gönderilmiştir. Başvuru sırasında kullanılan demo bağlantısı için animasyonlu tanıtım videosu hazırlanmıştır; jüriye daha güçlü kanıt sunmak için ayrıca gerçek terminal ve panel ekran kaydı hazırlanması önerilir.
+Teknik kod tabanı main dalında birleştirilmiş, CI ve küçük kapsamlı canlı Finney TCP smoke testi başarılıdır. Depo artık Public görünürlüktedir ve MIT lisansı eklenmiştir. Typeform başvurusu kullanıcı tarafından gönderilmiştir. Başvuru sürecinde animasyonlu tanıtım videosu hazırlanmıştır. Final teslimi için gerçek çalışan API/panel üzerinde İngilizce anlatımlı, herkese açık 3–4 dakikalık ekran kaydı hâlâ hazırlanmalıdır. Kayıt planı DEMO_SCRIPT_EN.md dosyasındadır. İngilizce pitch ve teslim özeti PITCH_EN.md ve HACKATHON_SUBMISSION_EN.md dosyalarına eklenmiştir.
