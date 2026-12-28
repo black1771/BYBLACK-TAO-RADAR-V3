@@ -68,6 +68,13 @@ The project test suite is verified by GitHub Actions. The latest main-branch wor
 JavaScript syntax checks, unit tests, and Python compilation. A previous recorded full
 run reported 100 passing unit tests.
 
+## Hackathon submission materials
+
+- [English submission brief](HACKATHON_SUBMISSION_EN.md)
+- [English short pitch](PITCH_EN.md)
+- [English demo recording script](DEMO_SCRIPT_EN.md)
+- [Turkish competition handoff note](YARISMA_TESLIM_NOTU_TR.md)
+
 ## Main components
 
 - `miner_probe.py` — miner endpoint probing.
