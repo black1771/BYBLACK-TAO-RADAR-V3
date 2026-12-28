@@ -771,8 +771,8 @@ setInterval(load,30000);
   for(const attr of ["placeholder","title","aria-label"]){
    if(el.hasAttribute(attr)){
     const value=el.getAttribute(attr);
-    if(!el.dataset["original"+attr])el.dataset["original"+attr]=value;
-    const source=el.dataset["original"+attr];
+    if(!el.dataset["original"+attr.replace(/-([a-z])/g,(_,c)=>c.toUpperCase())])el.dataset["original"+attr.replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=value;
+    const source=el.dataset["original"+attr.replace(/-([a-z])/g,(_,c)=>c.toUpperCase())];
     el.setAttribute(attr,lang==="en"?(translations[source]||source):source);
    }
   }
