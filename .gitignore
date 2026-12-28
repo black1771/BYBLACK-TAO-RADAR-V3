@@ -28,3 +28,6 @@ credentials/
 .coverage
 *.log
 .DS_Store
+
+# Locally generated demo recordings (do not commit large video files)
+demo_video/
