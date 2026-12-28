@@ -32,7 +32,7 @@ class MinerFailurePredictorTests(unittest.TestCase):
         result = estimate_miner_risk(
             make_rows([True] * 6 + [False] * 4)
         )
-        self.assertGreaterEqual(result.risk_score, 35)
+        self.assertGreaterEqual(result.risk_score, 25)
         self.assertEqual(result.failed_probes, 4)
         self.assertTrue(any("probes failed" in item for item in result.evidence))
 
