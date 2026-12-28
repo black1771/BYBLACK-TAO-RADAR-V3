@@ -729,7 +729,17 @@ setInterval(load,30000);
    ["Ölçüm verisi eski","Measurement data is stale"],
    ["Sağlık durumu:","Health status:"],
    ["Yetersiz ölçüm verisi","Insufficient measurement data"],
-   ["Tarih bilinmiyor","Date is unknown"]
+   ["Tarih bilinmiyor","Date is unknown"],
+   ["⚠ VERİLER ESKİ —","⚠ DATA IS STALE —"],
+   ["Snapshot yaşı:","Snapshot age:"],
+   ["Son ölçüm geçmişi:","Latest measurement history:"],
+   ["saat (","hours ("],
+   ["Snapshot: Veriler eski","Snapshot: Data is stale"],
+   ["Ölçüm geçmişi: Veriler eski","Measurement history: Data is stale"],
+   ["eşik:","threshold:"],
+   ["Güncel bağlantı durumu farklı olabilir.","Current connectivity may differ."],
+   ["Veri güncelliği uyarısı:","Data freshness warning:"],
+   ["Yeni ölçüm alınması önerilir.","A new measurement is recommended."]
   ];
   let translated=source;
   for(const [from,to] of fragments)translated=translated.split(from).join(to);
