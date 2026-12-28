@@ -13,6 +13,28 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check dashboard JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          import subprocess
+          import tempfile
+
+          for html in ("dashboard.html", "smart_selection.html"):
+              source = Path(html).read_text(encoding="utf-8")
+              scripts = re.findall(r"<script[^>]*>([\s\S]*?)</script>", source, re.IGNORECASE)
+              if not scripts:
+                  raise SystemExit(f"No inline JavaScript found in {html}")
+              with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as handle:
+                  handle.write("\n".join(scripts))
+                  handle.flush()
+                  subprocess.run(["node", "--check", handle.name], check=True)
+              print(f"JavaScript syntax OK: {html}")
+          PY
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip

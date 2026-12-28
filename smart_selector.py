@@ -53,6 +53,7 @@ PENALTY_AGING = 1.5
 PENALTY_STALE = 3.5
 PENALTY_CRITICAL_STALE = 5.0
 PENALTY_ENDPOINT_CHANGE = 2.0
+# Retained for public algorithm metadata/backward compatibility; no longer applied twice.
 PENALTY_LATENCY_SPIKE = 3.0
 PENALTY_CONNECTION_DROP = 2.5
 PENALTY_FULL_OUTAGE = 5.0
@@ -560,23 +561,20 @@ def build_smart_selection(
             econ_calc = f"{WEIGHT_ECONOMIC:.0f} × {ratio_clamped:.4f} = {econ_pts:.2f}"
 
         flags = h["flags"]
+        # Kopma ve gecikme sıçraması zaten miner_health güvenilirlik puanına
+        # yansıtılır. Burada ikinci kez ceza uygulanmaz; anahtarlar rapor
+        # şemasıyla geriye dönük uyumluluk için sıfır tutulur.
         penalties = {
             "freshness_penalty": freshness["penalty"],
             "endpoint_change_penalty": PENALTY_ENDPOINT_CHANGE if h["endpoint_changed"] else 0.0,
-            "latency_spike_penalty": PENALTY_LATENCY_SPIKE if flags["latency_spike_detected"] else 0.0,
-            "connection_drop_penalty": (
-                PENALTY_FULL_OUTAGE
-                if flags["full_outage_detected"]
-                else (PENALTY_CONNECTION_DROP if flags["connection_drop_detected"] else 0.0)
-            ),
+            "latency_spike_penalty": 0.0,
+            "connection_drop_penalty": 0.0,
         }
         total_penalty = sum(penalties.values())
         fresh_stab_pts = max(0.0, WEIGHT_FRESHNESS_STABILITY - total_penalty)
         fresh_stab_calc = (
             f"max(0, {WEIGHT_FRESHNESS_STABILITY:.0f} − {penalties['freshness_penalty']:.2f} [tazelik] "
-            f"− {penalties['endpoint_change_penalty']:.2f} [endpoint] "
-            f"− {penalties['latency_spike_penalty']:.2f} [gecikme artışı] "
-            f"− {penalties['connection_drop_penalty']:.2f} [kopma]) = {fresh_stab_pts:.2f}"
+            f"− {penalties['endpoint_change_penalty']:.2f} [endpoint]) = {fresh_stab_pts:.2f}"
         )
 
         smart_score = round(
