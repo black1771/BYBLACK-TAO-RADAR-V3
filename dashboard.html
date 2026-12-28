@@ -543,7 +543,7 @@ load();setInterval(load,30000);
    ["^Ölçüm geçmişi tarihi bilinmiyor$","Measurement history date is unknown"],
    ["^Subnet (\\d+)$","Subnet $1"],
    ["^Gösterilen: (\\d+) \\/ (\\d+) miner · Detaylı puan hesabı için satıra tıklayın\\.$","Showing: $1 / $2 miners · Click a row for the detailed score calculation."],
-   ["^Puanlama eşiği: En az (\\d+) geçmiş ölçüm ve (\\d+) toplam TCP denemesi\\. Altındaki miner'lar \\"Yetersiz Veri\\" olarak işaretlenir\\.$","Scoring threshold: at least $1 historical measurements and $2 total TCP attempts. Miners below this threshold are marked as “Insufficient Data”."]
+   ["^Puanlama eşiği: En az (\\d+) geçmiş ölçüm ve (\\d+) toplam TCP denemesi\\. Altındaki miner'lar .* olarak işaretlenir\\.$","Scoring threshold: at least $1 historical measurements and $2 total TCP attempts. Miners below this threshold are marked as “Insufficient Data”."]
   ];
   for(const [pattern,result] of rules){
    const match=source.match(new RegExp(pattern));
