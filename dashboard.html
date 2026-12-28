@@ -130,7 +130,7 @@ tr:hover td{background:#17263a}.tag{border:1px solid #28516a;color:var(--cyan);b
     <div class="formula-item"><small>GECİKME (%15)</small><code>15 × (1 − min(medyan, 500) / 500)</code></div>
     <div class="formula-item"><small>GÜNCEL TREND (%15)</small><code>max(0, 15 − kopma − artış cezası)</code></div>
    </div>
-   <div class="muted" id="healthThresholdNote" style="margin-top:8px;font-size:11px">Puanlama eşiği: En az 3 geçmiş ölçüm ve 10 toplam TCP denemesi. Altındaki miner'lar "Yetersiz Veri" olarak işaretlenir.</div>
+   ["^Puanlama eşiği: En az (\\d+) geçmiş ölçüm ve (\\d+) toplam TCP denemesi\\. Altındaki miner'lar .* olarak işaretlenir\\.$","Scoring threshold: at least $1 historical measurements and $2 total TCP attempts. Miners below this threshold are marked as “Insufficient Data”."]
   </div>
   <div class="toolbar">
    <select id="healthNetuid"><option value="">Tüm subnetler</option></select>
