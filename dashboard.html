@@ -535,11 +535,42 @@ load();setInterval(load,30000);
  const headerActions=document.querySelector("header > div:last-child");
  if(headerActions){headerActions.prepend(button);}
  function translateDynamic(source){
-  const rules=[["^Gösterilen: (\\d+) \\/ (\\d+) miner · Detaylı puan hesabı için satıra tıklayın\\.$","Showing: $1 / $2 miners · Click a row for the detailed score calculation."],["^Puanlama eşiği: En az (\\d+) geçmiş ölçüm ve (\\d+) toplam TCP denemesi\\. Altındaki miner'lar \"Yetersiz Veri\" olarak işaretlenir\\. \\(Şu an (\\d+) miner'da en az 1 benchmark kaydı bulunuyor\\.\\)$","Scoring threshold: at least $1 historical measurements and $2 total TCP attempts. Miners below this threshold are marked as “Insufficient Data”. ($3 miners currently have at least one benchmark record.)"],["^Puanlama eşiği: En az (\\d+) geçmiş ölçüm ve (\\d+) toplam TCP denemesi\\. Altındaki miner'lar \"Yetersiz Veri\" olarak işaretlenir\\.$","Scoring threshold: at least $1 historical measurements and $2 total TCP attempts. Miners below this threshold are marked as “Insufficient Data”."],["^Gösterilen: (\\d+) \\/ (\\d+) miner$","Showing: $1 / $2 miners"]];
-  for(const [pattern,replacement] of rules){const match=source.match(new RegExp(pattern));if(match)return source.replace(new RegExp(pattern),replacement);}
-  if(source.startsWith("Risk uyarıları alınamadı:"))return "Could not retrieve risk alerts: "+source.slice("Risk uyarıları alınamadı:".length).trim();
-  if(source.startsWith("Veri güncelliği uyarısı:"))return "Data freshness warning: "+source.slice("Veri güncelliği uyarısı:".length).trim();
-  return source;
+  const rules=[
+   ["^(\\d+) miner için risk sinyali bulundu\\. İlk (\\d+) kayıt gösteriliyor\\.$","Risk signals found for $1 miners. Showing the first $2 records."],
+   ["^Snapshot yaşı: ([\\d.,]+) saat \\((.+)\\)$","Snapshot age: $1 hours ($2)"],
+   ["^Son ölçüm geçmişi: ([\\d.,]+) saat \\((.+)\\)$","Latest measurement history: $1 hours ($2)"],
+   ["^Snapshot tarihi bilinmiyor$","Snapshot date is unknown"],
+   ["^Ölçüm geçmişi tarihi bilinmiyor$","Measurement history date is unknown"],
+   ["^Subnet (\\d+)$","Subnet $1"],
+   ["^Gösterilen: (\\d+) \\/ (\\d+) miner · Detaylı puan hesabı için satıra tıklayın\\.$","Showing: $1 / $2 miners · Click a row for the detailed score calculation."],
+   ["^Puanlama eşiği: En az (\\d+) geçmiş ölçüm ve (\\d+) toplam TCP denemesi\\. Altındaki miner'lar \\"Yetersiz Veri\\" olarak işaretlenir\\.$","Scoring threshold: at least $1 historical measurements and $2 total TCP attempts. Miners below this threshold are marked as “Insufficient Data”."]
+  ];
+  for(const [pattern,result] of rules){
+   const match=source.match(new RegExp(pattern));
+   if(match)return source.replace(new RegExp(pattern),result);
+  }
+  const fragments=[
+   ["Risk uyarıları alınamadı:","Could not retrieve risk alerts:"],
+   ["Veri güncelliği uyarısı:","Data freshness warning:"],
+   ["API verisi alınamadı:","Could not retrieve API data:"],
+   ["Akıllı seçim verisi alınamadı:","Could not retrieve smart selection data:"],
+   ["Sağlık analizi yüklenemedi:","Health analysis could not be loaded:"],
+   ["Geçmiş yüklenemedi:","History could not be loaded:"],
+   ["Miner detayı alınamadı:","Could not retrieve miner details:"],
+   ["API sunucusunun çalıştığını kontrol et.","Check that the API server is running."],
+   ["Confidence Score düşük","Low Confidence Score"],
+   ["Ölçüm anomalisi","Measurement anomaly"],
+   ["TCP bağlantı kopması","TCP connection drop"],
+   ["TCP gecikme artışı","TCP latency spike"],
+   ["Endpoint değişikliği","Endpoint change"],
+   ["Ölçüm verisi eski","Measurement data is stale"],
+   ["Sağlık durumu:","Health status:"],
+   ["Yetersiz ölçüm verisi","Insufficient measurement data"],
+   ["Tarih bilinmiyor","Date is unknown"]
+  ];
+  let translated=source;
+  for(const [from,to] of fragments)translated=translated.split(from).join(to);
+  return translated;
  }
  function translateText(node){
   if(node.nodeType!==Node.TEXT_NODE)return;
