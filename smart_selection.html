@@ -282,7 +282,7 @@ async function loadRiskAlerts(netuid){
   }
   summary.textContent=`${data.total_alerts} miner için risk sinyali bulundu. İlk ${data.count} kayıt gösteriliyor.`;
   list.innerHTML=data.results.map(x=>`<div class="warning ${x.severity==="high"?"critical":""}" style="margin:7px 0">
-   <b>SN ${esc(x.netuid)} · UID ${esc(x.uid)}</b> · Confidence ${esc(num(x.confidence_score,2))}/100
+   <b>SN ${esc(x.netuid)} · UID ${esc(x.uid)}</b> · Güven puanı: ${esc(num(x.confidence_score,2))}/100
    <div>${x.reasons.map(esc).join(" · ")}</div>
    <button class="btn-sm" data-action="detail" data-netuid="${esc(x.netuid)}" data-uid="${esc(x.uid)}" style="margin-top:6px">Detayı aç</button>
   </div>`).join("");
@@ -714,6 +714,7 @@ setInterval(load,30000);
   for(const [pattern,replacement] of rules){const match=source.match(new RegExp(pattern));if(match)return source.replace(new RegExp(pattern),replacement);}
   const fragments=[
    ["Risk uyarıları alınamadı:","Could not retrieve risk alerts:"],
+   ["Güven puanı:","Confidence score:"],
    ["Veri güncelliği uyarısı:","Data freshness warning:"],
    ["API verisi alınamadı:","Could not retrieve API data:"],
    ["Akıllı seçim verisi alınamadı:","Could not retrieve smart selection data:"],
