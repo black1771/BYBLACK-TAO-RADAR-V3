@@ -742,6 +742,8 @@ setInterval(load,30000);
    ["^(\\d+) miner için risk sinyali bulundu\\. İlk (\\d+) kayıt gösteriliyor\\.$","Risk signals found for $1 miners. Showing the first $2 records."],["^Snapshot yaşı: ([\\d.,]+) saat \\((.+)\\)$","Snapshot age: $1 hours ($2)"],["^Son ölçüm geçmişi: ([\\d.,]+) saat \\((.+)\\)$","Latest measurement history: $1 hours ($2)"],["^Snapshot tarihi bilinmiyor$","Snapshot date is unknown"],["^Ölçüm geçmişi tarihi bilinmiyor$","Measurement history date is unknown"],["^Subnet (\\d+)$","Subnet $1"]];
   for(const [pattern,replacement] of rules){const match=source.match(new RegExp(pattern));if(match)return source.replace(new RegExp(pattern),replacement);}
   const fragments=[
+    ["En az ","At least "],
+    [" geçmiş ölçüm ve"," historical measurements and"],
    ["Veriler çok eski (","Data is critically stale ("],
    ["Veriler eski (","Data is stale ("],
    ["kritik eşik:","critical threshold:"],
