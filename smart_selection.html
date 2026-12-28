@@ -710,7 +710,35 @@ setInterval(load,30000);
  const headerActions=document.querySelector("header > div:last-child");
  if(headerActions){headerActions.prepend(button);}
  function translateDynamic(source){
-  const rules=[["^(\\d+) miner için risk sinyali bulundu\\. İlk (\\d+) kayıt gösteriliyor\\.$","Risk signals found for $1 miners. Showing the first $2 records."],["^Snapshot yaşı: ([\\d.,]+) saat \\((.+)\\)$","Snapshot age: $1 hours ($2)"],["^Son ölçüm geçmişi: ([\\d.,]+) saat \\((.+)\\)$","Latest measurement history: $1 hours ($2)"],["^Snapshot tarihi bilinmiyor$","Snapshot date is unknown"],["^Ölçüm geçmişi tarihi bilinmiyor$","Measurement history date is unknown"],["^Subnet (\\d+)$","Subnet $1"]];
+  const rules=[
+   ["^Gerçek protokol veya AI kalite testi yapılmamış miner'lar 'TEST EDİLMEDİ' olarak işaretlenir ve hiçbir koşulda doğrulanmış/başarılı olarak gösterilmez\\.$","Miners without actual protocol or AI quality tests are marked “NOT TESTED” and are never presented as verified or successful."],
+   ["^En az (\\d+) geçmiş ölçüm ve (\\d+) TCP denemesi olmayan miner'lar öneri listesinden çıkarılır\\.$","Miners with fewer than $1 historical measurements and $2 TCP attempts are excluded from recommendations."],
+   ["^Veriler çok eski \\(([\\d.,]+) saat; kritik eşik: ([\\d.,]+) saat\\)\\. Yeni benchmark ölçümü alınmadan karar verilmemelidir\\.$","Data is critically stale ($1 hours; critical threshold: $2 hours). Do not make a decision until a new benchmark measurement is collected."],
+   ["^Veriler eski \\(([\\d.,]+) saat; eşik: ([\\d.,]+) saat\\)\\. Güncel bağlantı durumu farklı olabilir\\.$","Data is stale ($1 hours; threshold: $2 hours). Current connectivity may differ."],
+   ["^Son ölçüm ([\\d.,]+) saat önce alındı \\(yenileme önerilir\\)\\.$","The latest measurement was taken $1 hours ago (refresh recommended)."],
+   ["^Son ölçüm güncel \\(([\\d.,]+) saat önce\\)\\.$","The latest measurement is current ($1 hours ago)."],
+   ["^Ölçüm zaman damgası bulunamadığı için veri güncelliği doğrulanamıyor\\.$","Data freshness cannot be verified because the measurement timestamp is missing."],
+   ["^Yüksek miner sağlık puanı \\(([\\d.,]+)/100\\)\\.$","High miner health score ($1/100)."],
+   ["^Orta seviye miner sağlık puanı \\(([\\d.,]+)/100\\)\\.$","Moderate miner health score ($1/100)."],
+   ["^Düşük miner sağlık puanı \\(([\\d.,]+)/100\\)\\.$","Low miner health score ($1/100)."],
+   ["^TCP bağlantı başarısı çok yüksek \\(%([\\d.,]+), (\\d+)/(\\d+)\\)\\.$","Very high TCP connection success (%$1, $2/$3)."],
+   ["^TCP bağlantı başarısı kabul edilebilir \\(%([\\d.,]+), (\\d+)/(\\d+)\\)\\.$","Acceptable TCP connection success (%$1, $2/$3)."],
+   ["^TCP bağlantı başarısı düşük \\(%([\\d.,]+), (\\d+)/(\\d+)\\)\\.$","Low TCP connection success (%$1, $2/$3)."],
+   ["^Gecikme istikrarı yüksek \\(CV=([\\d.,]+), medyan=([\\d.,]+) ms\\)\\.$","High latency stability (CV=$1, median=$2 ms)."],
+   ["^Gecikme dalgalanması dengeli \\(CV=([\\d.,]+), medyan=([\\d.,]+) ms\\)\\.$","Moderate latency variation (CV=$1, median=$2 ms)."],
+   ["^Gecikme dalgalanması yüksek \\(CV=([\\d.,]+)\\)\\.$","High latency variation (CV=$1)."],
+   ["^Subnet içi incentive oranı güçlü \\(%([\\d.,]+), incentive=([\\d.]+)\\)\\.$","Strong within-subnet incentive ratio (%$1, incentive=$2)."],
+   ["^Subnet içi incentive oranı orta \\(%([\\d.,]+), incentive=([\\d.]+)\\)\\.$","Moderate within-subnet incentive ratio (%$1, incentive=$2)."],
+   ["^Subnet içi incentive oranı düşük \\(%([\\d.,]+), incentive=([\\d.]+)\\)\\.$","Low within-subnet incentive ratio (%$1, incentive=$2)."],
+   ["^Ekonomik karşılaştırma için subnet içi incentive verisi bulunmuyor\\.$","No within-subnet incentive data is available for economic comparison."],
+   ["^Son ölçümlerde tam bağlantı kopması tespit edildi\\.$","A complete connection outage was detected in recent measurements."],
+   ["^Son ölçümlerde bağlantı kopması \\/ başarı düşüşü tespit edildi\\.$","A connection drop or success-rate decline was detected in recent measurements."],
+   ["^Son ölçümlerde ani gecikme artışı tespit edildi(.*)\\.$","A sudden latency increase was detected in recent measurements$1."],
+   ["^Ölçüm geçmişinde endpoint değişikliği tespit edildi\\.$","An endpoint change was detected in measurement history."],
+   ["^Protokol testi yapılmadı \\(başarılı kabul edilmedi\\)\\.$","Protocol test not performed (not assumed successful)."],
+   ["^AI kalite testi yapılmadı \\(TCP verisi AI performansı değildir\\)\\.$","AI quality test not performed (TCP data is not AI performance)."],
+   ["^Seçim Puanı = Sağlık \\(0–45\\) \\+ TCP Başarı \\(0–20\\) \\+ İstikrar \\(0–15\\) \\+ Ekonomik Sinyal \\(0–10\\) \\+ Güncellik\\/Kararlılık \\(0–10\\)$","Selection Score = Health (0–45) + TCP Success (0–20) + Stability (0–15) + Economic Signal (0–10) + Freshness/Stability (0–10)"],
+   ["^(\\d+) miner için risk sinyali bulundu\\. İlk (\\d+) kayıt gösteriliyor\\.$","Risk signals found for $1 miners. Showing the first $2 records."],["^Snapshot yaşı: ([\\d.,]+) saat \\((.+)\\)$","Snapshot age: $1 hours ($2)"],["^Son ölçüm geçmişi: ([\\d.,]+) saat \\((.+)\\)$","Latest measurement history: $1 hours ($2)"],["^Snapshot tarihi bilinmiyor$","Snapshot date is unknown"],["^Ölçüm geçmişi tarihi bilinmiyor$","Measurement history date is unknown"],["^Subnet (\\d+)$","Subnet $1"]];
   for(const [pattern,replacement] of rules){const match=source.match(new RegExp(pattern));if(match)return source.replace(new RegExp(pattern),replacement);}
   const fragments=[
    ["Risk uyarıları alınamadı:","Could not retrieve risk alerts:"],
