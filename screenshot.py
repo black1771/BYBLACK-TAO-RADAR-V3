@@ -32,7 +32,7 @@ with sync_playwright() as p:
             toggle = page.locator("#languageToggle").inner_text()
             if actual_lang != lang:
                 raise AssertionError(f"{name}: expected HTML lang={lang}, got {actual_lang}")
-            if lang not in toggle:
+            if lang.upper() not in toggle:
                 raise AssertionError(f"{name}: language toggle mismatch: {toggle}")
 
             if lang == "en":
