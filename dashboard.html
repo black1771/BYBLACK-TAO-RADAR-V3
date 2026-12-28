@@ -537,6 +537,8 @@ load();setInterval(load,30000);
  if(headerActions){headerActions.prepend(button);}
  function translateDynamic(source){
   const rules=[
+   ["^Puanlama eşiği: En az (\\d+) geçmiş ölçüm ve (\\d+) toplam TCP denemesi\\. Altındaki miner'lar \\"Yetersiz Veri\\" olarak işaretlenir\\. \\(Şu an (\\d+) miner'da en az 1 benchmark kaydı bulunuyor\\.\\)$","Scoring threshold: at least $1 historical measurements and $2 total TCP attempts. Miners below this threshold are marked as “Insufficient Data”. (Currently $3 miners have at least one benchmark record.)"],
+   ["^Toplam Puan = Başarı \\(0–45\\) \\+ İstikrar \\(0–25\\) \\+ Gecikme \\(0–15\\) \\+ Güncel Trend \\(0–15\\)$","Total Score = Success (0–45) + Stability (0–25) + Latency (0–15) + Recent Trend (0–15)"],
    ["^(\\d+) miner için risk sinyali bulundu\\. İlk (\\d+) kayıt gösteriliyor\\.$","Risk signals found for $1 miners. Showing the first $2 records."],
    ["^Snapshot yaşı: ([\\d.,]+) saat \\((.+)\\)$","Snapshot age: $1 hours ($2)"],
    ["^Son ölçüm geçmişi: ([\\d.,]+) saat \\((.+)\\)$","Latest measurement history: $1 hours ($2)"],
