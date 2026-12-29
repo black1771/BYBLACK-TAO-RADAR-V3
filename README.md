@@ -57,6 +57,24 @@ Open:
 The API reads the snapshot and history paths configured at the top of `api.py`.
 The included configuration points to the December 26, 2026 data files.
 
+## V5 Miner Reliability Engine
+
+V5 analyzes the existing V3 aggregate TCP scan history and provides evidence-aware
+per-miner reliability assessments plus walk-forward backtesting. It runs alongside,
+not in place of, the existing V3/V4 analysis paths.
+
+- Dashboard: the **V5 Miner Reliability Engine** panel at `/dashboard`.
+- Per-miner report: `/api/v5/miners/reliability`.
+- Walk-forward backtest: `/api/v5/backtesting`.
+- CLI report: `python -m v5.cli --output reports/v5-report.json`.
+- Documentation: [English V5 guide](v5/README.md) and [Turkish V5 guide](v5/README_TR.md).
+
+**V5 evidence boundary:** The risk score is not a calibrated failure probability.
+The included December 26 history has three snapshots for each of 150 miners and
+2,250 successful TCP attempts, with no actual failure examples. Predictive ability
+is therefore not validated. The default eight-observation threshold correctly
+returns `insufficient_data` for this dataset.
+
 ## Run tests
 
 ```bash
@@ -83,7 +101,8 @@ run reported 100 passing unit tests.
 - `confidence_score.py` — evidence-confidence calculation.
 - `smart_selector.py` — explainable miner selection and exclusion logic.
 - `build_radar_snapshot.py` — snapshot generation.
-- `api.py` — FastAPI endpoints and dashboard serving.
+- `api.py` — FastAPI endpoints and dashboard serving, including V5 report/backtest routes.
+- `v5/` — V5 reliability engine, walk-forward backtesting, JSONL reporting, and CLI.
 - `data/` — included subnet, probe, benchmark, history, and snapshot data.
 - `tests/` — unit and API tests.
 

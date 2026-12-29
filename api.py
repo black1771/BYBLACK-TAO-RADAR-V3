@@ -14,6 +14,8 @@ from smart_selector import (
     VALID_SORT_FIELDS,
     build_smart_selection,
 )
+from v5.backtesting import walk_forward_backtest
+from v5.reporting import build_reliability_report, load_history_records
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "data" / "radar_snapshot_20261226.json"
@@ -22,7 +24,7 @@ HISTORY_FILE = BASE_DIR / "data" / "latency_history_20261226.jsonl"
 app = FastAPI(
     title="BYBLACK TAO RADAR",
     description="Bittensor subnet and miner monitoring API",
-    version="1.1.0"
+    version="1.2.0"
 )
 
 def _history_timestamp_key(value):
@@ -75,7 +77,7 @@ def get_data():
 def root():
     return {
         "project": "BYBLACK TAO RADAR",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "status": "online",
         "docs": "/docs"
     }
@@ -322,6 +324,62 @@ def miner_risk_alerts(
         "results": alerts[:limit],
         "note": "Uyarılar veri güveni ve gözlenen TCP/sağlık sinyalleridir; miner arızası veya AI kalitesi tahmini değildir.",
     }
+
+
+V5_HISTORY_FILE = BASE_DIR / "data" / "v5_probe_history.jsonl"
+
+
+def _load_v5_history():
+    sources = [p for p in (HISTORY_FILE, V5_HISTORY_FILE) if p.exists()]
+    if not sources:
+        raise HTTPException(503, "Miner history not found")
+    records = []
+    stats = {
+        "valid_object_lines": 0,
+        "malformed_lines": 0,
+        "non_object_lines": 0,
+    }
+    try:
+        for source in sources:
+            rows, counts = load_history_records(source)
+            records.extend(rows)
+            for key in stats:
+                stats[key] += counts[key]
+        return records, stats
+    except (OSError, UnicodeDecodeError) as exc:
+        raise HTTPException(503, "Miner history is unreadable") from exc
+
+
+@app.get("/api/v5/miners/reliability")
+def v5_miners_reliability(
+    netuid: int | None = None,
+    min_observations: int = Query(8, ge=2, le=1000),
+    recent_window: int = Query(8, ge=2, le=1000),
+    limit: int = Query(200, ge=1, le=500),
+):
+    """Return V5 evidence-based TCP reliability assessments by miner."""
+    records, input_stats = _load_v5_history()
+    report = build_reliability_report(
+        records,
+        netuid=netuid,
+        min_observations=min_observations,
+        recent_window=recent_window,
+        limit=limit,
+    )
+    return {**report, "input": input_stats}
+
+
+@app.get("/api/v5/backtesting")
+def v5_backtesting(
+    netuid: int | None = None,
+    risk_threshold: int = Query(35, ge=0, le=100),
+):
+    """Return walk-forward evaluation using only prior aggregate scans."""
+    records, input_stats = _load_v5_history()
+    if netuid is not None:
+        records = [row for row in records if row.get("netuid") == netuid]
+    report = walk_forward_backtest(records, risk_threshold=risk_threshold)
+    return {**report, "netuid_filter": netuid, "input": input_stats}
 
 
 @app.get("/api/miners/{netuid}/{uid}")

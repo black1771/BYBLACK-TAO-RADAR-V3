@@ -348,6 +348,13 @@ class TestLatencyBenchmarkScanner(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "should_not_exist.json"
             hist = Path(tmp) / "should_not_exist.jsonl"
+            probe_data = json.loads(
+                (ROOT / "data" / "miner_probe.json").read_text(encoding="utf-8")
+            )
+            expected_selected = sum(
+                1 for row in probe_data["results"]
+                if row.get("tcp", {}).get("status") == "open"
+            )
             cfg = lb.ScanConfig(
                 max_miners=150,
                 workers=8,
@@ -359,7 +366,7 @@ class TestLatencyBenchmarkScanner(unittest.TestCase):
             )
             summary = lb.run_benchmark(cfg)
             self.assertTrue(summary["dry_run"])
-            self.assertEqual(summary["selected_count"], 150)
+            self.assertEqual(summary["selected_count"], expected_selected)
             self.assertFalse(out.exists())
             self.assertFalse(hist.exists())
 

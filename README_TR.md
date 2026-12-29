@@ -49,6 +49,24 @@ uvicorn api:app --host 127.0.0.1 --port 8000
 `api.py` içindeki veri yolu ayarları, pakette bulunan 26 Aralık snapshot ve
 benchmark geçmiş dosyalarına işaret eder.
 
+## V5 Miner Güvenilirlik Motoru
+
+V5, V3 toplu TCP tarama geçmişini kullanarak kanıta duyarlı miner güvenilirlik
+analizi ve geçmişe dönük walk-forward değerlendirmesi sunar. V5 motoru V3/V4
+puanlama yollarının yerine geçmez; ayrı API uç noktaları ve dashboard paneli
+olarak çalışır.
+
+- V5 paneli: `/dashboard` sayfasındaki **V5 Miner Reliability Engine** bölümü.
+- Miner raporu: `/api/v5/miners/reliability`.
+- Walk-forward backtesting: `/api/v5/backtesting`.
+- Komut satırı raporu: `python -m v5.cli --output reports/v5-report.json`.
+- Ayrıntılı dokümantasyon: [Türkçe V5 rehberi](v5/README_TR.md) ve [English V5 guide](v5/README.md).
+
+**V5 veri sınırı:** Risk puanı kalibre edilmiş arıza olasılığı değildir. Dahil
+edilen 26 Aralık geçmişinde 150 miner için üçer snapshot ve 2.250 başarılı TCP
+denemesi vardır; gerçek arıza örneği bulunmadığından tahmin gücü doğrulanmış
+sayılmaz. Varsayılan sekiz gözlem eşiği bu veriyle `insufficient_data` üretir.
+
 ## Testler
 
 ```bash
