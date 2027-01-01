@@ -16,6 +16,7 @@ from smart_selector import (
 )
 from v5.backtesting import walk_forward_backtest
 from v5.reporting import build_reliability_report, load_history_records
+from v5.probability_walk_forward import walk_forward_probability
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "data" / "radar_snapshot_20261226.json"
@@ -327,10 +328,11 @@ def miner_risk_alerts(
 
 
 V5_HISTORY_FILE = BASE_DIR / "data" / "v5_probe_history.jsonl"
+V5_LIVE_HISTORY_FILE = BASE_DIR / "data" / "v5_live_probe_history.jsonl"
 
 
 def _load_v5_history():
-    sources = [p for p in (HISTORY_FILE, V5_HISTORY_FILE) if p.exists()]
+    sources = [p for p in (HISTORY_FILE, V5_HISTORY_FILE, V5_LIVE_HISTORY_FILE) if p.exists()]
     if not sources:
         raise HTTPException(503, "Miner history not found")
     records = []
@@ -380,6 +382,35 @@ def v5_backtesting(
         records = [row for row in records if row.get("netuid") == netuid]
     report = walk_forward_backtest(records, risk_threshold=risk_threshold)
     return {**report, "netuid_filter": netuid, "input": input_stats}
+
+
+
+
+@app.get("/api/v5/probability-monitor")
+def v5_probability_monitor(
+    netuid: int | None = None,
+    limit: int = Query(100, ge=1, le=500),
+):
+    """Live walk-forward scan-failure probability monitoring."""
+    records, input_stats = _load_v5_history()
+
+    if netuid is not None:
+        records = [row for row in records if row.get("netuid") == netuid]
+
+    report = walk_forward_probability(records)
+    predictions = report["predictions"]
+
+    return {
+        "model": report["model"],
+        "status": report["status"],
+        "prior": report["prior"],
+        "record_count": report["record_count"],
+        "rejected_record_count": report["rejected_record_count"],
+        "metrics": report["metrics"],
+        "latest_predictions": predictions[-limit:],
+        "input": input_stats,
+        "limitations": report["assumptions"],
+    }
 
 
 @app.get("/api/miners/{netuid}/{uid}")

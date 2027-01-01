@@ -119,3 +119,16 @@ python -m unittest \
   tests.test_v5_reporting_api \
   tests.test_v5_cli -v
 ```
+
+## V5.1 live monitoring
+
+The live monitor refreshes miner endpoints through the existing Bittensor
+discovery workflow, then runs the existing bounded TCP benchmark including
+previously unreachable endpoints. Each aggregate scan is appended to:
+
+`data/v5_live_probe_history.jsonl`
+
+Start one scan:
+
+```bash
+python -m v5.live_monitor --cycles 1
